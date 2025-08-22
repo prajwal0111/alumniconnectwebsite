@@ -1,0 +1,57 @@
+/* requests_page.css - page-specific styles for Requests Page */
+/* Ensure main content does not get hidden behind the persistent offcanvas on lg+ */
+.content-wrapper {
+    padding-left: 0
+    }
+@media (min-width: 992px) {
+    .content-wrapper {
+        padding-left: 300px
+        }
+    /* small safety more than 280 to allow shadow/gap */
+    }
+/* Sticky subnav (tabs) under the header */
+.sticky-subnav {
+    position: sticky;
+    top: 56px;
+    /* approx navbar height */
+    z-index: 2;
+    background: var(--surface-0, #fff)
+    }
+/* Request card message clamp */
+.clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden
+    }
+/* Improve card spacing on small screens */
+.request-card .btn {
+    min-width: 120px
+    }
+@media (max-width: 575.98px) {
+    .request-card .btn {
+        width: 100%
+        }
+    }
+/* Chart canvas parent ensures height on responsive */
+#requestsChart {
+    width: 100% !important
+    }
+/* Offcanvas width sync with layout */
+#userSidebar {
+    --bs-offcanvas-width: 280px
+    }
+/* Subtle card hover */
+/* Align pagination */
+.pagination .page-link {
+    color: var(--text, #1c2430)
+    }
+.pagination .page-item.active .page-link {
+    background-color: var(--color-primary, #1E3A8A);
+    border-color: var(--color-primary, #1E3A8A);
+    color: var(--text-inverse, #fff)
+    }
+/* Loading skeleton spacing inside card */
+#loadingState .skeleton {
+    border-radius: 8px
+    }

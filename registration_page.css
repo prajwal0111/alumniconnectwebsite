@@ -1,0 +1,38 @@
+/* registration_page.css — page-specific styles (kept minimal, reusing theme) */
+/* Brand typography override for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Role option cards */
+.role-card {
+    background: var(--surface-0);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease
+    }
+.role-card:hover {
+    background: var(--neutral-soft);
+    box-shadow: var(--shadow-1)
+    }
+.role-card.active {
+    border-color: var(--color-primary)
+    }
+/* Tighten the form spacing slightly on large screens */
+@media (min-width: 992px) {
+    .login-form-container {
+        padding: var(--space-6)
+        }
+    }
+/* Inline alert spacing harmony */
+#formAlert {
+    margin-bottom: var(--space-3)
+    }
+/* Improve focus styles for custom role labels */
+.role-option:focus {
+    outline: none
+    }
+/* Buttons inside input-group (eye toggles) */
+.toggle-visibility-icon {
+    border-left: none
+    }
+.toggle-visibility-icon:hover {
+    background: var(--neutral-soft)
+    }

@@ -1,0 +1,54 @@
+/* Analytics Dashboard - Page Specific Styles */
+/* Ensure main content sits nicely next to the provided sidebar */
+@media (min-width: 992px) {
+    #sidebarAdmin + main {
+        min-height: 100vh
+        }
+    }
+/* Header area spacing and alignment */
+.analytics-header .page-title {
+    font-weight: 700
+    }
+.analytics-header .badge {
+    font-weight: 600
+    }
+/* Chart containers should be responsive and respect theme */
+.chart-container {
+    position: relative;
+    width: 100%
+    }
+/* Sortable table headers */
+th.sortable {
+    cursor: pointer;
+    user-select: none
+    }
+th.sortable:hover {
+    color: var(--color-primary)
+    }
+/* Table badges spacing */
+.badge-soft i {
+    margin-right: 6px
+    }
+/* Make KPI skeletons less tall to match numbers */
+#kpiGrid .skeleton {
+    height: 28px
+    }
+/* Adjust input group to match theme rounding */
+.input-group .input-group-text {
+    border-top-left-radius: var(--radius-1);
+    border-bottom-left-radius: var(--radius-1)
+    }
+/* Export button subtle shadow */
+#exportBtn {
+    box-shadow: var(--shadow-1)
+    }
+#exportBtn:hover {
+    box-shadow: var(--shadow-2)
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    .analytics-header {
+        flex-direction: column;
+        align-items: flex-start !important
+        }
+    }

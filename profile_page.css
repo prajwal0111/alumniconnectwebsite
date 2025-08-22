@@ -1,0 +1,79 @@
+/* profile_page.css - Page-specific styles for Profile Page */
+/* Use brand typography */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Reserve space for the left sidebar on lg+ screens */
+@media (min-width: 992px) {
+    /* Adjust the offcanvas width and fix it visible on desktop */
+    #userSidebar {
+        width: 280px
+        }
+    body {
+        padding-left: 280px
+        }
+    }
+/* Ensure main content spacing remains pleasant on small screens */
+@media (max-width: 991.98px) {
+    body {
+        padding-left: 0
+        }
+    }
+/* Profile header tweaks */
+#profileHeaderCard .title {
+    font-weight: 700
+    }
+#mentorshipBadge {
+    border: 1px solid var(--border-color)
+    }
+/* Tag (skill) hover */
+#skillsList .tag {
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease
+    }
+#skillsList .tag:hover {
+    background: var(--primary-soft);
+    color: var(--text-strong)
+    }
+/* Buttons in profile header */
+#profileHeaderCard .btn {
+    white-space: nowrap
+    }
+/* Chart container fix for responsive height */
+#viewsChart {
+    width: 100% !important
+    }
+/* Accessibility focus styles harmonized */
+#profileHeaderCard button:focus-visible, #skillsList .tag:focus-visible, #expShowMore:focus-visible {
+    box-shadow: var(--focus-ring);
+    outline: none
+    }
+/* Experience list spacing */
+#experienceList .list-group-item {
+    border: none;
+    border-bottom: 1px solid var(--divider-color);
+    padding-left: 0;
+    padding-right: 0
+    }
+#experienceList .list-group-item:last-child {
+    border-bottom: none
+    }
+/* Education list spacing */
+#educationList .list-group-item {
+    border: none;
+    border-bottom: 1px solid var(--divider-color);
+    padding-left: 0;
+    padding-right: 0
+    }
+#educationList .list-group-item:last-child {
+    border-bottom: none
+    }
+/* Breadcrumb subtlety on light bg */
+.breadcrumb {
+    background: transparent;
+    margin-bottom: var(--space-3)
+    }
+/* Sidebar body scroll on tall menus */
+#userSidebar .offcanvas-body {
+    overflow-y: auto
+    }

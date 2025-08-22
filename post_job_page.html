@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect • Post Job
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css" rel="stylesheet"/>
+  <!-- Quill Rich Text Editor -->
+  <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet"/>
+  <!-- Tagify (skills tags) -->
+  <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet"/>
+  <!-- Site Theme -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="post_job_page.css" rel="stylesheet"/>
+  <style>
+   body { font-family: 'Poppins', var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+  </style>
+ </head>
+ <body>
+  <!-- Header (Authenticated) -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="userSidebar" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#userSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center text-white" href="./job_board.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/52/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span class="fw-semibold">
+      Alumni Connect
+     </span>
+    </a>
+    <form class="d-none d-md-flex ms-3 me-auto" role="search" style="max-width:520px; width:100%;">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search mentors, jobs..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item dropdown me-2">
+      <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <i class="fa-solid fa-bolt me-1">
+       </i>
+       Quick Actions
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./mentor_directory_page.html">
+         <i class="fa-solid fa-user-group me-2">
+         </i>
+         Find a Mentor
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="student-only" href="./job_board.html">
+         <i class="fa-solid fa-briefcase me-2">
+         </i>
+         Browse Jobs
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./post_job_page.html">
+         <i class="fa-solid fa-plus me-2">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./my_jobs_page.html">
+         <i class="fa-solid fa-list me-2">
+         </i>
+         My Jobs
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="#" title="Notifications">
+       <i class="fa-regular fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        3
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./chat_page.html" title="Messages">
+       <i class="fa-regular fa-envelope">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <img alt="User" class="rounded-circle me-2" height="28" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/28/28';" src="https://via.placeholder.com/28x28.png?text=U" width="28"/>
+       <span>
+        Alumnus
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./edit_profile_page.html">
+         <i class="fa-solid fa-user-pen me-2">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#">
+         <i class="fa-solid fa-right-from-bracket me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Sidebar (Authenticated Users) -->
+  <div aria-labelledby="userSidebarLabel" class="offcanvas offcanvas-start offcanvas-lg show" data-bs-backdrop="false" data-bs-scroll="true" id="userSidebar" style="visibility:visible;" tabindex="-1">
+   <div class="offcanvas-header border-bottom">
+    <a class="d-flex align-items-center text-decoration-none" href="./job_board.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/64/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px;"/>
+     <span class="fs-6 fw-bold" style="color:#1E3A8A;">
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset d-lg-none" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0 d-flex flex-column">
+    <!-- Profile summary -->
+    <div class="px-3 py-3 border-bottom d-flex align-items-center">
+     <img alt="User Avatar" class="rounded-circle me-2" height="40" onerror="this.onerror=null;this.src='https://picsum.photos/seed/u/40/40';" src="https://via.placeholder.com/40x40.png?text=A" width="40"/>
+     <div class="d-flex flex-column">
+      <strong class="small">
+       Alex Johnson
+      </strong>
+      <span class="badge rounded-pill" style="background:#10B981;">
+       Alumnus
+      </span>
+     </div>
+    </div>
+    <nav class="nav flex-column py-2">
+     <!-- Overview -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./job_board.html">
+      <i class="fa-solid fa-gauge me-2 text-primary">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <!-- Mentorship group -->
+     <a aria-controls="userMentorshipMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userMentorshipMenu" role="button">
+      <i class="fa-solid fa-people-arrows me-2 text-primary">
+      </i>
+      <span>
+       Mentorship
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userMentorshipMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./mentor_directory_page.html">
+       <i class="fa-solid fa-user-group me-2">
+       </i>
+       <span>
+        Mentor Directory
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./requests_page.html">
+       <i class="fa-solid fa-address-card me-2">
+       </i>
+       <span>
+        Requests
+       </span>
+      </a>
+     </div>
+     <!-- Network & Messages -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="#">
+      <i class="fa-solid fa-user-group me-2 text-primary">
+      </i>
+      <span>
+       Connections
+      </span>
+     </a>
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./chat_page.html">
+      <i class="fa-solid fa-comments me-2 text-primary">
+      </i>
+      <span>
+       Messages
+      </span>
+     </a>
+     <!-- Jobs group -->
+     <a aria-controls="userJobsMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userJobsMenu" role="button">
+      <i class="fa-solid fa-briefcase me-2 text-primary">
+      </i>
+      <span>
+       Jobs
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userJobsMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./job_board.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        Job Board
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center active" data-role="alumnus-only" href="./post_job_page.html">
+       <i class="fa-solid fa-plus me-2">
+       </i>
+       <span>
+        Post Job
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./my_jobs_page.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        My Jobs
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./job_applications_page.html">
+       <i class="fa-solid fa-file-signature me-2">
+       </i>
+       <span>
+        Applications
+       </span>
+      </a>
+     </div>
+     <!-- Profile group -->
+     <a aria-controls="userAccountMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userAccountMenu" role="button">
+      <i class="fa-solid fa-address-card me-2 text-primary">
+      </i>
+      <span>
+       Profile
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userAccountMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./profile_page.html">
+       <i class="fa-regular fa-address-card me-2">
+       </i>
+       <span>
+        My Profile
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./edit_profile_page.html">
+       <i class="fa-solid fa-user-pen me-2">
+       </i>
+       <span>
+        Edit Profile
+       </span>
+      </a>
+     </div>
+    </nav>
+    <!-- Footer area within sidebar -->
+    <div class="mt-auto p-3 small text-muted border-top">
+     <div class="d-flex gap-2 flex-wrap">
+      <a class="text-decoration-none" href="#">
+       Terms
+      </a>
+      <a class="text-decoration-none" href="#">
+       Privacy
+      </a>
+     </div>
+     <div class="mt-2">
+      © Alumni Connect
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   #userSidebar .nav-link { color:#334155; border-radius:.375rem; }
+    #userSidebar .nav-link:hover { background:#F1F5F9; color:#1E3A8A; }
+    #userSidebar .nav-link.active { background:#E0E7FF; color:#1E3A8A; }
+  </style>
+  <!-- Main Content Wrapper -->
+  <main class="content-wrapper">
+   <div class="container-fluid py-3 py-lg-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb">
+     <ol class="breadcrumb m-0">
+      <li class="breadcrumb-item">
+       <a href="./job_board.html">
+        Jobs
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./my_jobs_page.html">
+        My Jobs
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Post Job
+      </li>
+     </ol>
+    </nav>
+    <!-- Page Header -->
+    <div class="page-header">
+     <div class="d-flex align-items-center gap-2">
+      <h1 class="page-title mb-0">
+       Create a New Job Posting
+      </h1>
+      <span class="badge-soft info">
+       Alumni Verified
+      </span>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-light" href="./job_board.html">
+       <i class="fa-solid fa-arrow-left me-2">
+       </i>
+       Back to Job Board
+      </a>
+     </div>
+    </div>
+    <!-- System Feedback Area -->
+    <div class="mb-3" id="feedbackArea" style="display:none;">
+     <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <i class="fa-solid fa-triangle-exclamation me-2">
+      </i>
+      <div id="feedbackMessage">
+       There was an error submitting your job. Please try again.
+      </div>
+     </div>
+    </div>
+    <div class="row g-3 g-lg-4">
+     <div class="col-12 col-xl-8">
+      <!-- Job Posting Card -->
+      <div class="card app-card" id="jobPostingCard">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-solid fa-briefcase text-primary">
+         </i>
+         <div class="widget-title">
+          Job Details
+         </div>
+        </div>
+        <div class="text-muted small">
+         Fields marked with
+         <span class="text-danger">
+          *
+         </span>
+         are required
+        </div>
+       </div>
+       <div class="card-body">
+        <form id="jobPostingForm" novalidate="">
+         <!-- Job Title -->
+         <div class="mb-3">
+          <label class="form-label" for="jobTitle">
+           Job Title
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <input class="form-control" id="jobTitle" maxlength="100" placeholder="e.g., Software Engineer Intern" required="" type="text"/>
+          <div class="d-flex justify-content-between">
+           <div class="invalid-feedback">
+            Please provide a job title (max 100 characters).
+           </div>
+           <small class="text-muted" id="titleCounter">
+            0/100
+           </small>
+          </div>
+         </div>
+         <!-- Company (prefilled, disabled) -->
+         <div class="mb-3">
+          <label class="form-label" for="company">
+           Company
+          </label>
+          <input class="form-control" disabled="" id="company" type="text" value=""/>
+         </div>
+         <!-- Location -->
+         <div class="mb-3">
+          <label class="form-label" for="location">
+           Location
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <input class="form-control" id="location" placeholder="e.g., San Francisco, CA or Remote" required="" type="text"/>
+          <div class="invalid-feedback">
+           Please provide a location.
+          </div>
+         </div>
+         <!-- Job Type -->
+         <div class="mb-3">
+          <label class="form-label" for="jobType">
+           Job Type
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <select class="form-select" id="jobType" required="">
+           <option disabled="" selected="" value="">
+            Select a type
+           </option>
+           <option>
+            Full-time
+           </option>
+           <option>
+            Part-time
+           </option>
+           <option>
+            Internship
+           </option>
+           <option>
+            Contract
+           </option>
+          </select>
+          <div class="invalid-feedback">
+           Please select a job type.
+          </div>
+         </div>
+         <!-- Candidate Referral (optional) -->
+         <div class="mb-3">
+          <div class="form-check form-switch">
+           <input class="form-check-input" id="referralSwitch" type="checkbox"/>
+           <label class="form-check-label" for="referralSwitch">
+            Accept candidate referrals for this role
+           </label>
+          </div>
+         </div>
+         <div class="mb-3" id="referralFields" style="display:none;">
+          <label class="form-label" for="referralEmail">
+           Referral Contact Email
+          </label>
+          <input class="form-control" id="referralEmail" placeholder="e.g., referrals@company.com" type="email"/>
+          <div class="form-text">
+           If enabled, students can submit referrals which will be sent to this email.
+          </div>
+         </div>
+         <!-- Description (Quill) -->
+         <div class="mb-3">
+          <label class="form-label" for="descriptionEditor">
+           Job Description
+           <span class="text-danger">
+            *
+           </span>
+          </label>
+          <div id="descriptionToolbar">
+           <span class="ql-formats">
+            <select class="ql-header">
+            </select>
+            <button class="ql-bold">
+            </button>
+            <button class="ql-italic">
+            </button>
+            <button class="ql-underline">
+            </button>
+           </span>
+           <span class="ql-formats">
+            <button class="ql-list" value="ordered">
+            </button>
+            <button class="ql-list" value="bullet">
+            </button>
+           </span>
+           <span class="ql-formats">
+            <button class="ql-link">
+            </button>
+           </span>
+          </div>
+          <div class="form-control" id="descriptionEditor">
+          </div>
+          <div class="invalid-feedback" id="descriptionInvalid">
+           Please add a description.
+          </div>
+         </div>
+         <!-- Skills (Tagify) -->
+         <div class="mb-3">
+          <label class="form-label" for="skillsInput">
+           Required Skills
+          </label>
+          <input class="form-control" id="skillsInput" placeholder="e.g., React, Node.js, SQL"/>
+          <div class="form-text">
+           Add at least one relevant skill to improve candidate matching.
+          </div>
+         </div>
+        </form>
+       </div>
+       <div class="card-footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="text-muted small">
+         <i class="fa-regular fa-circle-question me-1">
+         </i>
+         You can edit or unpublish later from
+         <a href="./my_jobs_page.html">
+          My Jobs
+         </a>
+         .
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <button class="btn btn-light" id="cancelBtn">
+          <i class="fa-solid fa-xmark me-2">
+          </i>
+          Cancel
+         </button>
+         <button class="btn btn-success" disabled="" id="publishBtn">
+          <span aria-hidden="true" class="spinner-border spinner-border-sm me-2 d-none" id="publishSpinner" role="status">
+          </span>
+          <i class="fa-solid fa-paper-plane me-2">
+          </i>
+          Publish Job
+         </button>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Right Column: Tips / Preview / Activity -->
+     <div class="col-12 col-xl-4">
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-solid fa-lightbulb text-warning">
+         </i>
+         <div class="widget-title">
+          Posting Tips
+         </div>
+        </div>
+       </div>
+       <div class="card-body">
+        <ul class="mb-0 ps-3">
+         <li>
+          Use a clear, concise title and include seniority level.
+         </li>
+         <li>
+          List 5–7 key responsibilities in bullet points.
+         </li>
+         <li>
+          Add 4–6 must-have skills for better matching.
+         </li>
+         <li>
+          Mention location and remote options explicitly.
+         </li>
+        </ul>
+       </div>
+      </div>
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-regular fa-eye text-info">
+         </i>
+         <div class="widget-title">
+          Live Preview
+         </div>
+        </div>
+       </div>
+       <div class="card-body" id="livePreview">
+        <h5 class="mb-1" id="previewTitle">
+         Job Title
+        </h5>
+        <div class="small text-muted mb-2" id="previewMeta">
+         Company • Location • Type
+        </div>
+        <div class="mb-2" id="previewDesc">
+         Job description preview will appear here as you type.
+        </div>
+        <div class="d-flex flex-wrap gap-1" id="previewSkills">
+        </div>
+       </div>
+      </div>
+      <div class="card">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-regular fa-clock text-primary">
+         </i>
+         <div class="widget-title">
+          Recent Posts (You)
+         </div>
+        </div>
+       </div>
+       <div class="card-body p-0">
+        <div class="p-3 border-bottom d-flex align-items-center gap-2">
+         <input class="form-control form-control-sm" id="recentFilter" placeholder="Filter by title or status" type="text"/>
+        </div>
+        <div class="table-responsive">
+         <table class="table table-theme mb-0" id="recentJobsTable">
+          <thead>
+           <tr>
+            <th data-sort="title" role="button">
+             Title
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th>
+             Type
+            </th>
+            <th data-sort="date" role="button">
+             Posted
+             <i class="fa-solid fa-sort ms-1">
+             </i>
+            </th>
+            <th>
+             Status
+            </th>
+            <th class="text-end">
+             Actions
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td>
+             Data Analyst Intern
+            </td>
+            <td>
+             Internship
+            </td>
+            <td data-date="2025-02-01">
+             Feb 1, 2025
+            </td>
+            <td>
+             <span class="badge-soft success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Backend Engineer
+            </td>
+            <td>
+             Full-time
+            </td>
+            <td data-date="2025-01-28">
+             Jan 28, 2025
+            </td>
+            <td>
+             <span class="badge-soft warning">
+              Draft
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             Product Manager
+            </td>
+            <td>
+             Full-time
+            </td>
+            <td data-date="2025-01-15">
+             Jan 15, 2025
+            </td>
+            <td>
+             <span class="badge-soft success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             UI/UX Designer
+            </td>
+            <td>
+             Contract
+            </td>
+            <td data-date="2024-12-20">
+             Dec 20, 2024
+            </td>
+            <td>
+             <span class="badge-soft error">
+              Closed
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             QA Engineer
+            </td>
+            <td>
+             Full-time
+            </td>
+            <td data-date="2024-12-10">
+             Dec 10, 2024
+            </td>
+            <td>
+             <span class="badge-soft success">
+              Published
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             DevOps Intern
+            </td>
+            <td>
+             Internship
+            </td>
+            <td data-date="2024-11-25">
+             Nov 25, 2024
+            </td>
+            <td>
+             <span class="badge-soft warning">
+              Draft
+             </span>
+            </td>
+            <td class="text-end">
+             <a class="btn btn-sm btn-light" href="./job_details_page.html">
+              View
+             </a>
+            </td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <div class="p-3 small text-muted d-flex justify-content-between">
+         <div>
+          Showing 1–6 of 6
+         </div>
+         <div>
+          <span class="me-2">
+           Sort:
+          </span>
+          <button class="btn btn-sm btn-light me-1" id="sortTitle">
+           Title
+          </button>
+          <button class="btn btn-sm btn-light" id="sortDate">
+           Date
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="border-top mt-4 py-3">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/44/22';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px;"/>
+     <span class="small text-muted">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./mentor_directory_page.html" style="--bs-btn-border-color:#1E3A8A; --bs-btn-color:#1E3A8A;">
+      <i class="fa-solid fa-user-group me-1">
+      </i>
+      Find Mentor
+     </a>
+     <a class="btn btn-sm btn-success" data-role="alumnus-only" href="./post_job_page.html" style="background:#10B981; border-color:#10B981;">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Post Job
+     </a>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Toast Container (Bootstrap) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-success border-0" id="saveToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-regular fa-circle-check me-2">
+      </i>
+      Draft saved!
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify">
+  </script>
+  <script>
+   // State
+const state = {
+    isSubmitting: false,
+    currentUser: {
+        name: 'Alex Johnson',
+        company: 'Acme Corp'
+    },
+    skillsSuggestions: [
+        'React', 'Node.js', 'TypeScript', 'JavaScript', 'Python', 'Django', 'Flask', 'SQL', 'PostgreSQL', 'MySQL', 'MongoDB', 'AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Git', 'Figma', 'UI/UX', 'REST API', 'GraphQL', 'Java', 'Spring Boot', 'C#', '.NET', 'Go', 'Ruby on Rails'
+    ]
+};
+
+// Prefill company
+const companyEl = document.getElementById('company');
+companyEl.value = state.currentUser.company;
+
+// Character counter for title
+const titleInput = document.getElementById('jobTitle');
+const titleCounter = document.getElementById('titleCounter');
+titleInput.addEventListener('input', () => {
+    titleCounter.textContent = `${titleInput.value.length}/100`;
+    validateForm();
+    updatePreview();
+});
+
+// Location & Job Type
+const locationInput = document.getElementById('location');
+const jobTypeSelect = document.getElementById('jobType');
+locationInput.addEventListener('input', () => {
+    validateForm();
+    updatePreview();
+});
+jobTypeSelect.addEventListener('change', () => {
+    validateForm();
+    updatePreview();
+});
+
+// Referral switch
+const referralSwitch = document.getElementById('referralSwitch');
+const referralFields = document.getElementById('referralFields');
+referralSwitch.addEventListener('change', () => {
+    referralFields.style.display = referralSwitch.checked ? 'block' : 'none';
+});
+
+// Quill editor
+const quill = new Quill('#descriptionEditor', {
+    theme: 'snow',
+    placeholder: 'Add role summary, responsibilities, and qualifications... (~200–400 words)',
+    modules: {
+        toolbar: '#descriptionToolbar'
+    }
+});
+quill.on('text-change', () => {
+    validateForm();
+    updatePreview();
+});
+
+// Tagify for skills
+const skillsInput = document.getElementById('skillsInput');
+const tagify = new Tagify(skillsInput, {
+    whitelist: state.skillsSuggestions,
+    dropdown: {
+        enabled: 1,
+        maxItems: 10
+    }
+});
+tagify.on('add', updatePreview);
+tagify.on('remove', updatePreview);
+
+// Live preview
+function updatePreview() {
+    const title = titleInput.value.trim() || 'Job Title';
+    const location = locationInput.value.trim() || 'Location';
+    const type = jobTypeSelect.value || 'Type';
+    const company = companyEl.value || 'Company';
+    const desc = quill.getText().trim() ? quill.getText().trim().slice(0, 240) + (quill.getText().trim().length > 240 ? '…' : '') : 'Job description preview will appear here as you type.';
+
+    document.getElementById('previewTitle').textContent = title;
+    document.getElementById('previewMeta').textContent = `${company} • ${location} • ${type}`;
+    document.getElementById('previewDesc').textContent = desc;
+
+    const skillsWrap = document.getElementById('previewSkills');
+    skillsWrap.innerHTML = '';
+    tagify.value.forEach(t => {
+        const s = document.createElement('span');
+        s.className = 'badge-soft info me-1 mb-1';
+        s.textContent = t.value;
+        skillsWrap.appendChild(s);
+    });
+}
+
+// Validation
+const publishBtn = document.getElementById('publishBtn');
+const publishSpinner = document.getElementById('publishSpinner');
+const feedbackArea = document.getElementById('feedbackArea');
+const feedbackMessage = document.getElementById('feedbackMessage');
+
+function validateForm() {
+    let valid = true;
+
+    // Title
+    if (!titleInput.value.trim()) {
+        valid = false;
+        titleInput.classList.add('is-invalid');
+    } else {
+        titleInput.classList.remove('is-invalid');
+    }
+
+    // Location
+    if (!locationInput.value.trim()) {
+        valid = false;
+        locationInput.classList.add('is-invalid');
+    } else {
+        locationInput.classList.remove('is-invalid');
+    }
+
+    // Type
+    if (!jobTypeSelect.value) {
+        valid = false;
+        jobTypeSelect.classList.add('is-invalid');
+    } else {
+        jobTypeSelect.classList.remove('is-invalid');
+    }
+
+    // Description
+    const plain = quill.getText().trim();
+    const descInvalid = document.getElementById('descriptionInvalid');
+    if (!plain) {
+        valid = false;
+        descInvalid.style.display = 'block';
+        document.getElementById('descriptionEditor').classList.add('is-invalid');
+    } else {
+        descInvalid.style.display = 'none';
+        document.getElementById('descriptionEditor').classList.remove('is-invalid');
+    }
+
+    publishBtn.disabled = !valid || state.isSubmitting;
+    return valid;
+}
+
+// Submit
+publishBtn.addEventListener('click', async () => {
+    if (!validateForm()) {
+        Swal.fire({
+            icon: 'error',
+            title: 'Missing Information',
+            text: 'Please fill all required fields before publishing.'
+        });
+        return;
+    }
+
+    // Build payload
+    const payload = {
+        title: titleInput.value.trim(),
+        company: companyEl.value,
+        location: locationInput.value.trim(),
+        type: jobTypeSelect.value,
+        referralEnabled: referralSwitch.checked,
+        referralEmail: document.getElementById('referralEmail').value.trim(),
+        descriptionHtml: quill.root.innerHTML,
+        descriptionText: quill.getText().trim(),
+        skills: tagify.value.map(t => t.value)
+    };
+
+    try {
+        state.isSubmitting = true;
+        publishBtn.disabled = true;
+        publishSpinner.classList.remove('d-none');
+        feedbackArea.style.display = 'none';
+
+        // Simulate API call
+        await new Promise(r => setTimeout(r, 1200));
+
+        // Simulate success
+        await Swal.fire({
+            icon: 'success',
+            title: 'Published!',
+            text: 'Your job has been published successfully.',
+            confirmButtonText: 'View My Jobs'
+        });
+        window.location.href = './my_jobs_page.html';
+    } catch (err) {
+        feedbackMessage.textContent = 'There was an error submitting your job. Please try again.';
+        feedbackArea.style.display = 'block';
+    } finally {
+        state.isSubmitting = false;
+        publishSpinner.classList.add('d-none');
+        validateForm();
+    }
+});
+
+// Cancel
+document.getElementById('cancelBtn').addEventListener('click', async () => {
+    const hasChanges = !!(titleInput.value || locationInput.value || jobTypeSelect.value || quill.getText().trim());
+    if (!hasChanges) {
+        window.location.href = './job_board.html';
+        return;
+    }
+    const result = await Swal.fire({
+        icon: 'warning',
+        title: 'Discard changes?',
+        text: 'Your unsaved changes will be lost.',
+        showCancelButton: true,
+        confirmButtonText: 'Discard',
+        cancelButtonText: 'Keep editing'
+    });
+    if (result.isConfirmed) window.location.href = './job_board.html';
+});
+
+// Auto-save draft (demo)
+let draftTimeout;
+['input', 'change'].forEach(evt => {
+    document.getElementById('jobPostingForm').addEventListener(evt, () => {
+        clearTimeout(draftTimeout);
+        draftTimeout = setTimeout(() => {
+            const toast = new bootstrap.Toast(document.getElementById('saveToast'));
+            toast.show();
+        }, 1500);
+    }, true);
+});
+
+// Recent posts filter and simple sorting
+const filterInput = document.getElementById('recentFilter');
+filterInput.addEventListener('input', () => {
+    const q = filterInput.value.toLowerCase();
+    document.querySelectorAll('#recentJobsTable tbody tr').forEach(tr => {
+        const text = tr.innerText.toLowerCase();
+        tr.style.display = text.includes(q) ? '' : 'none';
+    });
+});
+
+function sortTableBy(selector, dir = 'asc') {
+    const tbody = document.querySelector('#recentJobsTable tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    const multiplier = dir === 'asc' ? 1 : -1;
+    if (selector === 'title') {
+        rows.sort((a, b) => a.cells[0].innerText.localeCompare(b.cells[0].innerText) * multiplier);
+    } else if (selector === 'date') {
+        rows.sort((a, b) => {
+            const da = new Date(a.cells[2].dataset.date);
+            const db = new Date(b.cells[2].dataset.date);
+            return (da - db) * multiplier;
+        });
+    }
+    rows.forEach(r => tbody.appendChild(r));
+}
+
+let titleDir = 'asc',
+    dateDir = 'desc';
+document.getElementById('sortTitle').addEventListener('click', () => {
+    titleDir = titleDir === 'asc' ? 'desc' : 'asc';
+    sortTableBy('title', titleDir);
+});
+document.getElementById('sortDate').addEventListener('click', () => {
+    dateDir = dateDir === 'asc' ? 'desc' : 'asc';
+    sortTableBy('date', dateDir);
+});
+
+document.querySelector('th[data-sort="title"]').addEventListener('click', () => {
+    titleDir = titleDir === 'asc' ? 'desc' : 'asc';
+    sortTableBy('title', titleDir);
+});
+document.querySelector('th[data-sort="date"]').addEventListener('click', () => {
+    dateDir = dateDir === 'asc' ? 'desc' : 'asc';
+    sortTableBy('date', dateDir);
+});
+
+// Initialize preview on load
+updatePreview();
+  </script>
+ </body>
+</html>

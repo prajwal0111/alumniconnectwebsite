@@ -1,0 +1,70 @@
+/* job_board.css - Page specific styles for Job Board */
+/* Use brand font for this page */
+body {
+    font-family: "Poppins", var(--font-sans), sans-serif
+    }
+/* Sidebar width and content offset for lg+ screens */
+#userSidebar {
+    --bs-offcanvas-width: 280px
+    }
+@media (min-width: 992px) {
+    body.has-sidebar #mainContent {
+        margin-left: 280px
+        }
+    }
+/* Job cards */
+.job-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease
+    }
+.job-card:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-2)
+    }
+/* List view adjustments */
+.list-view .list-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-2);
+    overflow: hidden;
+    background: var(--surface-0)
+    }
+.list-view .list-item + .list-item {
+    margin-top: var(--space-3)
+    }
+/* View switcher overrides to fit header area */
+.view-switcher .option {
+    border: none;
+    background: transparent
+    }
+.view-switcher .option.active {
+    background: var(--surface-0)
+    }
+/* Status area spacing */
+#statusArea {
+    border: 1px solid var(--divider-color)
+    }
+/* Pagination spacing */
+#pagination .page-link {
+    color: var(--text)
+    }
+#pagination .page-item.active .page-link {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--text-on-primary)
+    }
+/* Chart container height */
+#jobsChart {
+    min-height: 220px
+    }
+/* Tags refinement */
+.tag {
+    background: var(--neutral-soft);
+    color: var(--text);
+    border-radius: var(--radius-pill);
+    padding: 4px 10px
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    #paginationInfo {
+        display: none
+        }
+    }

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Admin Portal · User Verification
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page Specific CSS -->
+  <link href="user_verification_page.css" rel="stylesheet"/>
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet">
+  </link>
+ </head>
+ <body class="has-admin-sidebar" style="font-family: 'Poppins', var(--font-sans);">
+  <!-- Header (Admin) -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="adminSidebar" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#adminSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center text-white" href="./verification_queue_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null; this.src='https://picsum.photos/seed/brand/26/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span class="fw-semibold">
+      Admin Portal
+     </span>
+    </a>
+    <form class="d-none d-md-flex ms-3 me-auto" role="search" style="max-width:520px; width:100%;">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search users, requests..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item dropdown me-2">
+      <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <i class="fa-solid fa-bolt me-1">
+       </i>
+       Quick Actions
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./verification_queue_page.html">
+         <i class="fa-solid fa-user-check me-2">
+         </i>
+         Verification Queue
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./verification_queue_page.html">
+         <i class="fa-solid fa-file-export me-2">
+         </i>
+         Export Report
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="#" title="Notifications">
+       <i class="fa-regular fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        5
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="#" title="Messages">
+       <i class="fa-regular fa-envelope">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+        1
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <img alt="Admin" class="rounded-circle me-2" height="28" onerror="this.onerror=null; this.src='https://picsum.photos/seed/admin/28/28';" src="https://via.placeholder.com/28x28.png?text=A" width="28"/>
+       <span>
+        Admin
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#">
+         <i class="fa-solid fa-right-from-bracket me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Sidebar (Admin) -->
+  <div aria-labelledby="adminSidebarLabel" class="offcanvas offcanvas-start offcanvas-lg show" data-bs-backdrop="false" data-bs-scroll="true" id="adminSidebar" style="visibility:visible;" tabindex="-1">
+   <div class="offcanvas-header border-bottom">
+    <a class="d-flex align-items-center text-decoration-none" href="./verification_queue_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null; this.src='https://picsum.photos/seed/brand/32/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px;"/>
+     <span class="fs-6 fw-bold" style="color:#1E3A8A;">
+      Admin Portal
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset d-lg-none" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0 d-flex flex-column">
+    <!-- Admin profile summary -->
+    <div class="px-3 py-3 border-bottom d-flex align-items-center">
+     <img alt="Admin Avatar" class="rounded-circle me-2" height="40" onerror="this.onerror=null; this.src='https://picsum.photos/seed/adminavatar/40/40';" src="https://via.placeholder.com/40x40.png?text=A" width="40"/>
+     <div class="d-flex flex-column">
+      <strong class="small">
+       Admin Name
+      </strong>
+      <span class="badge bg-primary-subtle text-primary-emphasis" style="background:#E0E7FF; color:#1E3A8A;">
+       Institution Admin
+      </span>
+     </div>
+    </div>
+    <nav class="nav flex-column py-2">
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./verification_queue_page.html">
+      <i class="fa-solid fa-gauge me-2 text-primary">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <a aria-controls="adminVerifyMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#adminVerifyMenu" role="button">
+      <i class="fa-solid fa-user-check me-2 text-primary">
+      </i>
+      <span>
+       Verification
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="adminVerifyMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./verification_queue_page.html">
+       <i class="fa-solid fa-list-check me-2">
+       </i>
+       <span>
+        Verification Queue
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center active" href="./user_verification_page.html" title="Access queue to open user detail">
+       <i class="fa-regular fa-address-card me-2">
+       </i>
+       <span>
+        User Verification Detail
+       </span>
+      </a>
+     </div>
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./verification_queue_page.html">
+      <i class="fa-solid fa-chart-line me-2 text-primary">
+      </i>
+      <span>
+       Engagement Analytics
+      </span>
+     </a>
+    </nav>
+    <div class="mt-auto p-3 small text-muted border-top">
+     <div class="d-flex gap-2 flex-wrap">
+      <a class="text-decoration-none" href="#">
+       Terms
+      </a>
+      <a class="text-decoration-none" href="#">
+       Privacy
+      </a>
+     </div>
+     <div class="mt-2">
+      © Alumni Connect
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   #adminSidebar .nav-link { color:#334155; border-radius:.375rem; }
+    #adminSidebar .nav-link:hover { background:#F1F5F9; color:#1E3A8A; }
+    #adminSidebar .nav-link.active { background:#E0E7FF; color:#1E3A8A; }
+  </style>
+  <!-- Main Panel -->
+  <main class="main-panel">
+   <div class="container-fluid">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb mb-3">
+     <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+       <a href="./verification_queue_page.html">
+        Admin Portal
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       <a href="./verification_queue_page.html">
+        Verification
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       User Detail
+      </li>
+     </ol>
+    </nav>
+    <!-- Page Header -->
+    <div class="page-header">
+     <div class="d-flex align-items-center gap-3">
+      <h1 class="page-title m-0">
+       User Verification
+      </h1>
+      <span class="badge-soft info">
+       <i class="fa-regular fa-id-card me-1">
+       </i>
+       <span id="uvpUserId">
+        User #—
+       </span>
+      </span>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <a class="btn btn-light" href="./verification_queue_page.html">
+       <i class="fa-solid fa-arrow-left-long me-1">
+       </i>
+       Back to Queue
+      </a>
+      <div class="view-switcher d-none d-md-inline-flex">
+       <div class="option active">
+        <i class="fa-regular fa-file-lines me-1">
+        </i>
+        Detail
+       </div>
+       <div class="option">
+        <i class="fa-solid fa-list-check me-1">
+        </i>
+        Checks
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- System Feedback Area -->
+    <div class="alert alert-info d-none" id="systemFeedback" role="alert">
+     <i class="fa-solid fa-circle-info me-2">
+     </i>
+     Loading verification data. Please wait...
+    </div>
+    <div class="row g-4">
+     <!-- Left Column: Profile Information + Checks + Signals Chart -->
+     <div class="col-lg-7">
+      <!-- User Profile Information Card -->
+      <div class="card app-card mb-4" id="profileCard">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-regular fa-user">
+         </i>
+         <span class="widget-title">
+          User Profile Information
+         </span>
+        </div>
+        <a class="btn btn-sm btn-outline-primary" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-1">
+         </i>
+         View Profile
+        </a>
+       </div>
+       <div class="card-body">
+        <!-- Skeletons while loading -->
+        <div id="profileSkeleton">
+         <div class="d-flex align-items-center gap-3 mb-3">
+          <span class="skeleton" style="width:56px; height:56px; border-radius:50%;">
+          </span>
+          <div class="flex-grow-1">
+           <div class="skeleton mb-2" style="width:40%; height:16px;">
+           </div>
+           <div class="skeleton" style="width:24%; height:14px;">
+           </div>
+          </div>
+         </div>
+         <div class="grid auto-fit-md">
+          <div class="skeleton" style="height:14px;">
+          </div>
+          <div class="skeleton" style="height:14px;">
+          </div>
+          <div class="skeleton" style="height:14px;">
+          </div>
+          <div class="skeleton" style="height:14px;">
+          </div>
+         </div>
+        </div>
+        <!-- Content -->
+        <div class="d-none" id="profileContent">
+         <div class="d-flex align-items-center gap-3 mb-3">
+          <img alt="User Avatar" class="rounded-circle border" height="64" id="userAvatar" onerror="this.onerror=null; this.src='https://picsum.photos/seed/userfallback/64/64';" src="https://picsum.photos/seed/userA/80/80" width="64"/>
+          <div>
+           <h3 class="mb-1" id="userFullName">
+            —
+           </h3>
+           <div class="d-flex align-items-center gap-2">
+            <span class="badge-soft primary" id="userRoleBadge">
+             Role
+            </span>
+            <span class="text-muted small">
+             <i class="fa-regular fa-clock me-1">
+             </i>
+             Submitted
+             <span id="submittedAt">
+              —
+             </span>
+            </span>
+           </div>
+          </div>
+         </div>
+         <div class="row g-3">
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Email
+            </strong>
+           </div>
+           <div class="text-muted" id="userEmail">
+            —
+           </div>
+          </div>
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Phone
+            </strong>
+           </div>
+           <div class="text-muted" id="userPhone">
+            —
+           </div>
+          </div>
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Student/Alumni ID
+            </strong>
+           </div>
+           <div class="text-muted" id="userStudentId">
+            —
+           </div>
+          </div>
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Department / Major
+            </strong>
+           </div>
+           <div class="text-muted" id="userMajor">
+            —
+           </div>
+          </div>
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Degree
+            </strong>
+           </div>
+           <div class="text-muted" id="userDegree">
+            —
+           </div>
+          </div>
+          <div class="col-md-6">
+           <div class="mb-2">
+            <strong>
+             Graduation Year
+            </strong>
+           </div>
+           <div class="text-muted" id="userGradYear">
+            —
+           </div>
+          </div>
+          <div class="col-12">
+           <div class="mb-2">
+            <strong>
+             Address
+            </strong>
+           </div>
+           <div class="text-muted" id="userAddress">
+            —
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Verification Checks Table -->
+      <div class="card app-card mb-4">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-shield-check">
+         </i>
+         <span class="widget-title">
+          Automated Verification Checks
+         </span>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+         <select class="form-select form-select-sm" id="checkFilter" style="max-width: 200px;">
+          <option value="all">
+           All Results
+          </option>
+          <option value="passed">
+           Passed
+          </option>
+          <option value="warning">
+           Warning
+          </option>
+          <option value="failed">
+           Failed
+          </option>
+         </select>
+         <button class="btn btn-sm btn-light" id="sortByStatus" title="Sort by status">
+          <i class="fa-solid fa-arrow-down-a-z me-1">
+          </i>
+          Status
+         </button>
+        </div>
+       </div>
+       <div class="card-body p-0">
+        <div class="table-responsive">
+         <table class="table table-theme mb-0" id="checksTable">
+          <thead>
+           <tr>
+            <th class="py-3">
+             Check
+            </th>
+            <th class="py-3">
+             Details
+            </th>
+            <th class="py-3">
+             Status
+            </th>
+            <th class="py-3 text-end">
+             Timestamp
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+           <!-- rows injected by JS -->
+          </tbody>
+         </table>
+        </div>
+       </div>
+       <div class="card-footer d-flex justify-content-between align-items-center">
+        <small class="text-muted" id="checksSummary">
+         Showing 0 of 0
+        </small>
+        <div class="d-flex align-items-center gap-2">
+         <span class="badge-soft success">
+          <span class="status-dot success">
+          </span>
+          Passed
+         </span>
+         <span class="badge-soft warning">
+          <span class="status-dot warning">
+          </span>
+          Warning
+         </span>
+         <span class="badge-soft error">
+          <span class="status-dot error">
+          </span>
+          Failed
+         </span>
+        </div>
+       </div>
+      </div>
+      <!-- Signals / Chart -->
+      <div class="card app-card">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-chart-pie">
+         </i>
+         <span class="widget-title">
+          Verification Signals Overview
+         </span>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="row align-items-center">
+         <div class="col-sm-6">
+          <canvas aria-label="Verification Signals Chart" height="180" id="signalsChart">
+          </canvas>
+         </div>
+         <div class="col-sm-6">
+          <ul class="list-unstyled mb-0 small">
+           <li class="mb-2">
+            <i class="fa-solid fa-circle me-2 text-success">
+            </i>
+            Checks Passed
+           </li>
+           <li class="mb-2">
+            <i class="fa-solid fa-circle me-2 text-warning">
+            </i>
+            Warnings
+           </li>
+           <li class="mb-2">
+            <i class="fa-solid fa-circle me-2 text-danger">
+            </i>
+            Failures
+           </li>
+          </ul>
+          <p class="text-muted mb-0">
+           Hover over the chart segments to see exact counts. This visualization summarizes the automated checks for this user.
+          </p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Right Column: Documents Viewer + Actions -->
+     <div class="col-lg-5">
+      <!-- Documents Viewer -->
+      <div class="card app-card mb-4" id="docsCard">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-regular fa-file">
+         </i>
+         <span class="widget-title">
+          Verification Documents
+         </span>
+        </div>
+        <div class="small text-muted">
+         <span id="docCounter">
+          0 / 0
+         </span>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="doc-viewport d-flex align-items-center justify-content-center bg-light-subtle border rounded" id="docViewport">
+         <div class="text-center" id="docLoading">
+          <div aria-hidden="true" class="spinner-border text-primary" role="status">
+          </div>
+          <div class="mt-2 small text-muted">
+           Loading document...
+          </div>
+         </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+         <div aria-label="Document navigation" class="btn-group" role="group">
+          <button class="btn btn-outline-secondary" id="btnPrevDoc" type="button">
+           <i class="fa-solid fa-chevron-left">
+           </i>
+           Previous
+          </button>
+          <button class="btn btn-outline-secondary" id="btnNextDoc" type="button">
+           Next
+           <i class="fa-solid fa-chevron-right">
+           </i>
+          </button>
+         </div>
+         <div class="small text-muted">
+          <i class="fa-solid fa-file me-1">
+          </i>
+          <span id="docName">
+           —
+          </span>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Verification Actions -->
+      <div class="card app-card sticky-actions">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-clipboard-check">
+         </i>
+         <span class="widget-title">
+          Verification Actions
+         </span>
+        </div>
+       </div>
+       <div class="card-body">
+        <p class="text-muted small mb-3">
+         Approve if all details are valid and documents are clearly legible. Reject only with a clear reason that will be shared with the user.
+        </p>
+        <div class="d-grid gap-2">
+         <button class="btn btn-success btn-lg" id="approveBtn">
+          <i class="fa-solid fa-check me-1">
+          </i>
+          Approve
+         </button>
+         <button class="btn btn-danger btn-lg" id="rejectBtn">
+          <i class="fa-solid fa-xmark me-1">
+          </i>
+          Reject
+         </button>
+        </div>
+       </div>
+       <div class="card-footer d-flex align-items-center justify-content-between small text-muted">
+        <span>
+         <i class="fa-regular fa-user me-1">
+         </i>
+         Admin: You
+        </span>
+        <span id="actionStatus">
+         Ready
+        </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer (Admin) -->
+  <footer class="border-top mt-4 py-3">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null; this.src='https://picsum.photos/seed/brand/22/22';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px;"/>
+     <span class="small text-muted">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./verification_queue_page.html" style="--bs-btn-border-color:#1E3A8A; --bs-btn-color:#1E3A8A;">
+      <i class="fa-solid fa-user-check me-1">
+      </i>
+      Verification Queue
+     </a>
+     <a class="btn btn-sm btn-success" href="./verification_queue_page.html" style="background:#10B981; border-color:#10B981;">
+      <i class="fa-solid fa-file-export me-1">
+      </i>
+      Export Report
+     </a>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Mock: Fetch user and documents (simulate API)
+const mockUserId = new URLSearchParams(location.search).get('id') || 'AC-2025-01983';
+const state = {
+    userId: mockUserId,
+    userData: null,
+    isLoading: true,
+    error: null,
+    docs: [],
+    currentDocIndex: 0,
+};
+
+const $ = (sel) => document.querySelector(sel);
+
+function setLoading(loading) {
+    const feedback = $('#systemFeedback');
+    if (loading) {
+        feedback.classList.remove('d-none');
+        feedback.classList.add('alert-info');
+        feedback.innerHTML = '<i class="fa-solid fa-circle-info me-2"></i> Loading verification data. Please wait...';
+    } else {
+        feedback.classList.add('d-none');
+    }
+}
+
+function renderProfile(user) {
+    $('#uvpUserId').textContent = `User #${state.userId}`;
+    $('#userFullName').textContent = user.full_name;
+    $('#userEmail').textContent = user.email;
+    $('#userPhone').textContent = user.phone;
+    $('#userStudentId').textContent = user.student_id;
+    $('#userMajor').textContent = user.major;
+    $('#userDegree').textContent = user.degree;
+    $('#userGradYear').textContent = user.grad_year;
+    $('#userAddress').textContent = user.address;
+    $('#submittedAt').textContent = new Date(user.submitted_at).toLocaleString();
+
+    const roleBadge = $('#userRoleBadge');
+    roleBadge.className = 'badge-soft ' + (user.role === 'Student' ? 'info' : 'secondary');
+    roleBadge.textContent = user.role;
+
+    const avatar = $('#userAvatar');
+    avatar.src = user.avatar || 'https://picsum.photos/seed/userA/80/80';
+
+    // Show content
+    $('#profileSkeleton').classList.add('d-none');
+    $('#profileContent').classList.remove('d-none');
+}
+
+function isImageUrl(url) {
+    return /(\.png|\.jpg|\.jpeg|\.gif|\.webp)$/i.test(url);
+}
+
+function isPdfUrl(url) {
+    return /(\.pdf)(\?|$)/i.test(url);
+}
+
+function renderDoc(index) {
+    const viewport = $('#docViewport');
+    const loading = $('#docLoading');
+    loading.classList.remove('d-none');
+    viewport.innerHTML = '';
+    viewport.appendChild(loading);
+
+    const doc = state.docs[index];
+    if (!doc) return;
+
+    // Name and counter
+    $('#docName').textContent = doc.name || new URL(doc.url).pathname.split('/').pop();
+    $('#docCounter').textContent = `${index + 1} / ${state.docs.length}`;
+
+    // Enable/disable nav
+    $('#btnPrevDoc').disabled = index === 0;
+    $('#btnNextDoc').disabled = index === state.docs.length - 1;
+
+    let node;
+    if (isImageUrl(doc.url)) {
+        node = document.createElement('img');
+        node.src = doc.url;
+        node.alt = doc.name || 'Document image';
+        node.className = 'img-fluid';
+        node.style.maxHeight = '100%';
+        node.onload = () => loading.classList.add('d-none');
+        node.onerror = () => {
+            node.src = 'https://picsum.photos/seed/doc-fallback/800/600';
+            loading.classList.add('d-none');
+        };
+    } else if (isPdfUrl(doc.url)) {
+        node = document.createElement('iframe');
+        node.src = doc.url;
+        node.title = doc.name || 'Document PDF';
+        node.className = 'w-100 h-100 border-0 rounded';
+        node.onload = () => loading.classList.add('d-none');
+        node.onerror = () => {
+            loading.classList.add('d-none');
+            viewport.innerHTML = '<div class="text-center p-4">Unable to load PDF. <a href="' + doc.url + '" target="_blank">Open in new tab</a></div>';
+        };
+    } else {
+        // Fallback: object/embed
+        node = document.createElement('iframe');
+        node.src = doc.url;
+        node.className = 'w-100 h-100 border-0 rounded';
+        node.onload = () => loading.classList.add('d-none');
+        node.onerror = () => {
+            loading.classList.add('d-none');
+            viewport.innerHTML = '<div class="text-center p-4">Unsupported file type. <a href="' + doc.url + '" target="_blank">Download</a></div>';
+        };
+    }
+
+    // Defer attach until next frame, to ensure loading indicator visible
+    setTimeout(() => {
+        viewport.innerHTML = '';
+        viewport.appendChild(node);
+    }, 150);
+}
+
+function attachDocNav() {
+    $('#btnPrevDoc').addEventListener('click', () => {
+        if (state.currentDocIndex > 0) {
+            state.currentDocIndex -= 1;
+            renderDoc(state.currentDocIndex);
+        }
+    });
+    $('#btnNextDoc').addEventListener('click', () => {
+        if (state.currentDocIndex < state.docs.length - 1) {
+            state.currentDocIndex += 1;
+            renderDoc(state.currentDocIndex);
+        }
+    });
+}
+
+// Checks table
+const checksData = [{
+    name: 'Email domain match',
+    details: 'Email belongs to approved university domain',
+    status: 'passed',
+    ts: '2025-01-18T13:14:52Z'
+}, {
+    name: 'Enrollment registry',
+    details: 'Active enrollment found for term Spring 2025',
+    status: 'passed',
+    ts: '2025-01-18T13:15:04Z'
+}, {
+    name: 'ID document clarity',
+    details: 'Minor glare detected; text still readable',
+    status: 'warning',
+    ts: '2025-01-18T13:15:21Z'
+}, {
+    name: 'Face match',
+    details: 'Selfie matches ID photo (98.2% confidence)',
+    status: 'passed',
+    ts: '2025-01-18T13:15:40Z'
+}, {
+    name: 'Duplicate account',
+    details: 'No duplicates found by email/ID',
+    status: 'passed',
+    ts: '2025-01-18T13:16:01Z'
+}, {
+    name: 'Graduation year validity',
+    details: 'Graduation year plausible for degree',
+    status: 'passed',
+    ts: '2025-01-18T13:16:19Z'
+}, ];
+
+function badgeForStatus(s) {
+    if (s === 'passed') return '<span class="badge bg-success-subtle text-success"><i class="fa-solid fa-check me-1"></i>Passed</span>';
+    if (s === 'failed') return '<span class="badge bg-danger-subtle text-danger"><i class="fa-solid fa-xmark me-1"></i>Failed</span>';
+    return '<span class="badge bg-warning-subtle text-warning"><i class="fa-solid fa-triangle-exclamation me-1"></i>Warning</span>';
+}
+
+function renderChecks(filter = 'all', sortByStatusAsc = null) {
+    let rows = [...checksData];
+    if (filter !== 'all') rows = rows.filter(r => r.status === filter);
+    if (sortByStatusAsc !== null) {
+        const order = ['failed', 'warning', 'passed'];
+        rows.sort((a, b) => (sortByStatusAsc ? order.indexOf(a.status) - order.indexOf(b.status) : order.indexOf(b.status) - order.indexOf(a.status)));
+    }
+    const tbody = $('#checksTable tbody');
+    tbody.innerHTML = rows.map(r => `
+        <tr data-status="${r.status}">
+          <td>${r.name}</td>
+          <td class="text-muted">${r.details}</td>
+          <td>${badgeForStatus(r.status)}</td>
+          <td class="text-end">${new Date(r.ts).toLocaleString()}</td>
+        </tr>`).join('');
+    $('#checksSummary').textContent = `Showing ${rows.length} of ${checksData.length} checks`;
+}
+
+function initChecksUI() {
+    let sortAsc = true;
+    renderChecks('all', null);
+    $('#checkFilter').addEventListener('change', (e) => {
+        renderChecks(e.target.value, sortAsc ? true : false);
+    });
+    $('#sortByStatus').addEventListener('click', () => {
+        sortAsc = !sortAsc;
+        renderChecks($('#checkFilter').value, sortAsc);
+        $('#sortByStatus').innerHTML = `<i class="fa-solid ${sortAsc ? 'fa-arrow-down-a-z' : 'fa-arrow-up-a-z'} me-1"></i>Status`;
+    });
+}
+
+// Actions: Approve / Reject
+function initActions() {
+    const approveBtn = $('#approveBtn');
+    const rejectBtn = $('#rejectBtn');
+
+    approveBtn.addEventListener('click', () => {
+        Swal.fire({
+            title: 'Approve Verification?',
+            text: 'This will grant the user full platform access.',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, approve',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#10B981'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('#actionStatus').textContent = 'Submitting approval...';
+                Swal.showLoading();
+                // Simulate API PATCH
+                setTimeout(() => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Approved',
+                        text: 'User has been approved and notified.'
+                    }).then(() => {
+                        window.location.href = './verification_queue_page.html';
+                    });
+                }, 1200);
+            }
+        });
+    });
+
+    rejectBtn.addEventListener('click', () => {
+        Swal.fire({
+            title: 'Reject Verification',
+            input: 'textarea',
+            inputLabel: 'Provide a clear reason to share with the user',
+            inputPlaceholder: 'E.g., The ID image is too blurry. Please resubmit a clearer photo.',
+            inputAttributes: {
+                'aria-label': 'Rejection reason'
+            },
+            showCancelButton: true,
+            confirmButtonText: 'Confirm Rejection',
+            confirmButtonColor: '#DC2626',
+            cancelButtonText: 'Cancel',
+            preConfirm: (reason) => {
+                if (!reason || reason.trim().length < 8) {
+                    Swal.showValidationMessage('Please enter at least 8 characters for the reason.');
+                    return false;
+                }
+                return reason;
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $('#actionStatus').textContent = 'Submitting rejection...';
+                Swal.showLoading();
+                // Simulate API PATCH
+                setTimeout(() => {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Rejected',
+                        text: 'User has been informed with your reason.'
+                    }).then(() => {
+                        window.location.href = './verification_queue_page.html';
+                    });
+                }, 1200);
+            }
+        });
+    });
+}
+
+// Chart
+let signalsChart;
+
+function renderSignalsChart() {
+    const passed = checksData.filter(c => c.status === 'passed').length;
+    const warning = checksData.filter(c => c.status === 'warning').length;
+    const failed = checksData.filter(c => c.status === 'failed').length;
+    const ctx = document.getElementById('signalsChart');
+    const data = {
+        labels: ['Passed', 'Warning', 'Failed'],
+        datasets: [{
+            label: 'Checks',
+            data: [passed, warning, failed],
+            backgroundColor: ['#10B981', '#FFA500', '#CD2026'],
+            hoverOffset: 4,
+        }]
+    };
+    signalsChart = new Chart(ctx, {
+        type: 'doughnut',
+        data,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            }
+        }
+    });
+}
+
+// Initialize page
+async function init() {
+    setLoading(true);
+    try {
+        // Simulate parallel fetches
+        await new Promise(r => setTimeout(r, 700));
+        state.userData = {
+            full_name: 'Jordan Lee',
+            role: 'Student',
+            email: 'jordan.lee@university.edu',
+            phone: '+1 (415) 555-0123',
+            student_id: 'U-2025-7742',
+            major: 'Computer Science',
+            degree: 'B.Sc.',
+            grad_year: 2026,
+            address: '123 University Ave, City, State, 12345',
+            submitted_at: '2025-01-18T13:12:03Z',
+            avatar: 'https://picsum.photos/seed/jordan/64/64'
+        };
+        state.docs = [{
+            name: 'Student ID (Front).jpg',
+            url: 'https://picsum.photos/id/237/1200/800.jpg'
+        }, {
+            name: 'Student ID (Back).jpg',
+            url: 'https://picsum.photos/id/238/1200/800.jpg'
+        }, {
+            name: 'Enrollment Letter.pdf',
+            url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+        }];
+
+        renderProfile(state.userData);
+        attachDocNav();
+        renderDoc(state.currentDocIndex);
+        initChecksUI();
+        renderSignalsChart();
+        initActions();
+    } catch (e) {
+        state.error = 'Failed to load user data.';
+        const feedback = $('#systemFeedback');
+        feedback.classList.remove('d-none');
+        feedback.classList.remove('alert-info');
+        feedback.classList.add('alert-danger');
+        feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i> ' + state.error;
+    } finally {
+        setLoading(false);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+  </script>
+ </body>
+</html>

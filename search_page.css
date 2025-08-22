@@ -1,0 +1,59 @@
+/* search_page.css - Page-specific styles for Search Page */
+/* Use brand typography for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Sticky search header card inside content area */
+.search-header-card {
+    position: sticky;
+    top: 0;
+    /* sits just under the main navbar which is sticky */
+    z-index: 100;
+    border: 1px solid var(--border-color)
+    }
+/* Filter card should stick within viewport for quick access */
+.filter-card {
+    position: sticky;
+    top: 76px
+    }
+/* Hover effect utility for result cards */
+.hover-shadow {
+    transition: box-shadow 0.2s ease, transform 0.2s ease
+    }
+.hover-shadow:hover {
+    box-shadow: var(--shadow-2);
+    transform: translatey(-1px)
+    }
+/* Results list spacing */
+#resultsList > .app-card {
+    border: 1px solid var(--border-color)
+    }
+/* Tighten badges for skills */
+.badge.border {
+    border-color: var(--border-color) !important
+    }
+/* Offcanvas width for filters on small screens */
+@media (max-width: 991.98px) {
+    #filtersOffcanvas {
+        width: min(92vw, 420px)
+        }
+    }
+/* Pagination alignment adjustments (use default Bootstrp styles) */
+.pagination .page-link {
+    border-color: var(--border-color)
+    }
+.pagination .page-link:hover {
+    background: var(--neutral-soft)
+    }
+/* Status and empty state visuals */
+.empty-state {
+    border-style: dashed
+    }
+/* Make input-group buttons consistent with theme radius */
+.input-group > .btn, .input-group > .input-group-text {
+    border-radius: var(--radius-1)
+    }
+/* Ensure toast visibility above cards */
+.toast {
+    box-shadow: var(--shadow-2)
+    }

@@ -1,0 +1,77 @@
+/* My Jobs Page specific styles (my_jobs_page.css) */
+/* Sidebar width and main content offset on lg+ */
+#userSidebar.offcanvas {
+    --bs-offcanvas-width: 280px
+    }
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: 280px;
+        /* keep in sync with --bs-offcanvas-width */
+        padding: 16px
+        }
+    }
+@media (max-width: 991.98px) {
+    .main-content {
+        padding: 12px
+        }
+    }
+/* Use Poppins everywhere on this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Company logo in job card */
+.company-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    background: var(--surface-0)
+    }
+/* Job card spacing */
+.job-card .card-footer {
+    background: var(--surface-muted)
+    }
+/* Status badges mapping */
+.badge-soft.success {
+    background: var(--success-soft);
+    color: #0d5c3d
+    }
+.badge-soft.warning {
+    background: var(--warning-soft);
+    color: #5a3f00
+    }
+.badge-soft.closed {
+    background: var(--neutral-soft);
+    color: var(--text-muted)
+    }
+.badge-soft.draft {
+    background: var(--neutral-soft);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-color)
+    }
+/* Chart container manage height */
+#appsTrendChart {
+    min-height: 160px
+    }
+/* Loading state card look */
+.loading-state {
+    background: var(--surface-0);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--radius-2);
+    padding: var(--space-4)
+    }
+/* Pagination alignment tweaks */
+#paginationBar .pagination .page-link {
+    color: var(--text)
+    }
+#paginationBar .pagination .page-link:hover {
+    background: var(--neutral-soft)
+    }
+/* Adjust metric-card on this page for compactness */
+.metric-card {
+    padding: 16px
+    }
+.metric-card .metric-value {
+    font-size: 1.75rem
+    }

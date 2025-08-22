@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Admin Dashboard | Alumni Connect Admin
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Theme CSS -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page CSS -->
+    <link href="admin_dashboard.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Admin Header) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarAdmin" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarAdmin" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./admin_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/26/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Admin Portal
+     </span>
+    </a>
+    <button aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#adminNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="adminNavbar">
+     <!-- Main Navigation Links within header -->
+     <ul class="navbar-nav ms-lg-2 my-2 my-lg-0 align-items-lg-center gap-lg-1">
+      <li class="nav-item">
+       <a aria-current="page" class="nav-link active" href="./admin_dashboard.html">
+        <i class="fa-solid fa-gauge-high me-1">
+        </i>
+        Dashboard
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center" href="./verification_queue.html">
+        <i class="fa-solid fa-user-check me-1">
+        </i>
+        Verification Queue
+        <span class="badge bg-danger ms-2" id="navPendingBadge">
+         0
+        </span>
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./analytics_dashboard.html">
+        <i class="fa-solid fa-chart-line me-1">
+        </i>
+        Analytics
+       </a>
+      </li>
+     </ul>
+     <form class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" placeholder="Search users or emails" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="adminNotifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         4
+        </span>
+       </a>
+       <ul aria-labelledby="adminNotifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./verification_queue.html">
+          New users pending verification
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./analytics_dashboard.html">
+          Engagement spike this week
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link" href="./verification_queue.html">
+        <i class="fas fa-user-check">
+        </i>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="adminMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/admin/28/28';" src="https://via.placeholder.com/28"/>
+        Admin User
+       </a>
+       <ul aria-labelledby="adminMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          <i class="fas fa-cog me-2">
+          </i>
+          Admin Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <!-- Content Area -->
+  <div class="flex-grow-1">
+   <div class="container-fluid">
+    <div class="row g-0">
+     <!-- Sidebar (left) -->
+     <div class="col-auto">
+      <aside class="collapse d-lg-block bg-light border-end" id="sidebarAdmin" style="width:280px;min-height:100vh;">
+       <div class="p-3 border-bottom" style="background:#F8FAFC;">
+        <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+         <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand/34/34';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+         <span class="fw-bold text-dark">
+          Admin Portal
+         </span>
+        </a>
+       </div>
+       <div class="p-3 border-bottom">
+        <div class="d-flex align-items-center">
+         <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/adminavatar/40/40';" src="https://via.placeholder.com/40"/>
+         <div>
+          <div class="fw-semibold">
+           Admin User
+          </div>
+          <div class="text-muted small">
+           Institution Admin
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="p-3">
+        <div class="text-uppercase small fw-bold text-muted mb-2">
+         Overview
+        </div>
+        <ul class="nav nav-pills flex-column gap-1 mb-3">
+         <li class="nav-item">
+          <a class="nav-link d-flex align-items-center text-dark active" href="./admin_dashboard.html">
+           <i class="fas fa-tachometer-alt me-2 text-secondary">
+           </i>
+           Dashboard
+          </a>
+         </li>
+        </ul>
+        <div class="text-uppercase small fw-bold text-muted mb-2">
+         User Management
+        </div>
+        <ul class="nav nav-pills flex-column gap-1 mb-3">
+         <li class="nav-item">
+          <a class="nav-link d-flex align-items-center text-dark" href="./verification_queue.html">
+           <i class="fas fa-user-check me-2 text-secondary">
+           </i>
+           Verification Queue
+          </a>
+         </li>
+        </ul>
+        <div class="text-uppercase small fw-bold text-muted mb-2">
+         Analytics &amp; Reports
+        </div>
+        <ul class="nav nav-pills flex-column gap-1">
+         <li class="nav-item">
+          <a class="nav-link d-flex align-items-center text-dark" href="./analytics_dashboard.html">
+           <i class="fas fa-chart-line me-2 text-secondary">
+           </i>
+           Analytics Dashboard
+          </a>
+         </li>
+        </ul>
+       </div>
+       <style>
+        #sidebarAdmin .nav-link{border-radius:.5rem;}
+              #sidebarAdmin .nav-link:hover{background:#eef2ff;}
+              #sidebarAdmin .nav-link.active{background:#1E3A8A;color:#fff;}
+       </style>
+      </aside>
+     </div>
+     <!-- Main Panel -->
+     <main class="col ps-lg-0">
+      <div class="main-panel">
+       <!-- System feedback alert -->
+       <div class="alert alert-info d-flex align-items-center justify-content-between" role="alert">
+        <div>
+         <i class="fa-solid fa-circle-info me-2">
+         </i>
+         Weekly engagement is up by
+         <strong>
+          14%
+         </strong>
+         compared to last week.
+        </div>
+        <a class="btn btn-sm btn-info text-white" href="./analytics_dashboard.html">
+         <i class="fa-solid fa-arrow-trend-up me-1">
+         </i>
+         View details
+        </a>
+       </div>
+       <!-- Page Header -->
+       <div class="page-header">
+        <div class="d-flex align-items-center gap-2">
+         <h1 class="page-title mb-0">
+          Admin Dashboard
+         </h1>
+         <span class="badge-soft info ms-1">
+          <i class="fa-solid fa-shield-halved me-1">
+          </i>
+          Overview
+         </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <button class="btn btn-light" id="refreshBtn">
+          <i class="fa-solid fa-rotate me-1">
+          </i>
+          Refresh
+         </button>
+         <div aria-label="View Switcher" class="view-switcher" role="group">
+          <div class="option active">
+           <i class="fa-solid fa-grid-2">
+           </i>
+          </div>
+          <div class="option">
+           <i class="fa-solid fa-table">
+           </i>
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Key Metrics Summary -->
+       <div class="row g-3" id="kpiGrid">
+        <!-- Total Users -->
+        <div class="col-12 col-sm-6 col-lg-3">
+         <div class="metric-card h-100">
+          <div class="d-flex align-items-center justify-content-between">
+           <div class="metric-title">
+            Total Users
+           </div>
+           <div class="text-primary">
+            <i class="fa-solid fa-users">
+            </i>
+           </div>
+          </div>
+          <div class="metric-value" id="kpiTotalUsers">
+           <span class="skeleton skeleton-line">
+           </span>
+          </div>
+          <div class="text-muted small">
+           All registered and verified users
+          </div>
+         </div>
+        </div>
+        <!-- Mentorship Connections -->
+        <div class="col-12 col-sm-6 col-lg-3">
+         <div class="metric-card h-100">
+          <div class="d-flex align-items-center justify-content-between">
+           <div class="metric-title">
+            Mentorship Connections
+           </div>
+           <div class="text-success">
+            <i class="fa-solid fa-people-arrows">
+            </i>
+           </div>
+          </div>
+          <div class="metric-value" id="kpiMentorships">
+           <span class="skeleton skeleton-line">
+           </span>
+          </div>
+          <div class="text-muted small">
+           Successful mentor-mentee matches
+          </div>
+         </div>
+        </div>
+        <!-- Jobs Posted -->
+        <div class="col-12 col-sm-6 col-lg-3">
+         <div class="metric-card h-100">
+          <div class="d-flex align-items-center justify-content-between">
+           <div class="metric-title">
+            Jobs Posted
+           </div>
+           <div class="text-info">
+            <i class="fa-solid fa-briefcase">
+            </i>
+           </div>
+          </div>
+          <div class="metric-value" id="kpiJobs">
+           <span class="skeleton skeleton-line">
+           </span>
+          </div>
+          <div class="text-muted small">
+           Openings shared across the network
+          </div>
+         </div>
+        </div>
+        <!-- Pending Verifications (CTA) -->
+        <div class="col-12 col-sm-6 col-lg-3">
+         <a class="text-decoration-none" href="./verification_queue.html">
+          <div aria-label="Go to Verification Queue" class="metric-card h-100 alarm" role="button">
+           <div class="d-flex align-items-center justify-content-between">
+            <div class="metric-title text-warning">
+             Pending Verifications
+            </div>
+            <div class="text-warning">
+             <i class="fa-solid fa-id-card-clip">
+             </i>
+            </div>
+           </div>
+           <div class="metric-value highlight-info text-warning" id="kpiPending">
+            <span class="skeleton skeleton-line">
+            </span>
+           </div>
+           <div class="d-flex align-items-center text-warning">
+            <span class="fw-semibold">
+             Review now
+            </span>
+            <i class="fa-solid fa-arrow-right ms-2">
+            </i>
+           </div>
+          </div>
+         </a>
+        </div>
+       </div>
+       <!-- Analytics Snapshot -->
+       <div class="card mt-4">
+        <div class="card-header">
+         <div class="title d-flex align-items-center gap-2">
+          <i class="fa-solid fa-chart-area text-primary">
+          </i>
+          <span class="widget-title">
+           Analytics Snapshot
+          </span>
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <select class="form-select form-select-sm" id="timePeriod" style="min-width:180px;">
+           <option value="7">
+            Last 7 days
+           </option>
+           <option selected="" value="30">
+            Last 30 days
+           </option>
+           <option value="90">
+            Last 90 days
+           </option>
+          </select>
+          <a class="btn btn-info btn-sm text-white" href="./analytics_dashboard.html">
+           <i class="fa-solid fa-chart-column me-1">
+           </i>
+           View Full Analytics
+          </a>
+         </div>
+        </div>
+        <div class="card-body">
+         <div class="skeleton skeleton-block mb-3" id="chartsLoading" style="height:220px;">
+         </div>
+         <div class="row g-3" hidden="" id="chartsRow">
+          <div class="col-12 col-lg-7">
+           <div class="app-card p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+             <div class="fw-semibold">
+              User Growth
+             </div>
+             <div class="text-muted small">
+              New registrations
+             </div>
+            </div>
+            <canvas aria-label="User Growth Line Chart" height="140" id="userGrowthChart" role="img">
+            </canvas>
+           </div>
+          </div>
+          <div class="col-12 col-lg-5">
+           <div class="app-card p-3">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+             <div class="fw-semibold">
+              Engagement Activity
+             </div>
+             <div class="text-muted small">
+              Jobs &amp; Mentorships
+             </div>
+            </div>
+            <canvas aria-label="Engagement Activity Bar Chart" height="140" id="engagementChart" role="img">
+            </canvas>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Recent Registrations / Verification Overview -->
+       <div class="card mt-4">
+        <div class="card-header">
+         <div class="title d-flex align-items-center gap-2">
+          <i class="fa-solid fa-user-plus text-success">
+          </i>
+          <span class="widget-title">
+           Recent Registrations
+          </span>
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <div class="input-group input-group-sm">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-filter">
+            </i>
+           </span>
+           <input class="form-control" id="tableFilter" placeholder="Filter by name or email" type="text">
+           </input>
+          </div>
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table class="table table-theme align-middle mb-0" id="registrationsTable">
+           <thead>
+            <tr>
+             <th scope="col">
+              Name
+             </th>
+             <th scope="col">
+              Email
+             </th>
+             <th aria-sort="none" data-sort="joined" role="button" scope="col">
+              Joined
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th scope="col">
+              University
+             </th>
+             <th aria-sort="none" data-sort="status" role="button" scope="col">
+              Status
+              <i class="fa-solid fa-sort ms-1">
+              </i>
+             </th>
+             <th class="text-end" scope="col">
+              Actions
+             </th>
+            </tr>
+           </thead>
+           <tbody id="registrationsBody">
+            <!-- Rows injected by JS -->
+           </tbody>
+          </table>
+         </div>
+         <div class="d-flex align-items-center justify-content-between p-3 border-top flex-wrap gap-2">
+          <div class="small text-muted" id="paginationInfo">
+           Showing 1 to 6 of 18 entries
+          </div>
+          <nav aria-label="Recent registrations pagination">
+           <ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled">
+             <a aria-disabled="true" class="page-link" href="#" tabindex="-1">
+              Previous
+             </a>
+            </li>
+            <li aria-current="page" class="page-item active">
+             <a class="page-link" href="#">
+              1
+             </a>
+            </li>
+            <li class="page-item">
+             <a class="page-link" href="#">
+              2
+             </a>
+            </li>
+            <li class="page-item">
+             <a class="page-link" href="#">
+              3
+             </a>
+            </li>
+            <li class="page-item">
+             <a class="page-link" href="#">
+              Next
+             </a>
+            </li>
+           </ul>
+          </nav>
+         </div>
+        </div>
+       </div>
+      </div>
+     </main>
+    </div>
+   </div>
+  </div>
+  <!-- Footer -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/footerlogo/18/18';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect Admin
+     </span>
+    </div>
+    <ul class="nav small align-items-center">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./verification_queue.html">
+       <i class="fas fa-user-check me-1">
+       </i>
+       Verify Users
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./analytics_dashboard.html">
+       <i class="fas fa-chart-line me-1">
+       </i>
+       Analytics
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./terms.html">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./privacy.html">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Toast Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="refreshToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      Dashboard refreshed successfully.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- JS: Bootstrap, Chart.js, Zoom plugin, SweetAlert2 -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <script>
+   // Utility: number formatting
+const fmt = new Intl.NumberFormat('en-US');
+
+// Mock data sources (simulate API calls)
+function fetchStats() {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve({
+                totalUsers: 12748,
+                mentorshipConnections: 2431,
+                jobsPosted: 389,
+                pendingVerifications: 18
+            });
+        }, 700);
+    });
+}
+
+function fetchAnalyticsSnapshot(periodDays) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            const days = Number(periodDays);
+            const labels = [];
+            const registrations = [];
+            const jobs = [];
+            const mentorships = [];
+            for (let i = days - 1; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                labels.push(`${d.getMonth() + 1}/${d.getDate()}`);
+                const base = 50 + Math.round(Math.random() * 30);
+                registrations.push(base + Math.round(Math.sin(i / 3) * 12));
+                jobs.push(5 + Math.round(Math.random() * 10));
+                mentorships.push(8 + Math.round(Math.random() * 12));
+            }
+            resolve({
+                labels,
+                registrations,
+                jobs,
+                mentorships
+            });
+        }, 800);
+    });
+}
+
+// Recent registrations mock table data
+let registrationsData = [{
+    name: 'Aditi Sharma',
+    email: 'aditi.sharma@example.edu',
+    joined: '2025-08-09',
+    university: 'Stanford University',
+    status: 'Pending'
+}, {
+    name: 'Michael Chen',
+    email: 'mchen@alumni.org',
+    joined: '2025-08-08',
+    university: 'MIT',
+    status: 'Pending'
+}, {
+    name: 'Sofia Garcia',
+    email: 's.garcia@uni.mx',
+    joined: '2025-08-08',
+    university: 'UNAM',
+    status: 'Verified'
+}, {
+    name: "Liam O'Connor",
+    email: 'liam.oconnor@college.ie',
+    joined: '2025-08-07',
+    university: 'Trinity College Dublin',
+    status: 'Pending'
+}, {
+    name: 'Priya Nair',
+    email: 'priya.nair@iitb.ac.in',
+    joined: '2025-08-07',
+    university: 'IIT Bombay',
+    status: 'Verified'
+}, {
+    name: 'Daniel Kim',
+    email: 'd.kim@ucla.edu',
+    joined: '2025-08-06',
+    university: 'UCLA',
+    status: 'Pending'
+}];
+
+// State
+let userGrowthChart, engagementChart;
+
+function renderKPIs(stats) {
+    document.getElementById('kpiTotalUsers').textContent = fmt.format(stats.totalUsers);
+    document.getElementById('kpiMentorships').textContent = fmt.format(stats.mentorshipConnections);
+    document.getElementById('kpiJobs').textContent = fmt.format(stats.jobsPosted);
+    document.getElementById('kpiPending').textContent = fmt.format(stats.pendingVerifications);
+    document.getElementById('navPendingBadge').textContent = fmt.format(stats.pendingVerifications);
+}
+
+function renderCharts(snapshot) {
+    const {
+        labels,
+        registrations,
+        jobs,
+        mentorships
+    } = snapshot;
+
+    // Destroy if exist
+    if (userGrowthChart) userGrowthChart.destroy();
+    if (engagementChart) engagementChart.destroy();
+
+    const growthCtx = document.getElementById('userGrowthChart').getContext('2d');
+    const engageCtx = document.getElementById('engagementChart').getContext('2d');
+
+    userGrowthChart = new Chart(growthCtx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'New Users',
+                data: registrations,
+                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-info').trim() || '#0099D2',
+                backgroundColor: 'rgba(0,153,210,0.12)',
+                tension: 0.3,
+                fill: true,
+                pointRadius: 2.5,
+                pointHoverRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                zoom: {
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    },
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    engagementChart = new Chart(engageCtx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Jobs Posted',
+                data: jobs,
+                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--color-warning').trim() || '#FFA500'
+            }, {
+                label: 'Mentorships Formed',
+                data: mentorships,
+                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--color-success').trim() || '#00774E'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                },
+                legend: {
+                    position: 'bottom'
+                },
+                zoom: {
+                    zoom: {
+                        wheel: {
+                            enabled: true
+                        },
+                        pinch: {
+                            enabled: true
+                        },
+                        mode: 'x'
+                    },
+                    pan: {
+                        enabled: true,
+                        mode: 'x'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    stacked: false,
+                    grid: {
+                        display: false
+                    }
+                },
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+
+function renderTableRows(data) {
+    const tbody = document.getElementById('registrationsBody');
+    tbody.innerHTML = '';
+    for (const row of data) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="d-flex align-items-center">
+              <span class="status-dot ${row.status === 'Pending' ? 'warning' : 'success'} me-2"></span>
+              <div>
+                <div class="fw-semibold">${row.name}</div>
+                <div class="small text-muted">${row.university}</div>
+              </div>
+            </div>
+          </td>
+          <td><a href="mailto:${row.email}">${row.email}</a></td>
+          <td><span class="text-nowrap">${formatDate(row.joined)}</span></td>
+          <td>${row.university}</td>
+          <td>${renderStatusBadge(row.status)}</td>
+          <td class="text-end">
+            <div class="btn-group btn-group-sm" role="group">
+              <a href="./user_profile.html" class="btn btn-light"><i class="fa-regular fa-id-card"></i> View</a>
+              ${row.status === 'Pending' ? `<button class="btn btn-success" data-action="verify" data-email="${row.email}"><i class="fa-solid fa-check"></i> Verify</button>` : ''}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+    }
+    updatePendingCounts();
+}
+
+function renderStatusBadge(status) {
+    if (status === 'Verified') return '<span class="badge bg-success-subtle text-success border border-success">Verified</span>';
+    if (status === 'Pending') return '<span class="badge bg-warning-subtle text-dark border border-warning">Pending</span>';
+    return `<span class="badge bg-secondary">${status}</span>`;
+}
+
+function formatDate(iso) {
+    const d = new Date(iso + 'T12:00:00');
+    return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function attachTableEvents() {
+    const tbody = document.getElementById('registrationsBody');
+    tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action="verify"]');
+        if (!btn) return;
+        const email = btn.getAttribute('data-email');
+        const user = registrationsData.find(r => r.email === email);
+        if (!user) return;
+        Swal.fire({
+            title: 'Approve Verification?',
+            text: `Approve verification for ${user.name}?`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Approve',
+            cancelButtonText: 'Cancel'
+        }).then(res => {
+            if (res.isConfirmed) {
+                user.status = 'Verified';
+                renderTableRows(registrationsData);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Verified',
+                    text: `${user.name} is now verified.`,
+                    timer: 1400,
+                    showConfirmButton: false
+                });
+            }
+        });
+    });
+}
+
+function setupSorting() {
+    const thead = document.querySelector('#registrationsTable thead');
+    thead.addEventListener('click', (e) => {
+        const th = e.target.closest('th[data-sort]');
+        if (!th) return;
+        const key = th.getAttribute('data-sort');
+        const current = th.getAttribute('aria-sort');
+        const next = current === 'ascending' ? 'descending' : 'ascending';
+        // reset others
+        thead.querySelectorAll('th[aria-sort]').forEach(el => el.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', next);
+        registrationsData.sort((a, b) => {
+            let comp = 0;
+            if (key === 'joined') comp = new Date(a.joined) - new Date(b.joined);
+            if (key === 'status') comp = a.status.localeCompare(b.status);
+            return next === 'ascending' ? comp : -comp;
+        });
+        renderTableRows(registrationsData);
+    });
+}
+
+function setupFiltering() {
+    const input = document.getElementById('tableFilter');
+    input.addEventListener('input', () => {
+        const q = input.value.toLowerCase().trim();
+        const filtered = registrationsData.filter(r =>
+            r.name.toLowerCase().includes(q) || r.email.toLowerCase().includes(q)
+        );
+        renderTableRows(filtered);
+        document.getElementById('paginationInfo').textContent = `Showing 1 to ${filtered.length} of 18 entries`;
+    });
+}
+
+function updatePendingCounts() {
+    const pending = registrationsData.filter(r => r.status === 'Pending').length;
+    // keep header badge reflective of KPI if available, otherwise use table's pending
+    const kpiPending = document.getElementById('kpiPending');
+    if (kpiPending && kpiPending.textContent && !isNaN(Number(kpiPending.textContent.replace(/,/g, '')))) {
+        // do not override KPI
+    } else {
+        document.getElementById('kpiPending').textContent = fmt.format(pending);
+    }
+    document.getElementById('navPendingBadge').textContent = fmt.format(pending);
+}
+
+async function loadDashboard(initial = false) {
+    try {
+        // KPIs
+        const stats = await fetchStats();
+        renderKPIs(stats);
+
+        // Charts
+        const period = document.getElementById('timePeriod').value;
+        const snapshot = await fetchAnalyticsSnapshot(period);
+        document.getElementById('chartsLoading').hidden = true;
+        document.getElementById('chartsRow').hidden = false;
+        renderCharts(snapshot);
+
+        // Table
+        renderTableRows(registrationsData);
+
+        if (!initial) {
+            const toast = new bootstrap.Toast(document.getElementById('refreshToast'));
+            toast.show();
+        }
+    } catch (err) {
+        console.error(err);
+        Swal.fire({
+            icon: 'error',
+            title: 'Load failed',
+            text: 'Unable to load dashboard data. Please try again.'
+        });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize
+    loadDashboard(true);
+    attachTableEvents();
+    setupSorting();
+    setupFiltering();
+
+    // Refresh button
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+        // show skeleton again for charts
+        document.getElementById('chartsLoading').hidden = false;
+        document.getElementById('chartsRow').hidden = true;
+        loadDashboard();
+    });
+
+    // Time period change
+    document.getElementById('timePeriod').addEventListener('change', async (e) => {
+        document.getElementById('chartsLoading').hidden = false;
+        document.getElementById('chartsRow').hidden = true;
+        const snapshot = await fetchAnalyticsSnapshot(e.target.value);
+        document.getElementById('chartsLoading').hidden = true;
+        document.getElementById('chartsRow').hidden = false;
+        renderCharts(snapshot);
+    });
+});
+  </script>
+ </body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect — Home
+  </title>
+  <!-- Poppins Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Site Theme -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page specific CSS -->
+   <link href="home_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (for public/unauthenticated pages). Sidebar is not needed on Home Page per requirements -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+     <img alt="Alumni Connect Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/28/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#publicNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNavbar">
+     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+       <a aria-current="page" class="nav-link active" href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html#features">
+        Features
+       </a>
+      </li>
+     </ul>
+     <div class="d-flex gap-2">
+      <a class="btn btn-outline-light" href="./login_page.html">
+       Log In
+      </a>
+      <a class="btn" href="./registration_page.html" style="background:#10B981;color:#0b2a1f;">
+       Sign Up
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Notification / System feedback area -->
+  <div aria-atomic="true" aria-live="polite" class="container mt-3">
+   <div class="alert alert-info alert-dismissible fade show" role="alert">
+    <strong>
+     Update:
+    </strong>
+    We just surpassed 25,000 successful alumni-student connections this year!
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="alert" type="button">
+    </button>
+   </div>
+  </div>
+  <main class="flex-fill">
+   <!-- Hero Section -->
+   <section class="hero-section position-relative overflow-hidden">
+    <div class="container py-5 py-lg-6 position-relative" style="z-index:2;">
+     <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+       <h1 class="display-5 fw-bold mb-3">
+        Connect, Grow, and Succeed with Your Alumni Network.
+       </h1>
+       <p class="lead text-muted mb-4">
+        Alumni Connect is the trusted platform that bridges the gap between students and alumni for mentorship, career advice, and job opportunities.
+       </p>
+       <div class="d-flex gap-3 flex-wrap">
+        <a class="btn btn-primary btn-lg" href="./registration_page.html" id="joinNowBtn">
+         <i class="fa-solid fa-user-plus me-2">
+         </i>
+         Join Now
+        </a>
+        <button class="btn btn-light btn-lg" id="seeDemoBtn">
+         <i class="fa-solid fa-circle-play me-2 text-primary">
+         </i>
+         See how it works
+        </button>
+       </div>
+       <div class="d-flex align-items-center gap-3 mt-4 text-muted small">
+        <i class="fa-solid fa-shield-halved text-success">
+        </i>
+        <span>
+         Verified alumni. Private messaging. Secure by design.
+        </span>
+       </div>
+      </div>
+      <div class="col-lg-5">
+       <div class="card shadow-1 border-0">
+        <div class="ratio ratio-4x3 rounded-top" style="background:#e8ebf3;">
+         <img alt="Alumni networking" class="w-100 h-100 object-fit-cover rounded-top" onerror="this.onerror=null;this.src='https://picsum.photos/seed/network/800/600';" src="https://picsum.photos/id/433/800/600"/>
+        </div>
+        <div class="card-body">
+         <div class="d-flex align-items-center gap-3">
+          <div class="avatar sm overflow-hidden">
+           <img alt="" class="w-100 h-100 object-fit-cover" src="https://picsum.photos/id/64/56/56"/>
+          </div>
+          <div>
+           <div class="fw-semibold">
+            “Found my mentor in 10 minutes.”
+           </div>
+           <small class="text-muted">
+            Computer Science, Class of 2022
+           </small>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="hero-bg-shape">
+    </div>
+   </section>
+   <!-- Trust / Social Proof & Growth -->
+   <section class="container py-5">
+    <div class="row g-4 align-items-stretch">
+     <div class="col-lg-5">
+      <div class="app-card h-100">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-chart-line text-primary">
+         </i>
+         <span class="widget-title">
+          Community Growth
+         </span>
+        </div>
+       </div>
+       <div class="card-body">
+        <div class="skeleton" id="chartSkeleton" style="height:220px;border-radius:10px;">
+        </div>
+        <canvas aria-label="Community growth line chart" class="d-none" height="220" id="growthChart" role="img">
+        </canvas>
+       </div>
+      </div>
+     </div>
+     <div class="col-lg-7">
+      <div class="row g-3 h-100">
+       <div class="col-6">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Alumni
+         </div>
+         <div class="metric-value">
+          18,420
+         </div>
+         <div class="text-muted">
+          Verified across 75 universities
+         </div>
+        </div>
+       </div>
+       <div class="col-6">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Students
+         </div>
+         <div class="metric-value">
+          12,780
+         </div>
+         <div class="text-muted">
+          Actively seeking mentors
+         </div>
+        </div>
+       </div>
+       <div class="col-6">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Connections
+         </div>
+         <div class="metric-value text-success">
+          25,300
+         </div>
+         <div class="text-muted">
+          Made this year
+         </div>
+        </div>
+       </div>
+       <div class="col-6">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Jobs Posted
+         </div>
+         <div class="metric-value text-info">
+          1,240
+         </div>
+         <div class="text-muted">
+          New roles shared by alumni
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Features Section -->
+   <section class="py-5 bg-light" id="features">
+    <div class="container">
+     <div class="page-header mb-4">
+      <h2 class="page-title">
+       What you can do with Alumni Connect
+      </h2>
+     </div>
+     <div class="row g-4">
+      <!-- Feature Card 1 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-primary-soft text-primary">
+          <i class="fa-solid fa-user-graduate">
+          </i>
+         </div>
+         <h3 class="h5">
+          Smart Mentorship Matching
+         </h3>
+         <p class="text-muted">
+          Get matched with relevant alumni mentors based on your goals, skills, and interests.
+         </p>
+        </div>
+       </div>
+      </div>
+      <!-- Feature Card 2 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-success-soft text-success">
+          <i class="fa-solid fa-shield-check">
+          </i>
+         </div>
+         <h3 class="h5">
+          Verified Alumni Profiles
+         </h3>
+         <p class="text-muted">
+          Every alumni identity is verified to maintain trust and safety within the network.
+         </p>
+        </div>
+       </div>
+      </div>
+      <!-- Feature Card 3 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-info-soft text-info">
+          <i class="fa-solid fa-briefcase">
+          </i>
+         </div>
+         <h3 class="h5">
+          Opportunities Marketplace
+         </h3>
+         <p class="text-muted">
+          Discover internships, jobs, and referrals posted by alumni from top companies.
+         </p>
+        </div>
+       </div>
+      </div>
+      <!-- Feature Card 4 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-warning-soft text-warning">
+          <i class="fa-solid fa-magnifying-glass">
+          </i>
+         </div>
+         <h3 class="h5">
+          AI-Powered Search
+         </h3>
+         <p class="text-muted">
+          Quickly find people, topics, and opportunities with smart filters and suggestions.
+         </p>
+        </div>
+       </div>
+      </div>
+      <!-- Feature Card 5 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-secondary-soft text-secondary">
+          <i class="fa-solid fa-comments">
+          </i>
+         </div>
+         <h3 class="h5">
+          Private Messaging
+         </h3>
+         <p class="text-muted">
+          Chat 1:1 with mentors and peers. Share files, schedule calls, and follow up easily.
+         </p>
+        </div>
+       </div>
+      </div>
+      <!-- Feature Card 6 -->
+      <div class="col-md-6 col-lg-4">
+       <div class="app-card h-100">
+        <div class="card-body">
+         <div class="feature-icon mb-3 bg-error-soft text-danger">
+          <i class="fa-solid fa-calendar-days">
+          </i>
+         </div>
+         <h3 class="h5">
+          Events &amp; Webinars
+         </h3>
+         <p class="text-muted">
+          Join alumni-led workshops, AMAs, and webinars to stay ahead in your career.
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Recent Jobs Preview (table/list demo with filtering/sorting) -->
+   <section class="container py-5">
+    <div class="page-header mb-3">
+     <h2 class="page-title">
+      Latest Roles from Our Community
+     </h2>
+     <a class="btn btn-light" href="./job_board.html">
+      <i class="fa-solid fa-list me-2">
+      </i>
+      View All Jobs
+     </a>
+    </div>
+    <div class="app-card mb-3">
+     <div class="card-header">
+      <div class="d-flex align-items-center gap-2">
+       <i class="fa-solid fa-filter text-muted">
+       </i>
+       <span class="widget-title">
+        Filter &amp; Sort
+       </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+       <input aria-label="Search jobs" class="form-control form-control-sm" id="jobSearch" placeholder="Search roles, companies, locations..." type="search"/>
+       <div class="view-switcher">
+        <div class="option active" title="Table view">
+         <i class="fa-solid fa-table">
+         </i>
+        </div>
+        <div class="option" title="Grid view">
+         <i class="fa-solid fa-grid-2">
+         </i>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="card-body p-0">
+      <div class="table-responsive">
+       <table class="table table-hover align-middle mb-0" id="jobsTable">
+        <thead class="table-light">
+         <tr>
+          <th class="sortable" data-key="role" role="button" scope="col">
+           Role
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="company" role="button" scope="col">
+           Company
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="location" role="button" scope="col">
+           Location
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="sortable" data-key="date" role="button" scope="col">
+           Posted
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th scope="col">
+           Type
+          </th>
+          <th class="sortable" data-key="salary" role="button" scope="col">
+           Salary
+           <i class="fa-solid fa-sort ms-1 text-muted">
+           </i>
+          </th>
+          <th class="text-end" scope="col">
+           Actions
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <!-- Rows populated from mock data below -->
+        </tbody>
+       </table>
+      </div>
+     </div>
+     <div class="card-footer d-flex align-items-center justify-content-between">
+      <small class="text-muted" id="paginationInfo">
+       Showing 0–0 of 0
+      </small>
+      <div aria-label="Pagination controls" class="btn-group btn-group-sm" role="group">
+       <button class="btn btn-light" disabled="" type="button">
+        <i class="fa-solid fa-angle-left">
+        </i>
+       </button>
+       <button class="btn btn-light" disabled="" type="button">
+        <i class="fa-solid fa-angle-right">
+        </i>
+       </button>
+      </div>
+     </div>
+    </div>
+    <div class="alert alert-warning mb-0" role="alert">
+     Tip: Create a profile to unlock personalized job recommendations from alumni at your dream companies.
+    </div>
+   </section>
+   <!-- Final Call to Action -->
+   <section class="cta-section py-5" id="cta">
+    <div class="container">
+     <div class="app-card border-0 cta-card text-center">
+      <div class="card-body py-5">
+       <h2 class="mb-3">
+        Ready to build your professional network?
+       </h2>
+       <p class="text-muted mb-4">
+        Join thousands of peers and alumni shaping their careers together.
+       </p>
+       <a class="btn btn-primary btn-lg" href="./registration_page.html" id="finalCtaBtn">
+        <i class="fa-solid fa-rocket me-2">
+        </i>
+        Get Started Today
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/foot/20/20';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./terms.html">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./privacy.html">
+       Privacy
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./contact.html">
+       Contact
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Toast container (optional system feedback) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="polite" class="toast align-items-center text-bg-primary border-0" id="welcomeToast" role="status">
+    <div class="d-flex">
+     <div class="toast-body">
+      🎉 Welcome! Explore features and join the network.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap 5 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js for simple viz -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js">
+  </script>
+  <script>
+   // Mock data for Jobs table
+const jobsData = [{
+    role: 'Software Engineer (Backend)',
+    company: 'TechNova Inc.',
+    location: 'San Francisco, CA',
+    date: '2025-08-10',
+    type: 'Full-time',
+    salary: 148500,
+    link: './job_details.html'
+}, {
+    role: 'Data Analyst',
+    company: 'InsightWorks',
+    location: 'New York, NY',
+    date: '2025-08-05',
+    type: 'Full-time',
+    salary: 92000,
+    link: './job_details.html'
+}, {
+    role: 'Product Manager',
+    company: 'Nimbus Labs',
+    location: 'Seattle, WA',
+    date: '2025-07-29',
+    type: 'Full-time',
+    salary: 132000,
+    link: './job_details.html'
+}, {
+    role: 'UX/UI Designer',
+    company: 'BrightPixel',
+    location: 'Remote',
+    date: '2025-07-23',
+    type: 'Contract',
+    salary: 68000,
+    link: './job_details.html'
+}, {
+    role: 'ML Research Intern',
+    company: 'Visionary AI',
+    location: 'Boston, MA',
+    date: '2025-07-17',
+    type: 'Internship',
+    salary: 32000,
+    link: './job_details.html'
+}, {
+    role: 'DevOps Engineer',
+    company: 'CloudBridge',
+    location: 'Austin, TX',
+    date: '2025-07-12',
+    type: 'Full-time',
+    salary: 125000,
+    link: './job_details.html'
+}, ];
+
+const state = {
+    sortKey: null,
+    sortDir: 'asc',
+    filtered: [...jobsData]
+};
+
+function formatCurrency(num) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: 0
+    }).format(num);
+}
+
+function formatDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function renderJobsTable() {
+    const tbody = document.querySelector('#jobsTable tbody');
+    tbody.innerHTML = '';
+    state.filtered.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.role}</td>
+          <td>${row.company}</td>
+          <td>${row.location}</td>
+          <td>${formatDate(row.date)}</td>
+          <td><span class="badge bg-light text-dark">${row.type}</span></td>
+          <td>${formatCurrency(row.salary)}</td>
+          <td class="text-end">
+            <a href="${row.link}" class="btn btn-sm btn-primary"><i class="fa-solid fa-eye me-1"></i>View</a>
+          </td>
+        `;
+        tbody.appendChild(tr);
+    });
+    const info = document.getElementById('paginationInfo');
+    info.textContent = `Showing 1–${state.filtered.length} of ${state.filtered.length}`;
+}
+
+function sortData(key) {
+    if (state.sortKey === key) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+        state.sortKey = key;
+        state.sortDir = 'asc';
+    }
+    const dir = state.sortDir === 'asc' ? 1 : -1;
+    state.filtered.sort((a, b) => {
+        if (key === 'salary') return (a.salary - b.salary) * dir;
+        if (key === 'date') return (new Date(a.date) - new Date(b.date)) * dir;
+        return (a[key].toString().localeCompare(b[key].toString())) * dir;
+    });
+    renderJobsTable();
+}
+
+function filterData(q) {
+    const query = q.trim().toLowerCase();
+    if (!query) {
+        state.filtered = [...jobsData];
+        return;
+    }
+    state.filtered = jobsData.filter(j => (
+        j.role.toLowerCase().includes(query) ||
+        j.company.toLowerCase().includes(query) ||
+        j.location.toLowerCase().includes(query) ||
+        j.type.toLowerCase().includes(query)
+    ));
+}
+
+function initSortingFiltering() {
+    document.querySelectorAll('#jobsTable thead .sortable').forEach(th => {
+        th.addEventListener('click', () => sortData(th.dataset.key));
+    });
+    document.getElementById('jobSearch').addEventListener('input', (e) => {
+        filterData(e.target.value);
+        renderJobsTable();
+    });
+}
+
+function initChart() {
+    const canvas = document.getElementById('growthChart');
+    const skeleton = document.getElementById('chartSkeleton');
+    // Simulate loading
+    setTimeout(() => {
+        skeleton.classList.add('d-none');
+        canvas.classList.remove('d-none');
+        const styles = getComputedStyle(document.documentElement);
+        const primary = styles.getPropertyValue('--color-primary').trim() || '#1E3A8A';
+        const ctx = canvas.getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                datasets: [{
+                    label: 'New members',
+                    data: [500, 700, 850, 1200, 1600, 1900, 2300, 2800],
+                    borderColor: primary,
+                    backgroundColor: 'rgba(30,58,138,0.1)',
+                    fill: true,
+                    tension: 0.35,
+                    pointRadius: 3,
+                    pointBackgroundColor: primary
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        },
+                        ticks: {
+                            stepSize: 500
+                        }
+                    }
+                }
+            }
+        });
+    }, 700);
+}
+
+function initSweetAlert() {
+    const demoBtn = document.getElementById('seeDemoBtn');
+    demoBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({
+            title: 'See how Alumni Connect works',
+            html: '<div class="text-start">\n                <p>Discover mentorship matching, verified alumni, and job referrals — all in one secure platform.</p>\n                <ul class="list-unstyled small">\n                  <li><i class="fa-solid fa-check text-success me-2"></i>Build your profile</li>\n                  <li><i class="fa-solid fa-check text-success me-2"></i>Get matched with mentors</li>\n                  <li><i class="fa-solid fa-check text-success me-2"></i>Apply to curated roles</li>\n                </ul>\n              </div>',
+            icon: 'info',
+            confirmButtonText: 'Get Started',
+            confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#1E3A8A'
+        }).then((res) => {
+            if (res.isConfirmed) window.location.href = './registration_page.html';
+        });
+    });
+}
+
+function showWelcomeToast() {
+    const toastEl = document.getElementById('welcomeToast');
+    if (!toastEl) return;
+    const t = new bootstrap.Toast(toastEl, {
+        delay: 4000
+    });
+    t.show();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initSortingFiltering();
+    renderJobsTable();
+    initChart();
+    initSweetAlert();
+    showWelcomeToast();
+});
+  </script>
+ </body>
+</html>

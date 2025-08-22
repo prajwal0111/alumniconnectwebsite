@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Submit Candidate Referral - Alumni Connect
+  </title>
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- Global Theme Styles -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="referral_form.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body>
+  <div class="page-wrapper d-flex flex-column min-vh-100">
+   <!-- Header (Common Component) -->
+   <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+    <div class="container-fluid">
+     <button aria-controls="sidebarAlumniJobs" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarAlumniJobs" data-bs-toggle="collapse" type="button">
+      <i class="fas fa-bars">
+      </i>
+     </button>
+     <a class="navbar-brand d-flex align-items-center" href="./user_dashboard.html">
+      <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/26/26'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+      <span>
+       Alumni Connect
+      </span>
+     </a>
+     <button aria-controls="alumniJobsNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#alumniJobsNavbar" data-bs-toggle="collapse" type="button">
+      <span class="navbar-toggler-icon">
+      </span>
+     </button>
+     <div class="collapse navbar-collapse" id="alumniJobsNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+       <li class="nav-item me-2">
+        <a class="btn btn-sm" href="./post_job.html" style="background:#10B981;color:#0b2a1f;">
+         <i class="fas fa-plus-circle me-1">
+         </i>
+         Post Job
+        </a>
+       </li>
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-center">
+       <li class="nav-item dropdown me-2">
+        <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown2" role="button">
+         <i class="fas fa-bell">
+         </i>
+         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+          1
+         </span>
+        </a>
+        <ul aria-labelledby="notifDropdown2" class="dropdown-menu dropdown-menu-end">
+         <li>
+          <h6 class="dropdown-header">
+           Notifications
+          </h6>
+         </li>
+         <li>
+          <a class="dropdown-item" href="./job_management.html">
+           New application received
+          </a>
+         </li>
+        </ul>
+       </li>
+       <li class="nav-item me-2">
+        <a class="nav-link position-relative" href="./chat_page.html">
+         <i class="fas fa-envelope">
+         </i>
+        </a>
+       </li>
+       <li class="nav-item dropdown">
+        <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="alumniMenu" role="button">
+         <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/28/28'" src="https://via.placeholder.com/28"/>
+         John Doe
+        </a>
+        <ul aria-labelledby="alumniMenu" class="dropdown-menu dropdown-menu-end">
+         <li>
+          <a class="dropdown-item" href="./user_profile.html">
+           <i class="fas fa-id-badge me-2">
+           </i>
+           My Profile
+          </a>
+         </li>
+         <li>
+          <a class="dropdown-item" href="./edit_profile.html">
+           <i class="fas fa-user-cog me-2">
+           </i>
+           Settings
+          </a>
+         </li>
+         <li>
+          <hr class="dropdown-divider"/>
+         </li>
+         <li>
+          <a class="dropdown-item" href="./login_page.html">
+           <i class="fas fa-sign-out-alt me-2">
+           </i>
+           Logout
+          </a>
+         </li>
+        </ul>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </nav>
+   <!-- Main Layout: Sidebar + Content -->
+   <div class="flex-grow-1">
+    <div class="d-flex">
+     <!-- Sidebar (Common Component) -->
+     <aside class="collapse d-lg-block bg-light border-end" id="sidebarAlumniJobs" style="width:280px;min-height:100vh;">
+      <div class="p-3 border-bottom" style="background:#F8FAFC;">
+       <a class="d-flex align-items-center text-decoration-none" href="./user_dashboard.html">
+        <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo2/34/34'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+        <span class="fw-bold text-dark">
+         Alumni Connect
+        </span>
+       </a>
+      </div>
+      <div class="p-3 border-bottom">
+       <div class="d-flex align-items-center">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/40/40'" src="https://via.placeholder.com/40"/>
+        <div>
+         <div class="fw-semibold">
+          John Doe
+         </div>
+         <div class="text-muted small">
+          Alumnus
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-3">
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Jobs (Alumni)
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./post_job.html">
+          <i class="fas fa-plus-circle me-2 text-secondary">
+          </i>
+          Post a Job
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./job_management.html">
+          <i class="fas fa-tasks me-2 text-secondary">
+          </i>
+          Job Management
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark active" href="./referral_form.html">
+          <i class="fas fa-share-square me-2 text-secondary">
+          </i>
+          Candidate Referrals
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Quick Access
+       </div>
+       <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./job_board.html">
+          <i class="fas fa-briefcase me-2 text-secondary">
+          </i>
+          Job Board
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./chat_page.html">
+          <i class="fas fa-comments me-2 text-secondary">
+          </i>
+          Messages
+         </a>
+        </li>
+       </ul>
+      </div>
+      <style>
+       #sidebarAlumniJobs .nav-link{border-radius:.5rem;}
+            #sidebarAlumniJobs .nav-link:hover{background:#eef2ff;}
+            #sidebarAlumniJobs .nav-link.active{background:#1E3A8A;color:#fff;}
+      </style>
+     </aside>
+     <!-- Main Content -->
+     <main class="flex-grow-1 p-3 p-lg-4">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="breadcrumb mb-3">
+       <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+         <a href="./user_dashboard.html">
+          Dashboard
+         </a>
+        </li>
+        <li class="breadcrumb-item">
+         <a href="./job_management.html">
+          Job Management
+         </a>
+        </li>
+        <li class="breadcrumb-item">
+         <a href="./referral_form.html">
+          Candidate Referrals
+         </a>
+        </li>
+        <li aria-current="page" class="breadcrumb-item active">
+         Submit Referral
+        </li>
+       </ol>
+      </nav>
+      <div class="page-header">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-share-from-square text-primary">
+        </i>
+        <h1 class="page-title mb-0">
+         Submit Candidate Referral
+        </h1>
+       </div>
+       <div aria-label="view" class="view-switcher" role="group">
+        <div class="option active">
+         <i class="fa-solid fa-file-lines me-1">
+         </i>
+         Form
+        </div>
+       </div>
+      </div>
+      <!-- System feedback area -->
+      <div aria-live="polite" class="mb-3" id="systemFeedback">
+      </div>
+      <!-- Referral Submission Component -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="d-flex align-items-center gap-2">
+         <i class="fa-solid fa-briefcase text-primary">
+         </i>
+         <div>
+          <div class="widget-title mb-0" id="jobTitleDisplay">
+           Software Engineer - Backend
+          </div>
+          <small class="text-muted" id="companyNameDisplay">
+           Acme Robotics
+          </small>
+         </div>
+        </div>
+        <span class="badge-soft info">
+         <i class="fa-solid fa-id-badge me-1">
+         </i>
+         <span id="jobIdDisplay">
+          JOB-2025-00123
+         </span>
+        </span>
+       </div>
+       <div class="card-body">
+        <!-- Candidate Review List -->
+        <div class="mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+         <h5 class="mb-0">
+          Selected Candidates
+         </h5>
+         <div class="d-flex align-items-center gap-2">
+          <div class="input-group input-group-sm" style="max-width:260px;">
+           <span class="input-group-text bg-muted">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+           </span>
+           <input class="form-control" id="candidateSearch" placeholder="Search candidates..." type="text"/>
+          </div>
+          <div class="dropdown">
+           <button aria-expanded="false" class="btn btn-light btn-sm dropdown-toggle" data-bs-toggle="dropdown" type="button">
+            Actions
+           </button>
+           <ul class="dropdown-menu dropdown-menu-end">
+            <li>
+             <button class="dropdown-item" id="openAllProfiles">
+              <i class="fa-solid fa-up-right-from-square me-2">
+              </i>
+              Open all profiles
+             </button>
+            </li>
+           </ul>
+          </div>
+         </div>
+        </div>
+        <div class="row g-3" id="candidateList">
+         <!-- Skeleton placeholders while loading -->
+         <div class="col-md-6 col-xl-4">
+          <div class="candidate-card skeleton-card">
+          </div>
+         </div>
+         <div class="col-md-6 col-xl-4">
+          <div class="candidate-card skeleton-card">
+          </div>
+         </div>
+         <div class="col-md-6 col-xl-4">
+          <div class="candidate-card skeleton-card">
+          </div>
+         </div>
+        </div>
+        <!-- Referral Notes -->
+        <div class="mt-4">
+         <label class="form-label" for="referralNotes">
+          Additional Notes (optional)
+         </label>
+         <textarea class="form-control" id="referralNotes" maxlength="2000" placeholder="Add any additional notes for the hiring team (optional)" rows="4"></textarea>
+         <div class="d-flex justify-content-between mt-1">
+          <small class="text-muted">
+           These notes will be shared with the hiring team.
+          </small>
+          <small class="text-muted">
+           <span id="notesCount">
+            0
+           </span>
+           /2000
+          </small>
+         </div>
+        </div>
+       </div>
+       <div class="card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div class="text-muted small">
+         <i class="fa-solid fa-circle-info me-1">
+         </i>
+         You can submit multiple candidates at once.
+        </div>
+        <div class="d-flex gap-2">
+         <button class="btn btn-light" id="cancelBtn">
+          <i class="fa-solid fa-circle-xmark me-2">
+          </i>
+          Cancel
+         </button>
+         <button class="btn btn-primary" id="submitReferralBtn">
+          <span class="default-label">
+           <i class="fa-solid fa-paper-plane me-2">
+           </i>
+           Submit Referral
+          </span>
+          <span class="submitting-label d-none">
+           <span aria-hidden="true" class="spinner-border spinner-border-sm me-2" role="status">
+           </span>
+           Submitting...
+          </span>
+         </button>
+        </div>
+       </div>
+      </section>
+      <!-- Status Distribution + History -->
+      <div class="row g-4">
+       <div class="col-lg-4">
+        <div class="app-card h-100">
+         <div class="card-header">
+          <div class="widget-title">
+           Referral Status Distribution
+          </div>
+         </div>
+         <div class="card-body">
+          <canvas aria-label="Referral status chart" height="200" id="statusChart">
+          </canvas>
+          <div class="mt-3 small text-muted">
+           Tip: Hover to see exact counts.
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="col-lg-8">
+        <div class="app-card h-100">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2">
+           <i class="fa-solid fa-clock-rotate-left text-primary">
+           </i>
+           <div class="widget-title">
+            Recent Referral History
+           </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+           <select class="form-select form-select-sm" id="historyFilter" style="width:auto;">
+            <option selected="" value="all">
+             All statuses
+            </option>
+            <option value="Submitted">
+             Submitted
+            </option>
+            <option value="Under Review">
+             Under Review
+            </option>
+            <option value="Interviewing">
+             Interviewing
+            </option>
+            <option value="Hired">
+             Hired
+            </option>
+            <option value="Rejected">
+             Rejected
+            </option>
+           </select>
+           <div class="input-group input-group-sm" style="max-width:240px;">
+            <span class="input-group-text bg-muted">
+             <i class="fa-solid fa-magnifying-glass">
+             </i>
+            </span>
+            <input class="form-control" id="historySearch" placeholder="Search by candidate..." type="text"/>
+           </div>
+          </div>
+         </div>
+         <div class="card-body p-0">
+          <div class="table-responsive">
+           <table class="table table-theme mb-0" id="historyTable">
+            <thead>
+             <tr>
+              <th class="sortable" data-sort="date" role="button">
+               Date
+               <i class="fa-solid fa-sort ms-1">
+               </i>
+              </th>
+              <th>
+               Candidate
+              </th>
+              <th>
+               Job
+              </th>
+              <th>
+               Status
+              </th>
+              <th class="text-end">
+               Actions
+              </th>
+             </tr>
+            </thead>
+            <tbody>
+             <!-- Rows injected by JS -->
+            </tbody>
+           </table>
+          </div>
+         </div>
+         <div class="card-footer d-flex justify-content-between align-items-center">
+          <small class="text-muted" id="historyInfo">
+           Showing 0 of 0
+          </small>
+          <nav aria-label="Pagination">
+           <ul class="pagination pagination-sm mb-0" id="historyPagination">
+            <!-- Simple pagination injected by JS if needed -->
+           </ul>
+          </nav>
+         </div>
+        </div>
+       </div>
+      </div>
+     </main>
+    </div>
+   </div>
+   <!-- Footer (Common Component) -->
+   <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+    <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+     <div class="d-flex align-items-center gap-2">
+      <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo3/18/18'" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+      <span class="text-muted small">
+       © 2025 Alumni Connect
+      </span>
+     </div>
+     <ul class="nav small align-items-center">
+      <li class="nav-item">
+       <a class="nav-link px-2 text-muted" href="./post_job.html">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link px-2 text-muted" href="./job_management.html">
+        <i class="fas fa-tasks me-1">
+        </i>
+        Manage Jobs
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link px-2 text-muted" href="./referral_form.html">
+        <i class="fas fa-share-square me-1">
+        </i>
+        Referrals
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link px-2 text-muted" href="./analytics_dashboard.html">
+        Analytics
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link px-2 text-muted" href="./user_dashboard.html">
+        Home
+       </a>
+      </li>
+     </ul>
+    </div>
+   </footer>
+  </div>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <!-- Day.js for dates -->
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js">
+  </script>
+  <!-- Bootstrap 5 Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Page State
+const state = {
+    jobId: 'JOB-2025-00123',
+    jobTitle: 'Software Engineer - Backend',
+    companyName: 'Acme Robotics',
+    candidateIds: [101, 102, 103, 104],
+    candidates: [],
+    notes: '',
+    submissionStatus: 'idle' // 'idle' | 'submitting'
+};
+
+// Try to read query params to override defaults
+(function readParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('jobId')) state.jobId = params.get('jobId');
+    if (params.get('jobTitle')) state.jobTitle = params.get('jobTitle');
+    if (params.get('companyName')) state.companyName = params.get('companyName');
+    if (params.get('candidateIds')) {
+        const arr = params.get('candidateIds').split(',').map(v => parseInt(v.trim(), 10)).filter(Boolean);
+        if (arr.length) state.candidateIds = arr;
+    }
+})();
+
+// UI References
+const els = {};
+
+document.addEventListener('DOMContentLoaded', () => {
+    els.jobTitleDisplay = document.getElementById('jobTitleDisplay');
+    els.companyNameDisplay = document.getElementById('companyNameDisplay');
+    els.jobIdDisplay = document.getElementById('jobIdDisplay');
+    els.candidateList = document.getElementById('candidateList');
+    els.notes = document.getElementById('referralNotes');
+    els.notesCount = document.getElementById('notesCount');
+    els.submitBtn = document.getElementById('submitReferralBtn');
+    els.cancelBtn = document.getElementById('cancelBtn');
+    els.systemFeedback = document.getElementById('systemFeedback');
+    els.candidateSearch = document.getElementById('candidateSearch');
+    els.openAllProfiles = document.getElementById('openAllProfiles');
+
+    // Render header info
+    els.jobTitleDisplay.textContent = state.jobTitle;
+    els.companyNameDisplay.textContent = state.companyName;
+    els.jobIdDisplay.textContent = state.jobId;
+
+    // Load candidates
+    fetchCandidates(state.candidateIds)
+        .then(cands => {
+            state.candidates = cands;
+            renderCandidates(cands);
+        })
+        .catch(err => {
+            showFeedback('danger', 'Failed to load candidates. Please try again.');
+            // Keep skeletons or show empty
+            els.candidateList.innerHTML = '<div class="col-12"><div class="alert alert-danger">Unable to fetch candidate details.</div></div>';
+        });
+
+    // Notes counter
+    els.notes.addEventListener('input', () => {
+        state.notes = els.notes.value;
+        els.notesCount.textContent = state.notes.length;
+    });
+
+    // Search filter
+    els.candidateSearch.addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        const filtered = state.candidates.filter(c => (c.name.toLowerCase().includes(q) || c.major.toLowerCase().includes(q) || c.skills.some(s => s.toLowerCase().includes(q))));
+        renderCandidates(filtered);
+    });
+
+    // Open all profiles
+    els.openAllProfiles.addEventListener('click', () => {
+        state.candidates.forEach(c => window.open(`./user_profile.html?userId=${encodeURIComponent(c.id)}`, '_blank'));
+    });
+
+    // Submit referral
+    els.submitBtn.addEventListener('click', onSubmitReferral);
+    // Cancel
+    els.cancelBtn.addEventListener('click', onCancel);
+
+    // History + Chart init
+    initHistory();
+    initStatusChart();
+});
+
+function showFeedback(type, message) {
+    els.systemFeedback.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show" role="alert">${message}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>`;
+}
+
+// Mock fetch of candidate profiles
+function fetchCandidates(ids) {
+    return new Promise((resolve, reject) => {
+        // Simulate latency
+        setTimeout(() => {
+            // 10% chance error
+            if (Math.random() < 0.05) return reject(new Error('Network error'));
+            const data = ids.map((id, idx) => ({
+                id,
+                name: [
+                    'Avery Johnson', 'Priya Nair', 'Liam Chen', 'Sofia Martinez', 'Ethan Walker', 'Maya Patel', 'Noah Kim', 'Zara Ali'
+                ][idx % 8] + ` #${id}`,
+                major: ['Computer Science', 'Information Systems', 'Electrical Engineering', 'Data Science'][idx % 4],
+                year: 2025 - (idx % 3),
+                skills: [
+                    ['Java', 'Spring Boot', 'MySQL'],
+                    ['Python', 'Flask', 'Pandas'],
+                    ['Node.js', 'Express', 'MongoDB'],
+                    ['Go', 'gRPC', 'Kubernetes']
+                ][idx % 4],
+                avatar: `https://picsum.photos/seed/candidate${id}/80/80`,
+                profileUrl: `./user_profile.html?userId=${encodeURIComponent(id)}`
+            }));
+            resolve(data);
+        }, 600);
+    });
+}
+
+function renderCandidates(list) {
+    if (!list || !list.length) {
+        els.candidateList.innerHTML = '<div class="col-12"><div class="empty-state"><div class="text-muted">No candidates selected.</div></div></div>';
+        return;
+    }
+    els.candidateList.innerHTML = list.map(c => `
+        <div class="col-md-6 col-xl-4">
+          <div class="candidate-card border rounded p-3 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center gap-3">
+              <img class="rounded-circle flex-shrink-0" src="${c.avatar}" alt="${c.name}" width="56" height="56" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fallback${c.id}/56/56?grayscale'">
+              <div class="flex-grow-1">
+                <div class="fw-semibold text-strong">${c.name}</div>
+                <div class="text-muted small">${c.major} • Class of ${c.year}</div>
+              </div>
+              <a href="${c.profileUrl}" target="_blank" class="btn btn-sm btn-outline-primary" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i></a>
+            </div>
+            <div class="mt-3 d-flex flex-wrap gap-1">
+              ${c.skills.map(s => `<span class="badge-soft info">${s}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+}
+
+async function onSubmitReferral() {
+    if (state.submissionStatus === 'submitting') return;
+    if (!state.candidates.length) {
+        showFeedback('warning', 'Please select at least one candidate to refer.');
+        return;
+    }
+    setSubmitting(true);
+
+    // Simulate API call
+    try {
+        const payload = {
+            jobId: state.jobId,
+            candidateIds: state.candidates.map(c => c.id),
+            notes: state.notes
+        };
+        await new Promise(res => setTimeout(res, 1200));
+        // Mock success
+        await Swal.fire({
+            icon: 'success',
+            title: 'Referral submitted',
+            text: 'Your referral has been sent to the hiring team.',
+            confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#1E3A8A'
+        });
+        window.location.href = './job_management.html';
+    } catch (e) {
+        showFeedback('danger', 'There was an error submitting your referral. Please try again.');
+    } finally {
+        setSubmitting(false);
+    }
+}
+
+function setSubmitting(isSubmitting) {
+    state.submissionStatus = isSubmitting ? 'submitting' : 'idle';
+    els.submitBtn.disabled = isSubmitting;
+    els.submitBtn.querySelector('.default-label').classList.toggle('d-none', isSubmitting);
+    els.submitBtn.querySelector('.submitting-label').classList.toggle('d-none', !isSubmitting);
+}
+
+function onCancel() {
+    Swal.fire({
+        title: 'Cancel referral?',
+        text: 'Any entered notes will be discarded.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, cancel',
+        cancelButtonText: 'Stay on page',
+        confirmButtonColor: '#a4191e'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = './job_management.html';
+        }
+    });
+}
+
+// History table and chart
+const historyData = [{
+    date: '2025-08-02',
+    candidate: 'Emma Davis',
+    job: 'Data Analyst',
+    status: 'Under Review',
+    id: 1
+}, {
+    date: '2025-07-28',
+    candidate: 'Lucas Brown',
+    job: 'Software Engineer - Backend',
+    status: 'Submitted',
+    id: 2
+}, {
+    date: '2025-07-20',
+    candidate: 'Olivia Wilson',
+    job: 'Frontend Developer',
+    status: 'Interviewing',
+    id: 3
+}, {
+    date: '2025-07-11',
+    candidate: 'William Taylor',
+    job: 'DevOps Engineer',
+    status: 'Rejected',
+    id: 4
+}, {
+    date: '2025-07-05',
+    candidate: 'Sophia Anderson',
+    job: 'ML Engineer',
+    status: 'Hired',
+    id: 5
+}, {
+    date: '2025-06-29',
+    candidate: 'James Thomas',
+    job: 'QA Engineer',
+    status: 'Submitted',
+    id: 6
+}];
+
+function initHistory() {
+    const tbody = document.querySelector('#historyTable tbody');
+    const filter = document.getElementById('historyFilter');
+    const search = document.getElementById('historySearch');
+    const info = document.getElementById('historyInfo');
+    const pagination = document.getElementById('historyPagination');
+
+    let currentSortAsc = false;
+    let currentPage = 1;
+    const pageSize = 10; // all in one page for sample
+
+    function applyFilters() {
+        const f = filter.value;
+        const q = search.value.toLowerCase();
+        let rows = historyData.slice();
+        if (f !== 'all') rows = rows.filter(r => r.status === f);
+        if (q) rows = rows.filter(r => r.candidate.toLowerCase().includes(q));
+        return rows;
+    }
+
+    function render() {
+        let rows = applyFilters();
+        // Sort by date
+        rows.sort((a, b) => currentSortAsc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+        const total = rows.length;
+        const start = (currentPage - 1) * pageSize;
+        const paged = rows.slice(start, start + pageSize);
+
+        tbody.innerHTML = paged.map(r => `
+          <tr>
+            <td>${dayjs(r.date).format('MMM D, YYYY')}</td>
+            <td>${r.candidate}</td>
+            <td>${r.job}</td>
+            <td>${renderStatusBadge(r.status)}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-light me-1" href="./user_profile.html?userId=${r.id}" target="_blank" rel="noopener"><i class="fa-solid fa-eye"></i></a>
+              <button class="btn btn-sm btn-outline-primary" onclick="Swal.fire({title: 'Referral Details', text: 'Candidate: ${r.candidate} | Status: ${r.status}', icon: 'info'})"><i class="fa-solid fa-circle-info"></i></button>
+            </td>
+          </tr>
+        `).join('');
+
+        info.textContent = `Showing ${paged.length} of ${total}`;
+        pagination.innerHTML = ''; // simple for sample (single page)
+    }
+
+    document.querySelector('#historyTable thead .sortable').addEventListener('click', () => {
+        currentSortAsc = !currentSortAsc;
+        render();
+    });
+    filter.addEventListener('change', render);
+    search.addEventListener('input', render);
+
+    render();
+}
+
+function renderStatusBadge(status) {
+    const map = {
+        'Submitted': 'primary',
+        'Under Review': 'info',
+        'Interviewing': 'warning',
+        'Hired': 'success',
+        'Rejected': 'error'
+    };
+    const cls = map[status] || 'primary';
+    return `<span class="badge-soft ${cls}">${status}</span>`;
+}
+
+function initStatusChart() {
+    const ctx = document.getElementById('statusChart');
+    const counts = {
+        Submitted: 2,
+        'Under Review': 1,
+        Interviewing: 1,
+        Hired: 1,
+        Rejected: 1
+    };
+    const labels = Object.keys(counts);
+    const data = Object.values(counts);
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels,
+            datasets: [{
+                data,
+                backgroundColor: [
+                    'rgba(30,58,138,0.85)', // primary
+                    'rgba(0,153,210,0.85)', // info
+                    'rgba(255,165,0,0.85)', // warning
+                    'rgba(0,119,78,0.85)', // success
+                    'rgba(205,32,38,0.85)' // error
+                ],
+                borderWidth: 1,
+                borderColor: 'rgba(255,255,255,0.9)'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    enabled: true
+                }
+            }
+        }
+    });
+}
+  </script>
+ </body>
+</html>

@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Verification Queue • Admin Portal
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme CSS -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="verification_queue.css" rel="stylesheet"/>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Top Nav) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarAdmin" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarAdmin" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./admin_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand/52/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Admin Portal
+     </span>
+    </a>
+    <button aria-controls="adminNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#adminNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="adminNavbar">
+     <form class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search users or emails" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="adminNotifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         4
+        </span>
+       </a>
+       <ul aria-labelledby="adminNotifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./verification_queue.html">
+          New users pending verification
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./analytics_dashboard.html">
+          Engagement spike this week
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link" href="./verification_queue.html">
+        <i class="fas fa-user-check">
+        </i>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="adminMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/admin/28/28';" src="https://via.placeholder.com/28"/>
+        AdminUser
+       </a>
+       <ul aria-labelledby="adminMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./admin_dashboard.html">
+          <i class="fas fa-cog me-2">
+          </i>
+          Admin Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="container-fluid flex-grow-1">
+   <div class="row g-0">
+    <!-- Left Sidebar -->
+    <div class="col-auto p-0">
+     <aside class="collapse d-lg-block bg-light border-end" id="sidebarAdmin" style="width:280px;min-height:100vh;">
+      <div class="p-3 border-bottom" style="background:#F8FAFC;">
+       <a class="d-flex align-items-center text-decoration-none" href="./admin_dashboard.html">
+        <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand2/68/34';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+        <span class="fw-bold text-dark">
+         Admin Portal
+        </span>
+       </a>
+      </div>
+      <div class="p-3 border-bottom">
+       <div class="d-flex align-items-center">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/admin2/40/40';" src="https://via.placeholder.com/40"/>
+        <div>
+         <div class="fw-semibold">
+          AdminUser
+         </div>
+         <div class="text-muted small">
+          Institution Admin
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-3">
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Overview
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./admin_dashboard.html">
+          <i class="fas fa-tachometer-alt me-2 text-secondary">
+          </i>
+          Dashboard
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        User Management
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center active text-light" href="./verification_queue.html">
+          <i class="fas fa-user-check me-2 text-light">
+          </i>
+          Verification Queue
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Analytics &amp; Reports
+       </div>
+       <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./analytics_dashboard.html">
+          <i class="fas fa-chart-line me-2 text-secondary">
+          </i>
+          Analytics Dashboard
+         </a>
+        </li>
+       </ul>
+      </div>
+      <style>
+       #sidebarAdmin .nav-link{border-radius:.5rem;}
+            #sidebarAdmin .nav-link:hover{background:#eef2ff;}
+            #sidebarAdmin .nav-link.active{background:#1E3A8A;color:#fff;}
+      </style>
+     </aside>
+    </div>
+    <!-- Main Content -->
+    <main class="col ps-lg-0">
+     <div class="p-3 p-lg-4">
+      <!-- Breadcrumb -->
+      <nav aria-label="breadcrumb" class="breadcrumb mb-2">
+       <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item">
+         <a href="./home_page.html">
+          Home
+         </a>
+        </li>
+        <li class="breadcrumb-item">
+         <a href="./admin_dashboard.html">
+          Admin
+         </a>
+        </li>
+        <li aria-current="page" class="breadcrumb-item active">
+         Verification Queue
+        </li>
+       </ol>
+      </nav>
+      <!-- Page Header -->
+      <div class="page-header mb-3">
+       <div class="d-flex align-items-center gap-3">
+        <h1 class="page-title mb-0">
+         Verification Queue
+        </h1>
+        <span class="badge-soft warning" id="pendingBadge">
+         <i class="fa-solid fa-clock me-1">
+         </i>
+         <span id="pendingCount">
+          0
+         </span>
+         Pending
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light" id="refreshBtn">
+         <i class="fa-solid fa-rotate me-2">
+         </i>
+         Refresh
+        </button>
+        <a class="btn btn-info text-white" href="./analytics_dashboard.html">
+         <i class="fa-solid fa-chart-line me-2">
+         </i>
+         Analytics
+        </a>
+       </div>
+      </div>
+      <!-- System Feedback (dismissible) -->
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+       <i class="fa-solid fa-circle-info me-2">
+       </i>
+       Review applicants on the right after selecting a record from the queue. Use filters to narrow results.
+       <button aria-label="Close" class="btn-close" data-bs-dismiss="alert" type="button">
+       </button>
+      </div>
+      <!-- KPI Row -->
+      <div class="row g-3 mb-3">
+       <div class="col-12 col-md-4">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Pending Applications
+         </div>
+         <div class="metric-value" id="kpiPending">
+          0
+         </div>
+         <div class="text-muted small">
+          <i class="fa-solid fa-arrow-up text-success me-1">
+          </i>
+          <span id="kpiPendingDelta">
+           +0
+          </span>
+          vs. yesterday
+         </div>
+        </div>
+       </div>
+       <div class="col-12 col-md-4">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Average Queue Age
+         </div>
+         <div class="metric-value" id="kpiAvgAge">
+          0.0d
+         </div>
+         <div class="text-muted small">
+          Median
+          <span id="kpiMedianAge">
+           0.0d
+          </span>
+         </div>
+        </div>
+       </div>
+       <div class="col-12 col-md-4">
+        <div class="card h-100">
+         <div class="card-header">
+          <span class="widget-title">
+           Submissions (7 days)
+          </span>
+         </div>
+         <div class="card-body">
+          <canvas aria-label="Submissions trend" height="100" id="submissionsChart" role="img">
+          </canvas>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Two-panel Layout -->
+      <div class="row g-3">
+       <!-- Left: PendingUserList -->
+       <div class="col-12 col-lg-5">
+        <div class="card h-100">
+         <div class="card-header">
+          <div class="d-flex align-items-center gap-2 flex-wrap w-100">
+           <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-users-viewfinder text-secondary">
+            </i>
+            <span class="fw-semibold">
+             Pending Applicants
+            </span>
+           </div>
+           <div class="ms-auto d-flex align-items-center gap-2 flex-wrap">
+            <div class="input-group input-group-sm" style="width:200px;">
+             <span class="input-group-text bg-white">
+              <i class="fa-solid fa-magnifying-glass text-muted">
+              </i>
+             </span>
+             <input class="form-control" id="filterSearch" placeholder="Search name/email" type="text"/>
+            </div>
+            <select aria-label="Filter by role" class="form-select form-select-sm" id="filterRole" style="min-width:140px;">
+             <option selected="" value="All">
+              All Roles
+             </option>
+             <option value="Student">
+              Student
+             </option>
+             <option value="Alumnus">
+              Alumnus
+             </option>
+             <option value="Faculty">
+              Faculty
+             </option>
+            </select>
+            <select aria-label="Sort by" class="form-select form-select-sm" id="sortOrder" style="min-width:160px;">
+             <option selected="" value="Newest">
+              Newest First
+             </option>
+             <option value="Oldest">
+              Oldest First
+             </option>
+            </select>
+           </div>
+          </div>
+         </div>
+         <div class="card-body p-0">
+          <div class="queue-left-panel list-group list-group-flush" id="userList">
+           <!-- List Items injected by JS -->
+          </div>
+         </div>
+         <div class="card-footer d-flex align-items-center justify-content-between">
+          <div class="small text-muted" id="paginationInfo">
+           Showing 0-0 of 0
+          </div>
+          <div class="btn-group btn-group-sm">
+           <button class="btn btn-light" id="prevPage">
+            <i class="fa-solid fa-angle-left">
+            </i>
+           </button>
+           <button class="btn btn-light" id="nextPage">
+            <i class="fa-solid fa-angle-right">
+            </i>
+           </button>
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Right: UserDetailView -->
+       <div class="col-12 col-lg-7">
+        <div class="card h-100">
+         <div class="card-header">
+          <div class="d-flex align-items-center justify-content-between w-100">
+           <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-id-badge text-secondary">
+            </i>
+            <span class="fw-semibold">
+             Applicant Details
+            </span>
+           </div>
+           <div class="d-flex align-items-center gap-2">
+            <span class="badge-soft info" id="detailRoleBadge">
+             Role
+            </span>
+            <span class="badge-soft primary" id="detailSubmittedAt">
+             Submitted
+            </span>
+           </div>
+          </div>
+         </div>
+         <div class="card-body">
+          <div class="empty-state d-none" id="emptyState">
+           <div class="display-6 text-muted">
+            No applicant selected
+           </div>
+           <p class="empty-state-text">
+            Choose a user from the left to review their profile and documents.
+           </p>
+          </div>
+          <div class="d-none" id="detailView">
+           <div class="d-flex align-items-center gap-3 mb-3">
+            <img alt="Avatar" class="rounded-circle" height="64" id="detailAvatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/64/64';" src="https://via.placeholder.com/64" width="64"/>
+            <div>
+             <div class="h5 mb-1" id="detailName">
+              Full Name
+             </div>
+             <div class="text-muted" id="detailEmail">
+              <i class="fa-solid fa-envelope me-1">
+              </i>
+              email@example.com
+             </div>
+            </div>
+           </div>
+           <!-- Profile Information -->
+           <div class="row g-3 mb-2">
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               Graduation Year
+              </span>
+              <span class="value" id="detailGradYear">
+               —
+              </span>
+             </div>
+            </div>
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               Major
+              </span>
+              <span class="value" id="detailMajor">
+               —
+              </span>
+             </div>
+            </div>
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               Company
+              </span>
+              <span class="value" id="detailCompany">
+               —
+              </span>
+             </div>
+            </div>
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               Job Title
+              </span>
+              <span class="value" id="detailJob">
+               —
+              </span>
+             </div>
+            </div>
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               Location
+              </span>
+              <span class="value" id="detailLocation">
+               —
+              </span>
+             </div>
+            </div>
+            <div class="col-12 col-md-6">
+             <div class="info-pair">
+              <span class="label">
+               LinkedIn
+              </span>
+              <span class="value" id="detailLinkedIn">
+               —
+              </span>
+             </div>
+            </div>
+           </div>
+           <hr class="my-3"/>
+           <!-- Verification Documents -->
+           <div class="mb-3">
+            <div class="d-flex align-items-center gap-2 mb-2">
+             <i class="fa-solid fa-file-shield text-secondary">
+             </i>
+             <span class="fw-semibold">
+              Verification Documents
+             </span>
+             <span class="badge-soft secondary" id="docCountBadge">
+              0 docs
+             </span>
+            </div>
+            <div class="row g-3" id="documentsList">
+             <!-- Documents injected by JS -->
+            </div>
+           </div>
+           <!-- Action Buttons -->
+           <div class="d-flex align-items-center gap-2 mt-3">
+            <button class="btn btn-success" id="approveBtn">
+             <i class="fa-solid fa-badge-check me-2">
+             </i>
+             Approve
+            </button>
+            <button class="btn btn-danger" id="rejectBtn">
+             <i class="fa-solid fa-ban me-2">
+             </i>
+             Reject
+            </button>
+            <button class="btn btn-light ms-auto" disabled="" id="messageBtn">
+             <i class="fa-solid fa-message me-2">
+             </i>
+             Message Applicant
+            </button>
+           </div>
+          </div>
+          <!-- Loading State -->
+          <div class="loading-state d-none" id="detailLoading">
+           <div class="skeleton" style="height:20px;width:60%;">
+           </div>
+           <div class="skeleton mt-2" style="height:14px;width:40%;">
+           </div>
+           <div class="skeleton mt-3" style="height:120px;">
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <!-- Footer -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand3/36/18';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect Admin
+     </span>
+    </div>
+    <ul class="nav small align-items-center">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./verification_queue.html">
+       <i class="fas fa-user-check me-1">
+       </i>
+       Verify Users
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./analytics_dashboard.html">
+       <i class="fas fa-chart-line me-1">
+       </i>
+       Analytics
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./terms.html">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./privacy.html">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js">
+  </script>
+  <script>
+   // Mock data
+const MOCK_TOTAL = 32; // pretend total items across pages for pagination info
+let state = {
+    users: [],
+    filtered: [],
+    page: 1,
+    perPage: 8,
+    roleFilter: 'All',
+    sortOrder: 'Newest',
+    search: '',
+    selectedUserId: null,
+    isLoadingList: false,
+    isProcessing: false
+};
+
+function seedUsers() {
+    const roles = ['Student', 'Alumnus', 'Faculty'];
+    const majors = ['Computer Science', 'Mechanical Engineering', 'Business', 'Economics', 'Biology', 'Mathematics'];
+    const companies = ['Globex Corp', 'Initech', 'Stark Industries', 'Wayne Enterprises', 'Umbrella Corp', 'Acme Inc'];
+    const cities = ['Seattle, WA', 'Austin, TX', 'Boston, MA', 'San Jose, CA', 'Chicago, IL', 'New York, NY'];
+    const names = [
+        'Alex Johnson', 'Priya Patel', 'Marcus Lee', 'Sofia Alvarez', 'Ethan Chen', 'Nora Williams', 'Jamal Carter', 'Lena Schmidt'
+    ];
+    const emails = [
+        'alex.johnson@example.com', 'priya.patel@example.com', 'marcus.lee@example.com', 'sofia.alvarez@example.com',
+        'ethan.chen@example.com', 'nora.williams@example.com', 'jamal.carter@example.com', 'lena.schmidt@example.com'
+    ];
+    const now = new Date();
+    const arr = names.map((n, i) => {
+        const id = 'U' + (1000 + i);
+        const role = roles[i % roles.length];
+        const gradYear = 2016 + (i % 8);
+        const major = majors[i % majors.length];
+        const company = companies[i % companies.length];
+        const city = cities[i % cities.length];
+        const job = ['Software Engineer', 'Data Analyst', 'Product Manager', 'Research Assistant', 'Consultant', 'Designer'][i % 6];
+        const daysAgo = (i + 1) * 0.7; // staggered
+        const submittedAt = new Date(now.getTime() - daysAgo * 24 * 60 * 60 * 1000);
+        const docs = [{
+            name: 'ID Card - Front',
+            url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+        }, {
+            name: 'Enrollment/Certificate',
+            url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+        }];
+        return {
+            id,
+            name: n,
+            email: emails[i],
+            role,
+            graduationYear: gradYear,
+            major,
+            company,
+            jobTitle: job,
+            city,
+            submittedAt: submittedAt.toISOString(),
+            documents: docs,
+            avatar: `https://i.pravatar.cc/64?img=${i+12}`
+        }
+    });
+    state.users = arr;
+}
+
+function formatDate(iso) {
+    return dayjs(iso).format('MMM D, YYYY • h:mm A');
+}
+
+function computeAgesDays(list) {
+    const now = new Date().getTime();
+    const ages = list.map(u => (now - new Date(u.submittedAt).getTime()) / (1000 * 60 * 60 * 24));
+    const avg = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length) : 0;
+    const sorted = [...ages].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const median = sorted.length ? (sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2) : 0;
+    return {
+        avg,
+        median
+    };
+}
+
+function applyFiltersSort() {
+    state.isLoadingList = true;
+    renderList();
+    // Simulate API delay
+    setTimeout(() => {
+        let list = [...state.users];
+        if (state.roleFilter !== 'All') list = list.filter(u => u.role === state.roleFilter);
+        if (state.search.trim()) {
+            const s = state.search.trim().toLowerCase();
+            list = list.filter(u => u.name.toLowerCase().includes(s) || u.email.toLowerCase().includes(s));
+        }
+        list.sort((a, b) => state.sortOrder === 'Newest' ? (new Date(b.submittedAt) - new Date(a.submittedAt)) : (new Date(a.submittedAt) - new Date(b.submittedAt)));
+        state.filtered = list;
+        // Reset pagination if needed
+        const maxPage = Math.max(1, Math.ceil(list.length / state.perPage));
+        if (state.page > maxPage) state.page = maxPage;
+        state.isLoadingList = false;
+        renderList();
+        updateKPIs();
+    }, 500);
+}
+
+function paginate(list) {
+    const start = (state.page - 1) * state.perPage;
+    return list.slice(start, start + state.perPage);
+}
+
+function renderList() {
+    const listEl = document.getElementById('userList');
+    const infoEl = document.getElementById('paginationInfo');
+    if (state.isLoadingList) {
+        listEl.innerHTML = `
+          <div class="p-3">
+            <div class="skeleton mb-2" style="height:44px;"></div>
+            <div class="skeleton mb-2" style="height:44px;"></div>
+            <div class="skeleton mb-2" style="height:44px;"></div>
+            <div class="skeleton mb-2" style="height:44px;"></div>
+          </div>`;
+        infoEl.textContent = 'Loading...';
+        document.getElementById('pendingBadge').querySelector('#pendingCount').textContent = state.filtered.length || state.users.length;
+        return;
+    }
+    const pageItems = paginate(state.filtered);
+    if (!pageItems.length) {
+        listEl.innerHTML = `<div class="empty-state border-0"><div class="h5 mb-1">No users match the current filters</div><div class="text-muted">Try adjusting filters or search terms.</div></div>`;
+        infoEl.textContent = 'Showing 0-0 of 0';
+    } else {
+        listEl.innerHTML = pageItems.map(u => queueItemTemplate(u, u.id === state.selectedUserId)).join('');
+        const start = (state.page - 1) * state.perPage + 1;
+        const end = start + pageItems.length - 1;
+        infoEl.textContent = `Showing ${start}-${end} of ${state.filtered.length}`;
+    }
+    document.getElementById('pendingBadge').querySelector('#pendingCount').textContent = state.filtered.length;
+
+    // Attach item click handlers
+    document.querySelectorAll('.queue-item').forEach(el => {
+        el.addEventListener('click', () => {
+            selectUser(el.dataset.id);
+        });
+    });
+}
+
+function queueItemTemplate(u, selected) {
+    const submitted = formatDate(u.submittedAt);
+    const selClass = selected ? 'active' : '';
+    return `
+        <button type="button" class="queue-item list-group-item list-group-item-action ${selClass}" data-id="${u.id}">
+          <div class="d-flex align-items-center">
+            <img src="${u.avatar}" alt="${u.name}" class="rounded-circle me-3" width="40" height="40" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${u.id}/40/40';">
+            <div class="flex-grow-1 text-start">
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="fw-semibold">${u.name}</div>
+                <small class="text-muted">${submitted}</small>
+              </div>
+              <div class="d-flex align-items-center gap-2 mt-1">
+                <span class="badge-soft primary">${u.role}</span>
+                <span class="badge-soft info"><i class="fa-regular fa-file-lines me-1"></i>${u.documents.length} docs</span>
+              </div>
+              <div class="text-muted small mt-1">${u.email}</div>
+            </div>
+          </div>
+        </button>`;
+}
+
+function selectUser(id) {
+    if (!id) return;
+    state.selectedUserId = id;
+    renderList();
+    loadUserDetail(id);
+}
+
+function loadUserDetail(id) {
+    const user = state.filtered.find(u => u.id === id) || state.users.find(u => u.id === id);
+    const emptyEl = document.getElementById('emptyState');
+    const detailEl = document.getElementById('detailView');
+    const loadingEl = document.getElementById('detailLoading');
+    if (!user) {
+        emptyEl.classList.remove('d-none');
+        detailEl.classList.add('d-none');
+        loadingEl.classList.add('d-none');
+        return;
+    }
+    emptyEl.classList.add('d-none');
+    detailEl.classList.add('d-none');
+    loadingEl.classList.remove('d-none');
+    // Simulate data fetch delay
+    setTimeout(() => {
+        loadingEl.classList.add('d-none');
+        detailEl.classList.remove('d-none');
+        // Populate fields
+        document.getElementById('detailName').textContent = user.name;
+        document.getElementById('detailEmail').innerHTML = `<i class=\"fa-solid fa-envelope me-1\"></i>${user.email}`;
+        document.getElementById('detailRoleBadge').textContent = user.role;
+        document.getElementById('detailSubmittedAt').textContent = `Submitted ${formatDate(user.submittedAt)}`;
+        const avatarEl = document.getElementById('detailAvatar');
+        avatarEl.src = user.avatar;
+        avatarEl.alt = user.name;
+        document.getElementById('detailGradYear').textContent = user.graduationYear || '—';
+        document.getElementById('detailMajor').textContent = user.major || '—';
+        document.getElementById('detailCompany').textContent = user.company || '—';
+        document.getElementById('detailJob').textContent = user.jobTitle || '—';
+        document.getElementById('detailLocation').textContent = user.city || '—';
+        document.getElementById('detailLinkedIn').innerHTML = `<a href=\"#\" class=\"text-decoration-none\" onclick=\"Swal.fire('Info','External profile viewing is disabled in demo.','info')\">View profile</a>`;
+        // Documents
+        const docsEl = document.getElementById('documentsList');
+        document.getElementById('docCountBadge').textContent = `${user.documents.length} docs`;
+        docsEl.innerHTML = user.documents.map((d, idx) => `
+          <div class=\"col-12\">
+            <div class=\"doc-card d-flex align-items-center justify-content-between p-2 border rounded\">
+              <div class=\"d-flex align-items-center gap-2\">
+                <i class=\"fa-regular fa-file-pdf text-danger\"></i>
+                <div>
+                  <div class=\"fw-semibold\">${d.name}</div>
+                  <div class=\"small text-muted\">PDF • Secure link</div>
+                </div>
+              </div>
+              <a class=\"btn btn-sm btn-outline-primary\" href=\"${d.url}\" target=\"_blank\" rel=\"noopener\"><i class=\"fa-solid fa-up-right-from-square me-1\"></i>View</a>
+            </div>
+          </div>`).join('');
+        // Bind actions
+        document.getElementById('approveBtn').onclick = () => approveUser(user);
+        document.getElementById('rejectBtn').onclick = () => rejectUser(user);
+    }, 400);
+}
+
+async function approveUser(user) {
+    if (state.isProcessing) return;
+    const confirm = await Swal.fire({
+        icon: 'question',
+        title: 'Approve applicant?',
+        text: `This will grant ${user.name} access to the platform.`,
+        showCancelButton: true,
+        confirmButtonText: 'Approve',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#00774E'
+    });
+    if (!confirm.isConfirmed) return;
+    state.isProcessing = true;
+    toggleActionButtons(true);
+    // Simulate API call
+    setTimeout(() => {
+        // Remove from list
+        state.users = state.users.filter(u => u.id !== user.id);
+        applyFiltersSort();
+        // Select next user if available
+        const next = state.filtered[0];
+        state.selectedUserId = next ? next.id : null;
+        if (next) loadUserDetail(next.id);
+        else showEmptyDetail();
+        state.isProcessing = false;
+        toggleActionButtons(false);
+        Swal.fire({
+            icon: 'success',
+            title: 'Approved',
+            text: `${user.name} has been approved.`,
+            timer: 1800,
+            showConfirmButton: false
+        });
+    }, 900);
+}
+
+function toggleActionButtons(disabled) {
+    ['approveBtn', 'rejectBtn', 'messageBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = disabled;
+    });
+}
+
+async function rejectUser(user) {
+    if (state.isProcessing) return;
+    const {
+        value: reason,
+        isConfirmed
+    } = await Swal.fire({
+        title: 'Reject application',
+        input: 'textarea',
+        inputLabel: 'Reason for rejection',
+        inputPlaceholder: 'Provide a clear reason (required)...',
+        inputAttributes: {
+            'aria-label': 'Rejection reason'
+        },
+        inputValidator: (value) => !value ? 'A reason is required.' : undefined,
+        showCancelButton: true,
+        confirmButtonText: 'Confirm Rejection',
+        confirmButtonColor: '#CD2026'
+    });
+    if (!isConfirmed) return;
+    state.isProcessing = true;
+    toggleActionButtons(true);
+    setTimeout(() => {
+        state.users = state.users.filter(u => u.id !== user.id);
+        applyFiltersSort();
+        const next = state.filtered[0];
+        state.selectedUserId = next ? next.id : null;
+        if (next) loadUserDetail(next.id);
+        else showEmptyDetail();
+        state.isProcessing = false;
+        toggleActionButtons(false);
+        Swal.fire({
+            icon: 'success',
+            title: 'Rejected',
+            text: `${user.name}'s application has been rejected.`,
+            timer: 1800,
+            showConfirmButton: false
+        });
+    }, 900);
+}
+
+function showEmptyDetail() {
+    document.getElementById('detailView').classList.add('d-none');
+    document.getElementById('detailLoading').classList.add('d-none');
+    document.getElementById('emptyState').classList.remove('d-none');
+}
+
+function updateKPIs() {
+    const kpiPending = document.getElementById('kpiPending');
+    const kpiDelta = document.getElementById('kpiPendingDelta');
+    kpiPending.textContent = state.filtered.length;
+    const delta = Math.round((Math.random() * 6) - 3); // demo delta
+    kpiDelta.textContent = (delta >= 0 ? '+' : '') + delta;
+    const ages = computeAgesDays(state.filtered);
+    document.getElementById('kpiAvgAge').textContent = ages.avg.toFixed(1) + 'd';
+    document.getElementById('kpiMedianAge').textContent = ages.median.toFixed(1) + 'd';
+}
+
+function bindControls() {
+    document.getElementById('filterRole').addEventListener('change', (e) => {
+        state.roleFilter = e.target.value;
+        state.page = 1;
+        applyFiltersSort();
+    });
+    document.getElementById('sortOrder').addEventListener('change', (e) => {
+        state.sortOrder = e.target.value;
+        applyFiltersSort();
+    });
+    document.getElementById('filterSearch').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        // debounce-like quick apply
+        clearTimeout(window.__searchTimer);
+        window.__searchTimer = setTimeout(applyFiltersSort, 250);
+    });
+    document.getElementById('prevPage').addEventListener('click', () => {
+        if (state.page > 1) {
+            state.page -= 1;
+            renderList();
+        } else {
+            Swal.fire({
+                toast: true,
+                position: 'top',
+                timer: 1200,
+                showConfirmButton: false,
+                icon: 'info',
+                title: 'Already on first page'
+            });
+        }
+    });
+    document.getElementById('nextPage').addEventListener('click', () => {
+        const maxPage = Math.max(1, Math.ceil(state.filtered.length / state.perPage));
+        if (state.page < maxPage) {
+            state.page += 1;
+            renderList();
+        } else {
+            Swal.fire({
+                toast: true,
+                position: 'top',
+                timer: 1200,
+                showConfirmButton: false,
+                icon: 'info',
+                title: 'No more pages'
+            });
+        }
+    });
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+        applyFiltersSort();
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: 'success',
+            title: 'Queue refreshed',
+            timer: 1200,
+            showConfirmButton: false
+        });
+    });
+    document.getElementById('globalSearch').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            state.search = e.target.value;
+            state.page = 1;
+            applyFiltersSort();
+        }
+    });
+}
+
+function initChart() {
+    const ctx = document.getElementById('submissionsChart');
+    const labels = Array.from({
+        length: 7
+    }, (_, i) => dayjs().subtract(6 - i, 'day').format('MMM D'));
+    const data = labels.map(() => Math.floor(Math.random() * 8) + 2);
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Submissions',
+                data,
+                fill: false,
+                borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#1E3A8A',
+                tension: 0.25,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+    seedUsers();
+    bindControls();
+    applyFiltersSort();
+    initChart();
+    // Select first user after initial render
+    setTimeout(() => {
+        if (state.filtered[0]) selectUser(state.filtered[0].id);
+    }, 700);
+});
+  </script>
+ </body>
+</html>

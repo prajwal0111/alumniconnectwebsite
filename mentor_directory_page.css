@@ -1,0 +1,65 @@
+/* mentor_directory_page.css
+   Page-specific styles for Mentor Directory
+   Avoids duplicating global theme rules
+*/
+/* Brand typography */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Layout with persistent sidebar on lg+ */
+@media (min-width: 992px) {
+    #userSidebar {
+        width: var(--sidebar-expanded)
+        }
+    .with-sidebar .content-area {
+        margin-left: var(--sidebar-expanded)
+        }
+    }
+/* Tweak offcanvas for smaller screens */
+@media (max-width: 991.98px) {
+    #userSidebar {
+        width: 88%;
+        max-width: 320px
+        }
+    }
+/* Mentor cards */
+.mentor-card .badge-soft {
+    font-weight: 600
+    }
+.mentor-card img {
+    object-fit: cover
+    }
+.mentor-card .card-footer .btn {
+    min-width: 44%
+    }
+/* Suggested cards */
+.mentor-suggest-card .badge-soft {
+    font-size: var(--font-size-sm)
+    }
+/* Results grid spacing in tighter screens */
+@media (max-width: 575.98px) {
+    #resultsGrid .card {
+        margin-bottom: var(--space-2)
+        }
+    }
+/* Breadcrumb visibility & spacing */
+.breadcrumb {
+    margin-top: var(--space-2)
+    }
+/* Carousel controls contrast on light bg */
+#suggestedMentors .carousel-control-prev-icon, #suggestedMentors .carousel-control-next-icon {
+    filter: invert(1) grayscale(1)
+    }
+/* Form controls density */
+#mentorSearchForm .form-label {
+    margin-bottom: 4px
+    }
+/* Toast width */
+#actionToast {
+    min-width: 260px
+    }
+/* Insights chart container responsiveness */
+#industryChart {
+    width: 100%;
+    height: auto
+    }

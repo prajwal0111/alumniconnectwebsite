@@ -1,0 +1,57 @@
+/* Home Page specific styles (home_page.css). Keep it minimal and avoid duplicating base theme */
+/* Use Poppins as the primary font for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(180deg, rgba(232, 236, 241, 0.65) 0%, rgba(249, 249, 250, 0.65) 100%);
+    position: relative
+    }
+.hero-section .display-5 {
+    letter-spacing: -0.02em
+    }
+.hero-bg-shape {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(1200px 600px at 80% 10%, rgba(16, 185, 129, 0.12), rgba(255, 255, 255, 0));
+    pointer-events: none
+    }
+/* Feature icons */
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-2);
+    font-size: 1.25rem
+    }
+/* CTA Card */
+.cta-section {
+    background: var(--primary-soft)
+    }
+.cta-card {
+    background: var(--surface-0);
+    box-shadow: var(--shadow-2)
+    }
+/* Jobs table */
+#jobsTable thead th.sortable {
+    cursor: pointer;
+    user-select: none
+    }
+#jobsTable tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02)
+    }
+/* Card and metric spacing tweaks for home */
+.metric-card {
+    min-height: 120px
+    }
+/* Image object-fit utility (if not present globally) */
+.object-fit-cover {
+    object-fit: cover
+    }
+/* Toast position subtle shadow */
+#welcomeToast {
+    box-shadow: var(--shadow-2)
+    }

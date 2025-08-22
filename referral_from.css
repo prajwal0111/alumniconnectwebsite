@@ -1,0 +1,39 @@
+/* referral_form.css - Page-specific styles for Referral Form Page */
+/* Typography override to ensure Poppins is used on this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Candidate cards */
+.candidate-card {
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-2);
+    box-shadow: var(--shadow-1)
+    }
+.candidate-card:hover {
+    box-shadow: var(--shadow-2);
+    transform: translatey(-1px);
+    transition: transform 0.15s ease, box-shadow 0.15s ease
+    }
+/* Skeleton placeholder for candidate cards */
+.skeleton-card {
+    height: 132px;
+    border-radius: var(--radius-2);
+    background-image: linear-gradient(90deg, #f0f3f7 0, #e6ebf1 40px, #f0f3f7 80px);
+    background-size: 600px 100%;
+    animation: shimmer 1.25s linear infinite
+    }
+/* Table header sort cue */
+#historyTable thead th.sortable {
+    cursor: pointer
+    }
+#historyTable thead th.sortable:hover {
+    color: var(--color-primary)
+    }
+/* Notes textarea counter alignment on small screens */
+@media (max-width: 575.98px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start
+        }
+    }

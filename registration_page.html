@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect — Registration
+  </title>
+  <!-- Poppins Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Site Theme -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page Specific CSS -->
+   <link href="registration_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/ac-logo/56/28';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#publicNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNavbar">
+     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html#features">
+        Features
+       </a>
+      </li>
+     </ul>
+     <div class="d-flex gap-2">
+      <a class="btn btn-outline-light" href="./login_page.html">
+       Log In
+      </a>
+      <a class="btn" href="./registration_page.html" style="background:#10B981;color:#0b2a1f;">
+       Sign Up
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+   <section class="container py-5">
+    <div class="row justify-content-center">
+     <div class="col-12 col-md-10 col-lg-7">
+      <div class="login-form-container">
+       <!-- Reusing themed shell -->
+       <div class="d-flex align-items-start justify-content-between mb-3">
+        <div>
+         <h1 class="page-title mb-1">
+          Create Your Account
+         </h1>
+         <p class="text-muted mb-0">
+          Join Alumni Connect to network, find opportunities, and stay engaged.
+         </p>
+        </div>
+        <img alt="Alumni Connect" onerror="this.onerror=null;this.src='https://picsum.photos/seed/ac-small/80/40';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:40px;"/>
+       </div>
+       <!-- System feedback (inline, hidden by default) -->
+       <div class="alert alert-danger d-none" id="formAlert" role="alert">
+       </div>
+       <form class="sign-up-form" id="registrationForm" novalidate="">
+        <!-- Role Selector -->
+        <fieldset class="mb-2">
+         <legend class="form-label mb-2">
+          Select your role
+         </legend>
+         <div aria-labelledby="roleLabel" class="row g-3" id="roleLabel" role="radiogroup">
+          <div class="col-12 col-md-6">
+           <label class="role-option w-100" tabindex="0">
+            <input class="visually-hidden" name="userRole" required="" type="radio" value="student"/>
+            <div class="role-card d-flex align-items-center gap-3 p-3 border rounded">
+             <div class="icon text-primary">
+              <i class="fa-solid fa-user-graduate fa-lg">
+              </i>
+             </div>
+             <div>
+              <div class="fw-semibold">
+               Student
+              </div>
+              <small class="text-muted">
+               Current student at the institution
+              </small>
+             </div>
+            </div>
+           </label>
+          </div>
+          <div class="col-12 col-md-6">
+           <label class="role-option w-100" tabindex="0">
+            <input class="visually-hidden" name="userRole" required="" type="radio" value="alumnus"/>
+            <div class="role-card d-flex align-items-center gap-3 p-3 border rounded">
+             <div class="icon text-success">
+              <i class="fa-solid fa-user-tie fa-lg">
+              </i>
+             </div>
+             <div>
+              <div class="fw-semibold">
+               Alumnus
+              </div>
+              <small class="text-muted">
+               Graduate of the institution
+              </small>
+             </div>
+            </div>
+           </label>
+          </div>
+         </div>
+         <div class="invalid-feedback d-block" id="roleError" style="display:none;">
+          Please select your role to continue.
+         </div>
+        </fieldset>
+        <!-- User Information Fields -->
+        <div class="row g-3">
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="firstName">
+           First Name
+          </label>
+          <input class="form-control" id="firstName" name="firstName" placeholder="First Name" required="" type="text"/>
+          <div class="invalid-feedback">
+           Please enter a valid first name.
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="lastName">
+           Last Name
+          </label>
+          <input class="form-control" id="lastName" name="lastName" placeholder="Last Name" required="" type="text"/>
+          <div class="invalid-feedback">
+           Please enter a valid last name.
+          </div>
+         </div>
+         <div class="col-12">
+          <label class="form-label" for="email">
+           Email Address
+          </label>
+          <div class="input-group">
+           <span class="input-group-text">
+            <i class="fa-regular fa-envelope">
+            </i>
+           </span>
+           <input class="form-control" id="email" name="email" placeholder="name@example.com" required="" type="email"/>
+          </div>
+          <div class="form-text">
+           This email will be your username.
+          </div>
+          <div class="invalid-feedback d-block" id="emailError" style="display:none;">
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="password">
+           Create Password
+           <i class="fa-regular fa-circle-question ms-1 text-muted" data-bs-toggle="tooltip" title="Min 8 chars, at least 1 uppercase and 1 number.">
+           </i>
+          </label>
+          <div class="input-group">
+           <span class="input-group-text">
+            <i class="fa-solid fa-lock">
+            </i>
+           </span>
+           <input class="form-control password-input-field" id="password" name="password" placeholder="Create Password" required="" type="password"/>
+           <button aria-label="Toggle password visibility" class="btn btn-light toggle-visibility-icon" id="togglePassword" type="button">
+            <i class="fa-regular fa-eye">
+            </i>
+           </button>
+          </div>
+          <div class="mt-2">
+           <div class="progress" style="height:8px;">
+            <div aria-valuemax="100" aria-valuemin="0" class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%;">
+            </div>
+           </div>
+           <small class="text-muted" id="passwordStrengthText">
+            Password strength: -
+           </small>
+          </div>
+          <div class="invalid-feedback">
+           Please provide a stronger password.
+          </div>
+         </div>
+         <div class="col-12 col-md-6">
+          <label class="form-label" for="confirmPassword">
+           Confirm Password
+          </label>
+          <div class="input-group">
+           <span class="input-group-text">
+            <i class="fa-solid fa-lock">
+            </i>
+           </span>
+           <input class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required="" type="password"/>
+           <button aria-label="Toggle password visibility" class="btn btn-light toggle-visibility-icon" id="toggleConfirmPassword" type="button">
+            <i class="fa-regular fa-eye">
+            </i>
+           </button>
+          </div>
+          <div class="invalid-feedback">
+           Passwords do not match.
+          </div>
+         </div>
+         <div class="col-12">
+          <div class="form-check form-switch">
+           <input checked="" class="form-check-input" id="updatesOptIn" type="checkbox"/>
+           <label class="form-check-label" for="updatesOptIn">
+            Send me occasional updates and opportunities
+           </label>
+          </div>
+         </div>
+        </div>
+        <!-- Actions -->
+        <div class="submit-action-footer d-flex align-items-center justify-content-between mt-3">
+         <div class="small text-muted">
+          By creating an account, you agree to our
+          <a href="./home_page.html#terms">
+           Terms
+          </a>
+          &amp;
+          <a href="./home_page.html#privacy">
+           Privacy Policy
+          </a>
+          .
+         </div>
+         <button class="btn btn-primary submit-button" id="submitBtn" type="submit">
+          <span class="btn-label">
+           Create Account
+          </span>
+          <span aria-hidden="true" class="spinner-border spinner-border-sm ms-2 d-none" role="status">
+          </span>
+         </button>
+        </div>
+        <div class="text-center mt-3">
+         <a class="link-primary" href="./login_page.html">
+          Already have an account? Log In
+         </a>
+        </div>
+       </form>
+       <!-- Accessibility live region for submission status -->
+       <div aria-live="polite" class="visually-hidden" id="statusLiveRegion">
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer (Common Component) -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/ac-footer/40/20';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#terms">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#privacy">
+       Privacy
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#contact">
+       Contact
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Enable tooltip
+const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+tooltipTriggerList.forEach(el => new bootstrap.Tooltip(el))
+
+// Role card selection UX
+document.querySelectorAll('.role-option').forEach(card => {
+    card.addEventListener('click', () => {
+        const input = card.querySelector('input[type="radio"]')
+        input.checked = true
+        updateRoleCards()
+    })
+    card.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            const input = card.querySelector('input[type="radio"]')
+            input.checked = true
+            updateRoleCards()
+        }
+    })
+})
+
+function updateRoleCards() {
+    const cards = document.querySelectorAll('.role-card')
+    cards.forEach(c => c.classList.remove('active'))
+    const checked = document.querySelector('input[name="userRole"]:checked')
+    if (checked) {
+        checked.closest('.role-option').querySelector('.role-card').classList.add('active')
+        document.getElementById('roleError').style.display = 'none'
+    }
+}
+
+// Simple validators
+const nameRegex = /^[A-Za-z ,.'-]{2,}$/
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const hasUpper = /[A-Z]/
+const hasNumber = /\d/
+
+function evaluatePasswordStrength(pw) {
+    let score = 0
+    if (pw.length >= 8) score += 1
+    if (hasUpper.test(pw)) score += 1
+    if (hasNumber.test(pw)) score += 1
+    if (pw.length >= 12) score += 1
+
+    let percent = [0, 33, 66, 80, 100][score]
+    let label = ['Too weak', 'Weak', 'Fair', 'Good', 'Strong'][score]
+    let color = ['#CD2026', '#FFA500', '#0099D2', '#10B981', '#1E3A8A'][score]
+    return {
+        percent,
+        label,
+        color
+    }
+}
+
+const pwInput = document.getElementById('password')
+const cpwInput = document.getElementById('confirmPassword')
+const pwBar = document.getElementById('passwordStrengthBar')
+const pwText = document.getElementById('passwordStrengthText')
+
+pwInput.addEventListener('input', () => {
+    const {
+        percent,
+        label,
+        color
+    } = evaluatePasswordStrength(pwInput.value)
+    pwBar.style.width = percent + '%'
+    pwBar.style.backgroundColor = color
+    pwText.textContent = 'Password strength: ' + label
+})
+
+// Toggle visibility buttons
+document.getElementById('togglePassword').addEventListener('click', () => toggleVisibility(pwInput, '#togglePassword i'))
+document.getElementById('toggleConfirmPassword').addEventListener('click', () => toggleVisibility(cpwInput, '#toggleConfirmPassword i'))
+
+function toggleVisibility(input, iconSelector) {
+    const icon = document.querySelector(iconSelector)
+    if (input.type === 'password') {
+        input.type = 'text'
+        icon.classList.remove('fa-eye')
+        icon.classList.add('fa-eye-slash')
+    } else {
+        input.type = 'password'
+        icon.classList.remove('fa-eye-slash')
+        icon.classList.add('fa-eye')
+    }
+}
+
+// Live validations
+document.getElementById('firstName').addEventListener('blur', (e) => setValidity(e.target, nameRegex.test(e.target.value.trim())))
+document.getElementById('lastName').addEventListener('blur', (e) => setValidity(e.target, nameRegex.test(e.target.value.trim())))
+document.getElementById('email').addEventListener('blur', (e) => setValidity(e.target, emailRegex.test(e.target.value.trim())))
+document.getElementById('confirmPassword').addEventListener('input', matchPasswords)
+
+function setValidity(el, isValid) {
+    el.classList.toggle('is-invalid', !isValid)
+    el.classList.toggle('is-valid', isValid)
+}
+
+function matchPasswords() {
+    const match = pwInput.value && cpwInput.value && pwInput.value === cpwInput.value
+    cpwInput.classList.toggle('is-invalid', !match)
+    cpwInput.classList.toggle('is-valid', match)
+    return match
+}
+
+// Mock email uniqueness check
+function emailExistsMock(email) {
+    const taken = ['exists@example.com', 'user@alumni.edu', 'test@student.edu']
+    return taken.includes(email.toLowerCase())
+}
+
+// Form submission
+const form = document.getElementById('registrationForm')
+const submitBtn = document.getElementById('submitBtn')
+const spinner = submitBtn.querySelector('.spinner-border')
+const btnLabel = submitBtn.querySelector('.btn-label')
+const formAlert = document.getElementById('formAlert')
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault()
+    formAlert.classList.add('d-none')
+    formAlert.textContent = ''
+
+    // Role validation
+    const roleChecked = document.querySelector('input[name="userRole"]:checked')
+    if (!roleChecked) {
+        document.getElementById('roleError').style.display = 'block'
+    }
+
+    // Field validations
+    const fnOk = nameRegex.test(document.getElementById('firstName').value.trim())
+    const lnOk = nameRegex.test(document.getElementById('lastName').value.trim())
+    const emVal = document.getElementById('email').value.trim()
+    const emOk = emailRegex.test(emVal)
+    const pwVal = pwInput.value
+    const pwOk = pwVal.length >= 8 && hasUpper.test(pwVal) && hasNumber.test(pwVal)
+    const cpwOk = matchPasswords()
+
+    setValidity(document.getElementById('firstName'), fnOk)
+    setValidity(document.getElementById('lastName'), lnOk)
+    setValidity(document.getElementById('email'), emOk)
+    setValidity(pwInput, pwOk)
+
+    if (!roleChecked || !fnOk || !lnOk || !emOk || !pwOk || !cpwOk) {
+        showInlineError('Please correct the highlighted fields and try again.')
+        return
+    }
+
+    if (emailExistsMock(emVal)) {
+        const emailError = document.getElementById('emailError')
+        emailError.textContent = 'This email is already registered.'
+        emailError.style.display = 'block'
+        setValidity(document.getElementById('email'), false)
+        showSweet('Email already exists', 'Try logging in or use a different email address.', 'error')
+        return
+    } else {
+        document.getElementById('emailError').style.display = 'none'
+    }
+
+    // Submit (mock API)
+    setSubmitting(true)
+    document.getElementById('statusLiveRegion').textContent = 'Submitting your registration...'
+
+    setTimeout(() => {
+        setSubmitting(false)
+        showSweet('Account Created', 'Your account is pending verification. You will be redirected to login.', 'success')
+        setTimeout(() => {
+            window.location.href = './login_page.html?status=pending'
+        }, 1500)
+    }, 1200)
+})
+
+function setSubmitting(isSubmitting) {
+    submitBtn.disabled = isSubmitting
+    spinner.classList.toggle('d-none', !isSubmitting)
+    btnLabel.textContent = isSubmitting ? 'Creating...' : 'Create Account'
+}
+
+function showInlineError(msg) {
+    formAlert.textContent = msg
+    formAlert.classList.remove('d-none')
+}
+
+function showSweet(title, text, icon) {
+    Swal.fire({
+        icon,
+        title,
+        text,
+        confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#1E3A8A'
+    })
+}
+  </script>
+ </body>
+</html>

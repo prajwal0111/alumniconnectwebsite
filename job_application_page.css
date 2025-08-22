@@ -1,0 +1,40 @@
+/* Job Applications Page - Specific Styles (job_applications_page.css) */
+/* Sidebar width and main content offset on large screens */
+#userSidebar {
+    --bs-offcanvas-width: 260px
+    }
+@media (min-width: 992px) {
+    body.with-sidebar .main-panel {
+        margin-left: 260px
+        }
+    body.with-sidebar footer {
+        margin-left: 260px
+        }
+    }
+/* Improve table badges and avatars spacing */
+#applicantsTable .badge {
+    font-weight: 600
+    }
+#applicantsTable img.rounded-circle {
+    box-shadow: var(--shadow-0);
+    border: 1px solid var(--border-color)
+    }
+/* Bulk toolbar subtle elevation */
+#bulkToolbar {
+    box-shadow: var(--shadow-0);
+    border-color: var(--border-color)
+    }
+/* Insights metric cards */
+.metric-card {
+    padding: 12px
+    }
+/* Ensure SweetAlert2 content uses brand font */
+.swal2-popup {
+    font-family: "Poppins", var(--font-sans) !important
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    #bulkToolbar {
+        top: 56px
+        }
+    }

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Login | Alumni Connect
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Global Theme Styles -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page-specific CSS -->
+  <link href="login_page.css" rel="stylesheet"/>
+ </head>
+ <body class="login-page d-flex flex-column min-vh-100">
+  <!-- Header (Top Navbar) - Common Component -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="./home_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/aclogo/56/56?grayscale';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:28px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="publicNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#publicNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="publicNavbar">
+     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html">
+        Home
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link" href="./home_page.html#features">
+        Features
+       </a>
+      </li>
+     </ul>
+     <div class="d-flex gap-2">
+      <a class="btn btn-outline-light" href="./login_page.html">
+       Log In
+      </a>
+      <a class="btn" href="./registration_page.html" style="background:#10B981;color:#0b2a1f;">
+       Sign Up
+      </a>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+   <div class="container py-5">
+    <div class="row justify-content-center">
+     <div class="col-12 col-md-8 col-lg-5">
+      <div class="login-form-container">
+       <!-- Brand lockup / welcome text -->
+       <div class="d-flex align-items-center gap-2 mb-3">
+        <img alt="Alumni Connect Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/aclogo2/72/72?grayscale';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:36px;"/>
+        <div>
+         <div class="fw-bold text-strong">
+          Welcome back
+         </div>
+         <small class="text-muted">
+          Sign in to continue to your dashboard
+         </small>
+        </div>
+       </div>
+       <!-- Error Display (hidden by default) -->
+       <div class="alert alert-danger d-none" id="errorAlert" role="alert">
+        <i class="fa-solid fa-circle-exclamation me-1">
+        </i>
+        <span id="errorMessage">
+         Invalid email or password. Please try again.
+        </span>
+       </div>
+       <!-- Login Form -->
+       <form id="loginForm" novalidate="">
+        <!-- Email -->
+        <div class="mb-3">
+         <label class="form-label" for="email">
+          Email Address
+         </label>
+         <div class="input-group">
+          <span class="input-group-text">
+           <i class="fa-solid fa-envelope text-muted">
+           </i>
+          </span>
+          <input autocomplete="email" class="form-control" id="email" name="email" placeholder="your.email@example.com" required="" type="email"/>
+         </div>
+         <div class="invalid-feedback" id="emailFeedback">
+          Please enter a valid email address.
+         </div>
+        </div>
+        <!-- Password -->
+        <div class="mb-1">
+         <div class="d-flex align-items-center justify-content-between">
+          <label class="form-label mb-1" for="password">
+           Password
+          </label>
+          <a class="small text-decoration-none" href="./password_reset.html">
+           Forgot Password?
+          </a>
+         </div>
+         <div class="input-group">
+          <span class="input-group-text">
+           <i class="fa-solid fa-lock text-muted">
+           </i>
+          </span>
+          <input autocomplete="current-password" class="form-control" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+          <button aria-label="Show password" class="btn btn-light password-toggle" data-bs-placement="top" data-bs-toggle="tooltip" id="togglePassword" title="Show password" type="button">
+           <i class="fa-regular fa-eye">
+           </i>
+          </button>
+         </div>
+         <div class="invalid-feedback" id="passwordFeedback">
+          Password is required.
+         </div>
+        </div>
+        <!-- Remember Me -->
+        <div class="form-check my-3">
+         <input class="form-check-input" id="rememberMe" type="checkbox" value="1"/>
+         <label class="form-check-label" for="rememberMe">
+          Remember me on this device
+         </label>
+        </div>
+        <!-- Login Action -->
+        <button class="btn btn-primary w-100" id="loginBtn" type="submit">
+         <span class="btn-text">
+          Login
+         </span>
+        </button>
+        <!-- Sign Up Link -->
+        <p class="text-center mt-3 mb-0 small">
+         Don't have an account?
+         <a class="text-decoration-none" href="./registration_page.html">
+          Sign Up
+         </a>
+        </p>
+       </form>
+      </div>
+      <!-- Test Credentials (for demo/testing) -->
+      <div class="card mt-4 shadow-sm">
+       <div class="card-header bg-muted">
+        <div class="d-flex align-items-center justify-content-between">
+         <span class="fw-semibold">
+          Test Credentials
+         </span>
+         <span class="badge-soft info">
+          Demo
+         </span>
+        </div>
+       </div>
+       <div class="card-body">
+        <p class="text-muted small mb-3">
+         Use these accounts to test role-based redirection after login.
+        </p>
+        <div class="table-responsive">
+         <table class="table table-theme align-middle mb-2">
+          <thead>
+           <tr>
+            <th scope="col">
+             Role
+            </th>
+            <th scope="col">
+             Email
+            </th>
+            <th scope="col">
+             Password
+            </th>
+            <th scope="col">
+             Redirect
+            </th>
+           </tr>
+          </thead>
+          <tbody>
+           <tr>
+            <td>
+             <span class="badge-soft success">
+              Student
+             </span>
+            </td>
+            <td>
+             <code>
+              student@example.com
+             </code>
+            </td>
+            <td>
+             <code>
+              Student@123
+             </code>
+            </td>
+            <td>
+             <span class="text-muted">
+              user_dashboard
+             </span>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             <span class="badge-soft primary">
+              Alumni
+             </span>
+            </td>
+            <td>
+             <code>
+              alumni@example.com
+             </code>
+            </td>
+            <td>
+             <code>
+              Alumni@123
+             </code>
+            </td>
+            <td>
+             <span class="text-muted">
+              user_dashboard
+             </span>
+            </td>
+           </tr>
+           <tr>
+            <td>
+             <span class="badge-soft error">
+              Admin
+             </span>
+            </td>
+            <td>
+             <code>
+              admin@example.com
+             </code>
+            </td>
+            <td>
+             <code>
+              Admin@123
+             </code>
+            </td>
+            <td>
+             <span class="text-muted">
+              admin_dashboard
+             </span>
+            </td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <small class="text-muted">
+         Note: This is a demo only. In production, authentication is handled securely via the server/API.
+        </small>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer - Common Component -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/aclogo3/40/40?grayscale';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:20px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#terms">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#privacy">
+       Privacy
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#contact">
+       Contact
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap Bundle (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // Initialize Bootstrap tooltips
+const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+const form = document.getElementById('loginForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const errorAlert = document.getElementById('errorAlert');
+const errorMessage = document.getElementById('errorMessage');
+const loginBtn = document.getElementById('loginBtn');
+const togglePasswordBtn = document.getElementById('togglePassword');
+
+// Demo users map (role-based redirects)
+const users = {
+    'student@example.com': {
+        password: 'Student@123',
+        role: 'student',
+        redirect: './user_dashboard.html',
+        name: 'Student'
+    },
+    'alumni@example.com': {
+        password: 'Alumni@123',
+        role: 'alumni',
+        redirect: './user_dashboard.html',
+        name: 'Alumni'
+    },
+    'admin@example.com': {
+        password: 'Admin@123',
+        role: 'admin',
+        redirect: './admin_dashboard.html',
+        name: 'Admin'
+    }
+};
+
+function setLoadingState(isLoading) {
+    if (isLoading) {
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing in...';
+    } else {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '<span class="btn-text">Login</span>';
+    }
+}
+
+function validateEmailFormat(value) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(value).toLowerCase());
+}
+
+function clearError() {
+    if (!errorAlert.classList.contains('d-none')) {
+        errorAlert.classList.add('d-none');
+    }
+}
+
+emailInput.addEventListener('input', () => {
+    emailInput.classList.remove('is-invalid');
+    clearError();
+});
+passwordInput.addEventListener('input', () => {
+    passwordInput.classList.remove('is-invalid');
+    clearError();
+});
+
+emailInput.addEventListener('blur', () => {
+    if (emailInput.value && !validateEmailFormat(emailInput.value)) {
+        emailInput.classList.add('is-invalid');
+    }
+});
+
+togglePasswordBtn.addEventListener('click', () => {
+    const isPassword = passwordInput.getAttribute('type') === 'password';
+    passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+    togglePasswordBtn.innerHTML = isPassword ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+    togglePasswordBtn.setAttribute('title', isPassword ? 'Hide password' : 'Show password');
+});
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearError();
+
+    // Basic validation
+    let valid = true;
+    if (!emailInput.value || !validateEmailFormat(emailInput.value)) {
+        emailInput.classList.add('is-invalid');
+        valid = false;
+    }
+    if (!passwordInput.value) {
+        passwordInput.classList.add('is-invalid');
+        valid = false;
+    }
+    if (!valid) return;
+
+    setLoadingState(true);
+
+    // Simulate API latency
+    setTimeout(() => {
+        const email = emailInput.value.trim().toLowerCase();
+        const pwd = passwordInput.value;
+        const user = users[email];
+
+        if (user && user.password === pwd) {
+            // Success alert then redirect
+            Swal.fire({
+                icon: 'success',
+                title: `Welcome, ${user.name}!`,
+                text: 'Authentication successful. Redirecting to your dashboard...',
+                timer: 1200,
+                timerProgressBar: true,
+                showConfirmButton: false
+            }).then(() => {
+                window.location.href = user.redirect;
+            });
+        } else {
+            // Failure: show inline alert + sweetalert
+            errorMessage.textContent = 'Invalid email or password. Please try again.';
+            errorAlert.classList.remove('d-none');
+            Swal.fire({
+                icon: 'error',
+                title: 'Login failed',
+                text: 'Invalid email or password. Please check your credentials and try again.'
+            });
+        }
+        setLoadingState(false);
+    }, 850);
+});
+  </script>
+ </body>
+</html>

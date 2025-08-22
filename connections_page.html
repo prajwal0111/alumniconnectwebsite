@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html class="view-grid" lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Connections — Alumni Connect
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- SweetAlert2 -->
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+   </script>
+   <!-- Chart.js (for distribution donut) -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+   </script>
+   <!-- Site Theme CSS -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="connections_page.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body class="connections-page-root">
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarUser" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarUser" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./user_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brandlogo/52/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#userNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNavbar">
+     <form class="d-flex ms-lg-3 flex-grow-1" onsubmit="return false;" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" id="headerSearch" placeholder="Search mentors, jobs, or people" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 role-alumni-only d-none">
+       <a class="btn btn-sm" href="./post_job.html" style="background:#10B981;color:#0b2a1f;">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         3
+        </span>
+       </a>
+       <ul aria-labelledby="notifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./requests_page.html">
+          New mentorship request received
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./chat_page.html">
+          You have new messages
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./job_board.html">
+          New job matches available
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link position-relative" href="./chat_page.html">
+        <i class="fas fa-envelope">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         2
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="userMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/28"/>
+        <span id="headerUserName">
+         Alex Johnson
+        </span>
+       </a>
+       <ul aria-labelledby="userMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <style>
+   .role-alumni-only{ /* toggled via JS by removing d-none for alumni users */ }
+  </style>
+  <div class="container-fluid">
+   <div class="row g-0">
+    <!-- Sidebar (Common Component) -->
+    <div class="col-lg-auto">
+     <aside class="collapse d-lg-block bg-light border-end" id="sidebarUser" style="width:280px;min-height:100vh;">
+      <div class="p-3 border-bottom" style="background:#F8FAFC;">
+       <a class="d-flex align-items-center text-decoration-none" href="./user_dashboard.html">
+        <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brandlogo2/68/34';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+        <span class="fw-bold text-dark">
+         Alumni Connect
+        </span>
+       </a>
+      </div>
+      <div class="p-3 border-bottom">
+       <div class="d-flex align-items-center">
+        <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/40"/>
+        <div>
+         <div class="fw-semibold" id="sidebarUserName">
+          Alex Johnson
+         </div>
+         <div class="text-muted small" id="sidebarUserRole">
+          Student
+          <!-- Student or Alumni -->
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="p-3">
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Overview
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./user_dashboard.html">
+          <i class="fas fa-tachometer-alt me-2 text-secondary">
+          </i>
+          Dashboard
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Mentorship &amp; Network
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./search_page.html">
+          <i class="fas fa-search me-2 text-secondary">
+          </i>
+          Find Mentors &amp; Alumni
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark active" href="./connections_page.html">
+          <i class="fas fa-user-friends me-2 text-secondary">
+          </i>
+          Connections
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./requests_page.html">
+          <i class="fas fa-user-plus me-2 text-secondary">
+          </i>
+          Requests
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Jobs
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./job_board.html">
+          <i class="fas fa-briefcase me-2 text-secondary">
+          </i>
+          Job Board
+         </a>
+        </li>
+        <li class="nav-item role-alumni-only d-none">
+         <a class="nav-link d-flex align-items-center text-dark" href="./post_job.html">
+          <i class="fas fa-plus-circle me-2 text-secondary">
+          </i>
+          Post a Job
+         </a>
+        </li>
+        <li class="nav-item role-alumni-only d-none">
+         <a class="nav-link d-flex align-items-center text-dark" href="./job_management.html">
+          <i class="fas fa-tasks me-2 text-secondary">
+          </i>
+          Job Management
+         </a>
+        </li>
+        <li class="nav-item role-alumni-only d-none">
+         <a class="nav-link d-flex align-items-center text-dark" href="./referral_form.html">
+          <i class="fas fa-share-square me-2 text-secondary">
+          </i>
+          Referrals
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Messages
+       </div>
+       <ul class="nav nav-pills flex-column gap-1 mb-3">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./chat_page.html">
+          <i class="fas fa-comments me-2 text-secondary">
+          </i>
+          Chat
+         </a>
+        </li>
+       </ul>
+       <div class="text-uppercase small fw-bold text-muted mb-2">
+        Profile
+       </div>
+       <ul class="nav nav-pills flex-column gap-1">
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2 text-secondary">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link d-flex align-items-center text-dark" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2 text-secondary">
+          </i>
+          Edit Profile
+         </a>
+        </li>
+       </ul>
+      </div>
+      <style>
+       #sidebarUser .nav-link{border-radius:.5rem;}
+            #sidebarUser .nav-link:hover{background:#eef2ff;}
+            #sidebarUser .nav-link.active{background:#1E3A8A;color:#fff;}
+      </style>
+     </aside>
+    </div>
+    <!-- Main Content -->
+    <div class="col">
+     <main class="main-panel">
+      <!-- Page header: title + actions -->
+      <div class="page-header">
+       <div class="d-flex align-items-center gap-3">
+        <h1 class="page-title mb-0">
+         My Connections
+        </h1>
+        <span class="badge-soft info" id="connectionsCountBadge">
+         <i class="fa-solid fa-link me-1">
+         </i>
+         <span id="totalConnectionsLabel">
+          0
+         </span>
+         total
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <div aria-label="View switcher" class="view-switcher" role="group">
+         <button aria-pressed="true" class="option active" id="viewGridBtn" title="Grid view">
+          <i class="fa-solid fa-grip">
+          </i>
+         </button>
+         <button aria-pressed="false" class="option" id="viewTableBtn" title="Table view">
+          <i class="fa-solid fa-table">
+          </i>
+         </button>
+        </div>
+        <a class="btn btn-primary" href="./search_page.html">
+         <i class="fa-solid fa-user-plus me-1">
+         </i>
+         Find New Connections
+        </a>
+       </div>
+      </div>
+      <!-- Search & Filter bar -->
+      <div class="card app-card mb-4">
+       <div class="card-body">
+        <form class="row g-2 align-items-center" id="connectionSearchForm" onsubmit="return false;">
+         <div class="col-12 col-md-6">
+          <label class="form-label mb-1" for="connectionSearchInput">
+           Search
+          </label>
+          <div class="input-group">
+           <span class="input-group-text">
+            <i class="fa-solid fa-magnifying-glass text-muted">
+            </i>
+           </span>
+           <input aria-label="Search by name" class="form-control" id="connectionSearchInput" placeholder="Search by name..." type="text"/>
+          </div>
+         </div>
+         <div class="col-12 col-md-3">
+          <label class="form-label mb-1" for="filterDropdown">
+           Filter
+          </label>
+          <select aria-label="Filter connections" class="form-select" id="filterDropdown">
+           <option value="all">
+            All Connections
+           </option>
+           <option value="mentor">
+            My Mentors
+           </option>
+           <option value="mentee">
+            My Mentees
+           </option>
+          </select>
+         </div>
+         <div class="col-12 col-md-3 d-flex align-items-end">
+          <button class="btn btn-light w-100" id="clearFiltersBtn" type="button">
+           <i class="fa-solid fa-eraser me-1">
+           </i>
+           Clear
+          </button>
+         </div>
+        </form>
+       </div>
+      </div>
+      <!-- Stats row: distribution donut & quick metrics -->
+      <div class="row g-3 mb-4">
+       <div class="col-12 col-lg-8">
+        <div class="metric-card h-100">
+         <div class="d-flex align-items-center justify-content-between">
+          <div>
+           <div class="metric-title">
+            Connections Overview
+           </div>
+           <div class="text-muted">
+            Distribution by relationship type
+           </div>
+          </div>
+          <div aria-live="polite" class="small text-muted" id="lastRefreshedLabel">
+          </div>
+         </div>
+         <div class="row align-items-center mt-3">
+          <div class="col-12 col-md-6">
+           <canvas aria-label="Connections distribution chart" height="180" id="connectionsDonut" role="img">
+           </canvas>
+          </div>
+          <div class="col-12 col-md-6">
+           <ul class="list-unstyled mb-0">
+            <li class="d-flex align-items-center justify-content-between py-1">
+             <span>
+              <span class="legend-dot legend-mentor me-2">
+              </span>
+              Mentors
+             </span>
+             <strong id="mentorsCount">
+              0
+             </strong>
+            </li>
+            <li class="d-flex align-items-center justify-content-between py-1">
+             <span>
+              <span class="legend-dot legend-mentee me-2">
+              </span>
+              Mentees
+             </span>
+             <strong id="menteesCount">
+              0
+             </strong>
+            </li>
+            <li class="d-flex align-items-center justify-content-between py-1">
+             <span>
+              <span class="legend-dot legend-peer me-2">
+              </span>
+              Peers
+             </span>
+             <strong id="peersCount">
+              0
+             </strong>
+            </li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="col-12 col-lg-4">
+        <div class="metric-card h-100">
+         <div class="metric-title">
+          Quick Actions
+         </div>
+         <div class="d-grid gap-2 mt-2">
+          <a class="btn btn-secondary" href="./search_page.html">
+           <i class="fa-solid fa-user-magnifying-glass me-1">
+           </i>
+           Discover Alumni
+          </a>
+          <a class="btn btn-info" href="./requests_page.html">
+           <i class="fa-solid fa-inbox me-1">
+           </i>
+           View Requests
+          </a>
+          <a class="btn btn-light" href="./chat_page.html">
+           <i class="fa-solid fa-comments me-1">
+           </i>
+           Open Messages
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Loading state -->
+      <div aria-busy="true" aria-live="polite" class="loading-state" id="loadingState" role="status" style="display:none;">
+       <div class="skeleton" style="height:16px;width:160px;">
+       </div>
+       <div class="grid auto-fit-lg mt-3">
+        <div class="skeleton" style="height:180px;">
+        </div>
+        <div class="skeleton" style="height:180px;">
+        </div>
+        <div class="skeleton" style="height:180px;">
+        </div>
+        <div class="skeleton" style="height:180px;">
+        </div>
+       </div>
+      </div>
+      <!-- Error state -->
+      <div class="alert alert-danger d-none" id="errorState" role="alert">
+       <i class="fa-solid fa-triangle-exclamation me-1">
+       </i>
+       Something went wrong while loading your connections.
+       <button class="btn btn-sm btn-danger ms-2" id="retryBtn">
+        Retry
+       </button>
+      </div>
+      <!-- Grid View -->
+      <div class="card-grid" id="connectionsGrid">
+      </div>
+      <!-- Table View -->
+      <div class="d-none" id="connectionsTableWrapper">
+       <div class="card app-card">
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table aria-describedby="tableCaption" class="table table-theme align-middle mb-0" id="connectionsTable">
+           <caption class="text-muted px-3 py-2" id="tableCaption">
+            Directory of your connections
+           </caption>
+           <thead>
+            <tr>
+             <th class="px-3" scope="col">
+              Name
+              <button aria-label="Sort by name" class="btn btn-sm btn-light ms-1" id="sortByNameBtn">
+               <i class="fa-solid fa-arrow-up-a-z">
+               </i>
+              </button>
+             </th>
+             <th scope="col">
+              Headline
+             </th>
+             <th scope="col">
+              Type
+             </th>
+             <th scope="col">
+              Actions
+             </th>
+            </tr>
+           </thead>
+           <tbody id="connectionsTableBody">
+            <!-- Populated by JS -->
+           </tbody>
+          </table>
+         </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
+         <div class="small text-muted" id="paginationInfo">
+          Showing 0–0 of 0
+         </div>
+         <nav aria-label="Connections pagination">
+          <ul class="pagination mb-0">
+           <li class="page-item">
+            <button class="page-link" id="prevPageBtn" type="button">
+             Previous
+            </button>
+           </li>
+           <li class="page-item">
+            <button class="page-link" id="nextPageBtn" type="button">
+             Next
+            </button>
+           </li>
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+      <!-- Empty state -->
+      <div class="empty-state mt-4 d-none" id="emptyState">
+       <div>
+        <img alt="No results" class="mx-auto mb-3 rounded" height="84" src="https://picsum.photos/seed/emptyconnections/140/84" width="140"/>
+        <h3 class="mb-1">
+         No connections found
+        </h3>
+        <p class="empty-state-text mb-3">
+         Try adjusting your search or filter, or discover new people to connect with.
+        </p>
+        <a class="btn btn-primary" href="./search_page.html">
+         <i class="fa-solid fa-user-plus me-1">
+         </i>
+         Find Mentors &amp; Alumni
+        </a>
+       </div>
+      </div>
+      <!-- Toasts container for feedback -->
+      <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1060">
+       <div aria-atomic="true" aria-live="polite" class="toast align-items-center text-bg-primary border-0" id="actionToast" role="status">
+        <div class="d-flex">
+         <div class="toast-body" id="actionToastBody">
+          Action completed.
+         </div>
+         <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+         </button>
+        </div>
+       </div>
+      </div>
+     </main>
+     <!-- Footer (Common Component) -->
+     <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+      <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+       <div class="d-flex align-items-center gap-2">
+        <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brandlogo3/36/18';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+        <span class="text-muted small">
+         © 2025 Alumni Connect
+        </span>
+       </div>
+       <ul class="nav small align-items-center">
+        <li class="nav-item">
+         <a class="nav-link px-2 text-muted" href="./job_board.html">
+          <i class="fas fa-briefcase me-1">
+          </i>
+          Jobs
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link px-2 text-muted" href="./search_page.html">
+          <i class="fas fa-user-friends me-1">
+          </i>
+          Mentors
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link px-2 text-muted" href="./connections_page.html">
+          <i class="fas fa-network-wired me-1">
+          </i>
+          Network
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link px-2 text-muted" href="#">
+          Terms
+         </a>
+        </li>
+        <li class="nav-item">
+         <a class="nav-link px-2 text-muted" href="#">
+          Privacy
+         </a>
+        </li>
+       </ul>
+      </div>
+     </footer>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap 5 JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script>
+   // ---- Mock current user context ----
+const currentUser = {
+    id: 'u-001',
+    name: 'Alex Johnson',
+    role: 'Student' // or 'Alumni'
+};
+
+// ---- State ----
+let connectionsList = [];
+let filteredConnections = [];
+let searchTerm = '';
+let activeFilter = 'all';
+let isLoading = false;
+let error = null;
+
+// Table view state
+const PAGE_SIZE = 5;
+let currentPage = 1;
+let sortByNameAsc = true;
+
+// Elements
+const el = {
+    totalBadge: document.getElementById('totalConnectionsLabel'),
+    countBadge: document.getElementById('connectionsCountBadge'),
+    grid: document.getElementById('connectionsGrid'),
+    tableWrapper: document.getElementById('connectionsTableWrapper'),
+    tableBody: document.getElementById('connectionsTableBody'),
+    emptyState: document.getElementById('emptyState'),
+    loadingState: document.getElementById('loadingState'),
+    errorState: document.getElementById('errorState'),
+    retryBtn: document.getElementById('retryBtn'),
+    searchInput: document.getElementById('connectionSearchInput'),
+    filterDropdown: document.getElementById('filterDropdown'),
+    clearFiltersBtn: document.getElementById('clearFiltersBtn'),
+    viewGridBtn: document.getElementById('viewGridBtn'),
+    viewTableBtn: document.getElementById('viewTableBtn'),
+    paginationInfo: document.getElementById('paginationInfo'),
+    prevPageBtn: document.getElementById('prevPageBtn'),
+    nextPageBtn: document.getElementById('nextPageBtn'),
+    sortByNameBtn: document.getElementById('sortByNameBtn'),
+    toast: document.getElementById('actionToast'),
+    toastBody: document.getElementById('actionToastBody'),
+    donut: document.getElementById('connectionsDonut'),
+    lblMentors: document.getElementById('mentorsCount'),
+    lblMentees: document.getElementById('menteesCount'),
+    lblPeers: document.getElementById('peersCount'),
+    lastRefreshed: document.getElementById('lastRefreshedLabel')
+};
+
+// ---- Helpers ----
+function debounce(fn, delay = 300) {
+    let t;
+    return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), delay);
+    };
+}
+
+function showToast(message) {
+    el.toastBody.textContent = message;
+    const t = new bootstrap.Toast(el.toast);
+    t.show();
+}
+
+function fmtNow() {
+    const d = new Date();
+    return d.toLocaleString();
+}
+
+// ---- Mock API fetch ----
+async function fetchConnections() {
+    isLoading = true;
+    error = null;
+    updateUI();
+    // Simulate network delay
+    await new Promise(r => setTimeout(r, 650));
+    // Mock dataset (12)
+    const data = [{
+        userId: 'p1001',
+        name: 'Sara Kim',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=1',
+        headline: 'Software Engineer at Google',
+        connectionType: 'mentor'
+    }, {
+        userId: 'p1002',
+        name: 'Luis Martinez',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=2',
+        headline: 'Product Manager at Microsoft',
+        connectionType: 'peer'
+    }, {
+        userId: 'p1003',
+        name: 'Priya Singh',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=3',
+        headline: 'Data Scientist at Netflix',
+        connectionType: 'mentor'
+    }, {
+        userId: 'p1004',
+        name: 'Michael Chen',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=4',
+        headline: 'UX Designer at Airbnb',
+        connectionType: 'peer'
+    }, {
+        userId: 'p1005',
+        name: 'Ava Thompson',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=5',
+        headline: 'Backend Developer at Amazon',
+        connectionType: 'mentee'
+    }, {
+        userId: 'p1006',
+        name: 'Noah Johnson',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=6',
+        headline: 'Security Analyst at CrowdStrike',
+        connectionType: 'peer'
+    }, {
+        userId: 'p1007',
+        name: 'Emma Davis',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=7',
+        headline: 'ML Engineer at OpenAI',
+        connectionType: 'mentor'
+    }, {
+        userId: 'p1008',
+        name: 'James Wilson',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=8',
+        headline: 'DevOps Engineer at Atlassian',
+        connectionType: 'peer'
+    }, {
+        userId: 'p1009',
+        name: 'Mia Rodriguez',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=9',
+        headline: 'Marketing Analyst at HubSpot',
+        connectionType: 'mentee'
+    }, {
+        userId: 'p1010',
+        name: 'Daniel Park',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=10',
+        headline: 'Cloud Architect at AWS',
+        connectionType: 'mentor'
+    }, {
+        userId: 'p1011',
+        name: 'Olivia Brown',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=11',
+        headline: 'QA Engineer at Shopify',
+        connectionType: 'peer'
+    }, {
+        userId: 'p1012',
+        name: 'Ethan Nguyen',
+        profilePictureUrl: 'https://i.pravatar.cc/80?img=12',
+        headline: 'iOS Developer at Apple',
+        connectionType: 'mentee'
+    }];
+    // Randomly simulate error 1/12 chance
+    if (Math.random() < 0.0) {
+        isLoading = false;
+        error = 'Network error';
+        updateUI();
+        return;
+    }
+    connectionsList = data;
+    isLoading = false;
+    error = null;
+    applyFilters();
+    el.lastRefreshed.textContent = 'Last updated ' + fmtNow();
+}
+
+// ---- Filtering/Search ----
+function applyFilters() {
+    const term = searchTerm.trim().toLowerCase();
+    filteredConnections = connectionsList.filter(c => {
+        const matchesTerm = !term || c.name.toLowerCase().includes(term);
+        let matchesFilter = true;
+        if (activeFilter === 'mentor') matchesFilter = c.connectionType === 'mentor';
+        else if (activeFilter === 'mentee') matchesFilter = c.connectionType === 'mentee';
+        else matchesFilter = true; // all
+        return matchesTerm && matchesFilter;
+    });
+    currentPage = 1; // reset pagination
+    updateUI();
+}
+
+// ---- Rendering ----
+function updateUI() {
+    // Header counts
+    const total = connectionsList.length;
+    el.totalBadge.textContent = total;
+
+    // Loading/Error visibility
+    el.loadingState.style.display = isLoading ? 'block' : 'none';
+    el.errorState.classList.toggle('d-none', !error);
+
+    // Empty state
+    const isEmpty = !isLoading && !error && filteredConnections.length === 0;
+    el.emptyState.classList.toggle('d-none', !isEmpty);
+
+    // Render grid
+    renderGrid();
+
+    // Render table (if visible)
+    if (!el.tableWrapper.classList.contains('d-none')) {
+        renderTable();
+    }
+
+    // Update distribution
+    updateDistribution();
+}
+
+function badgeForType(t) {
+    if (t === 'mentor') return '<span class="badge-soft success">Mentor</span>';
+    if (t === 'mentee') return '<span class="badge-soft warning">Mentee</span>';
+    return '<span class="badge-soft info">Peer</span>';
+}
+
+function renderGrid() {
+    const wrapper = el.grid;
+    wrapper.innerHTML = '';
+    if (isLoading || error || filteredConnections.length === 0) return;
+    filteredConnections.forEach(conn => {
+        const card = document.createElement('div');
+        card.className = 'app-card connection-card';
+        card.innerHTML = `
+          <div class="card-body d-flex gap-3 align-items-start">
+            <img class="avatar lg" src="${conn.profilePictureUrl}" alt="${conn.name}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${encodeURIComponent(conn.userId)}/80/80';">
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <a href="./user_profile.html?userId=${encodeURIComponent(conn.userId)}" class="h5 d-block mb-1 text-decoration-none text-dark">${conn.name}</a>
+                  <div class="text-muted mb-2">${conn.headline}</div>
+                </div>
+                <div>${badgeForType(conn.connectionType)}</div>
+              </div>
+              <div class="d-flex gap-2 mt-2">
+                <a class="btn btn-primary btn-sm" href="./chat_page.html?userId=${encodeURIComponent(conn.userId)}"><i class="fa-solid fa-paper-plane me-1"></i> Message</a>
+                <div class="dropstart">
+                  <button class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa-solid fa-ellipsis"></i></button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="./user_profile.html?userId=${encodeURIComponent(conn.userId)}"><i class="fa-regular fa-id-card me-2"></i> View Profile</a></li>
+                    <li><button class="dropdown-item text-danger" data-action="remove-connection" data-userid="${conn.userId}"><i class="fa-solid fa-user-xmark me-2"></i> Remove Connection</button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        wrapper.appendChild(card);
+    });
+}
+
+function renderTable() {
+    // Sorting if needed
+    const list = [...filteredConnections];
+    list.sort((a, b) => sortByNameAsc ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name));
+
+    // Pagination slice
+    const total = list.length;
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const end = Math.min(start + PAGE_SIZE, total);
+    const pageItems = list.slice(start, end);
+
+    el.tableBody.innerHTML = '';
+    pageItems.forEach(conn => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="px-3">
+            <div class="d-flex align-items-center gap-2">
+              <img src="${conn.profilePictureUrl}" alt="${conn.name}" class="rounded-circle" width="32" height="32" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${encodeURIComponent(conn.userId)}/32/32';">
+              <a href="./user_profile.html?userId=${encodeURIComponent(conn.userId)}" class="text-decoration-none">${conn.name}</a>
+            </div>
+          </td>
+          <td>${conn.headline}</td>
+          <td>${conn.connectionType.charAt(0).toUpperCase() + conn.connectionType.slice(1)}</td>
+          <td>
+            <div class="d-inline-flex gap-1">
+              <a class="btn btn-primary btn-sm" href="./chat_page.html?userId=${encodeURIComponent(conn.userId)}"><i class="fa-solid fa-paper-plane"></i></a>
+              <a class="btn btn-light btn-sm" href="./user_profile.html?userId=${encodeURIComponent(conn.userId)}" title="View Profile"><i class="fa-regular fa-id-card"></i></a>
+              <button class="btn btn-outline-danger btn-sm" data-action="remove-connection" data-userid="${conn.userId}" title="Remove"><i class="fa-solid fa-user-xmark"></i></button>
+            </div>
+          </td>`;
+        el.tableBody.appendChild(tr);
+    });
+
+    // Pagination info
+    el.paginationInfo.textContent = total === 0 ? 'Showing 0–0 of 0' : `Showing ${start+1}–${end} of ${total}`;
+
+    // Prev/Next state
+    el.prevPageBtn.disabled = currentPage === 1;
+    el.nextPageBtn.disabled = end >= total;
+}
+
+// ---- Distribution Donut ----
+let donutChart;
+
+function updateDistribution() {
+    const counts = {
+        mentor: 0,
+        mentee: 0,
+        peer: 0
+    };
+    connectionsList.forEach(c => counts[c.connectionType] = (counts[c.connectionType] || 0) + 1);
+    el.lblMentors.textContent = counts.mentor;
+    el.lblMentees.textContent = counts.mentee;
+    el.lblPeers.textContent = counts.peer;
+
+    const data = [counts.mentor, counts.mentee, counts.peer];
+    const colors = getComputedStyle(document.documentElement);
+    const colMentor = getCSSVar('--color-success') || '#00774E';
+    const colMentee = getCSSVar('--color-warning') || '#FFA500';
+    const colPeer = getCSSVar('--color-info') || '#0099D2';
+
+    if (donutChart) {
+        donutChart.data.datasets[0].data = data;
+        donutChart.update();
+    } else {
+        donutChart = new Chart(el.donut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Mentors', 'Mentees', 'Peers'],
+                datasets: [{
+                    data,
+                    backgroundColor: [colMentor, colMentee, colPeer],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+    }
+}
+
+function getCSSVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// ---- Actions ----
+function handleRemoveConnection(userId) {
+    const conn = connectionsList.find(c => c.userId === userId);
+    if (!conn) return;
+    Swal.fire({
+        title: `Remove connection with ${conn.name}?`,
+        text: 'You can reconnect later by sending a new request.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: getCSSVar('--color-error') || '#CD2026',
+        cancelButtonText: 'Cancel',
+        confirmButtonText: 'Remove'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Simulate API call delay
+            setTimeout(() => {
+                connectionsList = connectionsList.filter(c => c.userId !== userId);
+                applyFilters();
+                showToast('Connection removed successfully.');
+            }, 300);
+        }
+    });
+}
+
+// ---- Event Bindings ----
+const debouncedSearch = debounce((val) => {
+    searchTerm = val;
+    applyFilters();
+}, 300);
+
+document.addEventListener('input', (e) => {
+    if (e.target === el.searchInput) {
+        debouncedSearch(e.target.value);
+    }
+});
+
+el.filterDropdown.addEventListener('change', () => {
+    activeFilter = el.filterDropdown.value;
+    applyFilters();
+});
+
+el.clearFiltersBtn.addEventListener('click', () => {
+    el.searchInput.value = '';
+    el.filterDropdown.value = 'all';
+    searchTerm = '';
+    activeFilter = 'all';
+    applyFilters();
+});
+
+// View switcher
+el.viewGridBtn.addEventListener('click', () => {
+    document.documentElement.classList.add('view-grid');
+    el.viewGridBtn.classList.add('active');
+    el.viewTableBtn.classList.remove('active');
+    el.tableWrapper.classList.add('d-none');
+    el.grid.classList.remove('d-none');
+    renderGrid();
+});
+el.viewTableBtn.addEventListener('click', () => {
+    document.documentElement.classList.remove('view-grid');
+    el.viewTableBtn.classList.add('active');
+    el.viewGridBtn.classList.remove('active');
+    el.grid.classList.add('d-none');
+    el.tableWrapper.classList.remove('d-none');
+    renderTable();
+});
+
+// Table: pagination and sorting
+el.prevPageBtn.addEventListener('click', () => {
+    if (currentPage > 1) {
+        currentPage--;
+        renderTable();
+    }
+});
+el.nextPageBtn.addEventListener('click', () => {
+    const total = filteredConnections.length;
+    const maxPage = Math.ceil(total / PAGE_SIZE);
+    if (currentPage < maxPage) {
+        currentPage++;
+        renderTable();
+    }
+});
+el.sortByNameBtn.addEventListener('click', () => {
+    sortByNameAsc = !sortByNameAsc;
+    renderTable();
+});
+
+// Delegated events: remove connection from grid/table
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action="remove-connection"]');
+    if (btn) {
+        const uid = btn.getAttribute('data-userid');
+        handleRemoveConnection(uid);
+    }
+});
+
+// Retry
+el.retryBtn?.addEventListener('click', fetchConnections);
+
+// Initialize user UI
+function initUserUI() {
+    document.getElementById('headerUserName').textContent = currentUser.name;
+    document.getElementById('sidebarUserName').textContent = currentUser.name;
+    document.getElementById('sidebarUserRole').textContent = currentUser.role;
+    if (currentUser.role === 'Alumni') {
+        document.querySelectorAll('.role-alumni-only').forEach(el => el.classList.remove('d-none'));
+    }
+}
+
+// Boot
+initUserUI();
+fetchConnections();
+  </script>
+ </body>
+</html>

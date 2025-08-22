@@ -1,0 +1,48 @@
+/* job_application.css - Page-specific styles for Job Application Page */
+/* Use Poppins as primary font for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Layout: keep single-column content centered with comfortable max width */
+.application-card {
+    max-width: 920px;
+    margin: 0 auto
+    }
+/* Required field indicator */
+.form-label.required::after {
+    content: " *";
+    color: var(--color-error);
+    margin-left: 2px
+    }
+/* Action bar: subtle elevation and stickiness on long forms */
+.application-action-bar {
+    position: sticky;
+    /* keeps controls visible as user reaches footer within viewport */
+    bottom: -1px;
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-0)
+    }
+/* Feedback alert spacing consistency */
+#systemFeedback {
+    margin-bottom: 12px
+    }
+/* File inputs visual feedback */
+input[type="file"].is-valid {
+    border-color: var(--color-success)
+    }
+input[type="file"].is-invalid {
+    border-color: var(--color-error)
+    }
+/* Breadcrumb spacing refinement for this page */
+.breadcrumb {
+    padding-top: 4px;
+    padding-bottom: 4px
+    }
+/* Page title emphasis */
+.page-title {
+    letter-spacing: 0.2px
+    }
+/* Progress bar text legibility */
+#uploadProgressBar {
+    font-weight: 600
+    }

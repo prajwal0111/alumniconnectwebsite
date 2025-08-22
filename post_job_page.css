@@ -1,0 +1,57 @@
+/* post_job_page.css - page-specific styles for Post Job Page */
+/* Layout with left sidebar offcanvas on lg and above */
+@media (min-width: 992px) {
+    #userSidebar {
+        width: 260px
+        }
+    .content-wrapper {
+        margin-left: 260px
+        }
+    }
+/* Quill editor sizing to fit within Bootstrap form-control */
+#descriptionEditor {
+    min-height: 220px
+    }
+#descriptionEditor.ql-container.ql-snow {
+    border: none
+    }
+#descriptionToolbar + #descriptionEditor {
+    border: 1px solid var(--border-color);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0
+    }
+#descriptionToolbar {
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-top-left-radius: var(--radius-1);
+    border-top-right-radius: var(--radius-1)
+    }
+/* Make invalid state for Quill visible like inputs */
+#descriptionEditor.is-invalid {
+    border: 1px solid var(--color-error)
+    }
+#descriptionInvalid {
+    display: none
+    }
+/* Table tweaks */
+#recentJobsTable thead th[role="button"] {
+    cursor: pointer;
+    user-select: none
+    }
+#recentJobsTable tbody tr td {
+    vertical-align: middle
+    }
+/* Improve card spacing on small screens */
+@media (max-width: 575.98px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px
+        }
+    }
+/* Header global search width on small */
+@media (max-width: 767.98px) {
+    #globalSearch {
+        width: 100%
+        }
+    }

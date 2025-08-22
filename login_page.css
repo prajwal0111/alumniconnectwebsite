@@ -1,0 +1,30 @@
+/* Login Page (login_page.css) - page specific styles only */
+/* Use brand typography */
+.login-page {
+    font-family: "Poppins", var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    /* Ensure focus ring variable exists for this page */
+    }
+/* Make the auth card feel elevated and centered */
+.login-page .login-form-container {
+    /* already has sizing/shadow from global style.css */
+    }
+/* Password toggle button alignment in input group */
+.password-toggle {
+    border-color: var(--bs-border-color)
+    }
+.password-toggle i {
+    color: var(--text-muted)
+    }
+.password-toggle:hover i {
+    color: var(--text)
+    }
+/* Table codes in credentials list */
+.table-theme code {
+    font-family: var(--font-mono);
+    font-size: 0.875rem
+    }
+/* Utility: ensure footer sticks to bottom via min-vh-100 on body; add gentle spacing in main */
+.login-page main {
+    padding-top: 1rem;
+    padding-bottom: 1rem
+    }

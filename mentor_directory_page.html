@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Mentor Directory - Alumni Connect
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+   <!-- Font Awesome 6 -->
+   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+   <!-- Chart.js for insights -->
+   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+   </script>
+   <!-- SweetAlert2 -->
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+   </script>
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="mentor_directory_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="with-sidebar">
+  <!-- Header (Authenticated) -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="userSidebar" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#userSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center text-white" href="./mentor_directory_page.html">
+     <img alt="Alumni Connect" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span class="fw-semibold">
+      Alumni Connect
+     </span>
+    </a>
+    <form class="d-none d-md-flex ms-3 me-auto" id="globalSearchForm" role="search" style="max-width:520px; width:100%;">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" id="globalSearchInput" placeholder="Search mentors, jobs..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item dropdown me-2">
+      <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <i class="fa-solid fa-bolt me-1">
+       </i>
+       Quick Actions
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./mentor_directory_page.html">
+         <i class="fa-solid fa-user-group me-2">
+         </i>
+         Find a Mentor
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="student-only" href="./job_board.html">
+         <i class="fa-solid fa-briefcase me-2">
+         </i>
+         Browse Jobs
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./post_job_page.html">
+         <i class="fa-solid fa-plus me-2">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./my_jobs_page.html">
+         <i class="fa-solid fa-list me-2">
+         </i>
+         My Jobs
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./requests_page.html" title="Notifications">
+       <i class="fa-regular fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        3
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./chat_page.html" title="Messages">
+       <i class="fa-regular fa-envelope">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <img alt="User" class="rounded-circle me-2" height="28" src="https://via.placeholder.com/28x28.png?text=U" width="28"/>
+       <span>
+        User
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./edit_profile_page.html">
+         <i class="fa-solid fa-user-pen me-2">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#">
+         <i class="fa-solid fa-right-from-bracket me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Sidebar (Authenticated) -->
+  <div aria-labelledby="userSidebarLabel" class="offcanvas offcanvas-start offcanvas-lg show" data-bs-backdrop="false" data-bs-scroll="true" id="userSidebar" style="visibility:visible;" tabindex="-1">
+   <div class="offcanvas-header border-bottom">
+    <a class="d-flex align-items-center text-decoration-none" href="./mentor_directory_page.html">
+     <img alt="Alumni Connect" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px;"/>
+     <span class="fs-6 fw-bold" style="color:#1E3A8A;">
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset d-lg-none" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0 d-flex flex-column">
+    <!-- Profile summary -->
+    <div class="px-3 py-3 border-bottom d-flex align-items-center">
+     <img alt="User Avatar" class="rounded-circle me-2" height="40" src="https://via.placeholder.com/40x40.png?text=U" width="40"/>
+     <div class="d-flex flex-column">
+      <strong class="small">
+       User Name
+      </strong>
+      <span class="badge rounded-pill" style="background:#10B981;">
+       Student/Alumnus
+      </span>
+     </div>
+    </div>
+    <nav class="nav flex-column py-2">
+     <!-- Overview -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./mentor_directory_page.html">
+      <i class="fa-solid fa-gauge me-2 text-primary">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <!-- Mentorship group -->
+     <a aria-controls="userMentorshipMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userMentorshipMenu" role="button">
+      <i class="fa-solid fa-people-arrows me-2 text-primary">
+      </i>
+      <span>
+       Mentorship
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userMentorshipMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./mentor_directory_page.html">
+       <i class="fa-solid fa-user-group me-2">
+       </i>
+       <span>
+        Mentor Directory
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./requests_page.html">
+       <i class="fa-solid fa-address-card me-2">
+       </i>
+       <span>
+        Requests
+       </span>
+      </a>
+     </div>
+     <!-- Network & Messages -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./connections_page.html">
+      <i class="fa-solid fa-user-group me-2 text-primary">
+      </i>
+      <span>
+       Connections
+      </span>
+     </a>
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./chat_page.html">
+      <i class="fa-solid fa-comments me-2 text-primary">
+      </i>
+      <span>
+       Messages
+      </span>
+     </a>
+     <!-- Jobs group -->
+     <a aria-controls="userJobsMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userJobsMenu" role="button">
+      <i class="fa-solid fa-briefcase me-2 text-primary">
+      </i>
+      <span>
+       Jobs
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userJobsMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./job_board.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        Job Board
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./post_job_page.html">
+       <i class="fa-solid fa-plus me-2">
+       </i>
+       <span>
+        Post Job
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./my_jobs_page.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        My Jobs
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./job_applications_page.html">
+       <i class="fa-solid fa-file-signature me-2">
+       </i>
+       <span>
+        Applications
+       </span>
+      </a>
+     </div>
+     <!-- Profile group -->
+     <a aria-controls="userAccountMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userAccountMenu" role="button">
+      <i class="fa-solid fa-address-card me-2 text-primary">
+      </i>
+      <span>
+       Profile
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userAccountMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./profile_page.html">
+       <i class="fa-regular fa-address-card me-2">
+       </i>
+       <span>
+        My Profile
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./edit_profile_page.html">
+       <i class="fa-solid fa-user-pen me-2">
+       </i>
+       <span>
+        Edit Profile
+       </span>
+      </a>
+     </div>
+    </nav>
+    <!-- Footer area within sidebar -->
+    <div class="mt-auto p-3 small text-muted border-top">
+     <div class="d-flex gap-2 flex-wrap">
+      <a class="text-decoration-none" href="#">
+       Terms
+      </a>
+      <a class="text-decoration-none" href="#">
+       Privacy
+      </a>
+     </div>
+     <div class="mt-2">
+      © Alumni Connect
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   #userSidebar .nav-link { color:#334155; border-radius:.375rem; }
+    #userSidebar .nav-link:hover { background:#F1F5F9; color:#1E3A8A; }
+    #userSidebar .nav-link.active { background:#E0E7FF; color:#1E3A8A; }
+  </style>
+  <!-- Main Content -->
+  <main class="content-area">
+   <div class="container-fluid px-3 px-lg-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="breadcrumb mt-3">
+     <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item">
+       <a href="./mentor_directory_page.html">
+        Home
+       </a>
+      </li>
+      <li class="breadcrumb-item">
+       Mentorship
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Mentor Directory
+      </li>
+     </ol>
+    </nav>
+    <!-- Page Header -->
+    <div class="page-header mt-3">
+     <div>
+      <h1 class="page-title mb-1">
+       Mentor Directory
+      </h1>
+      <p class="text-muted mb-0">
+       Discover alumni mentors and request mentorship with a personalized message.
+      </p>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light d-none d-md-inline-flex" id="saveSearchBtn">
+       <i class="fa-regular fa-bookmark me-1">
+       </i>
+       Save Search
+      </button>
+      <a class="btn btn-primary" href="./requests_page.html">
+       <i class="fa-solid fa-address-card me-1">
+       </i>
+       View Requests
+      </a>
+     </div>
+    </div>
+    <!-- System Feedback Area -->
+    <div class="alert alert-info d-flex align-items-center" id="systemFeedback" role="alert">
+     <i class="fa-solid fa-circle-info me-2">
+     </i>
+     New mentors added this week. Try filtering by “AI/ML” or “Product Management”.
+    </div>
+    <!-- Search & Filter Component -->
+    <section class="mb-3" id="mentorSearchFilter">
+     <form class="card shadow-sm" id="mentorSearchForm">
+      <div class="card-header d-flex align-items-center justify-content-between">
+       <div class="d-flex align-items-center gap-2">
+        <i class="fa-solid fa-magnifying-glass text-primary">
+        </i>
+        <span class="fw-semibold">
+         Search Mentors
+        </span>
+       </div>
+       <div class="text-muted small" id="resultsSummary">
+        120 mentors available
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="row g-3 align-items-end">
+        <div class="col-12 col-md-4">
+         <label class="form-label" for="keywordInput">
+          Keyword
+         </label>
+         <input class="form-control" id="keywordInput" placeholder="Name, skill, company..." type="text"/>
+        </div>
+        <div class="col-6 col-md-2">
+         <label class="form-label" for="companySelect">
+          Company
+         </label>
+         <select class="form-select" id="companySelect">
+          <option value="">
+           Any
+          </option>
+         </select>
+        </div>
+        <div class="col-6 col-md-2">
+         <label class="form-label" for="industrySelect">
+          Industry
+         </label>
+         <select class="form-select" id="industrySelect">
+          <option value="">
+           Any
+          </option>
+         </select>
+        </div>
+        <div class="col-12 col-md-4">
+         <label class="form-label" for="skillsSelect">
+          Skills
+         </label>
+         <select class="form-select" id="skillsSelect" multiple="">
+         </select>
+         <div class="form-text">
+          Select one or more skills
+         </div>
+        </div>
+        <div class="col-6 col-md-2">
+         <label class="form-label" for="locationSelect">
+          Location
+         </label>
+         <select class="form-select" id="locationSelect">
+          <option value="">
+           Anywhere
+          </option>
+         </select>
+        </div>
+        <div class="col-6 col-md-2">
+         <label class="form-label" for="sortSelect">
+          Sort By
+         </label>
+         <select class="form-select" id="sortSelect">
+          <option value="relevance">
+           Relevance
+          </option>
+          <option value="az">
+           Name A–Z
+          </option>
+          <option value="recent">
+           Recently Active
+          </option>
+         </select>
+        </div>
+        <div class="col-12 col-md-8 d-flex gap-2 justify-content-md-end">
+         <button class="btn btn-light" id="clearFiltersBtn" type="button">
+          <i class="fa-regular fa-trash-can me-1">
+          </i>
+          Clear Filters
+         </button>
+         <button class="btn btn-primary" type="submit">
+          <i class="fa-solid fa-magnifying-glass me-1">
+          </i>
+          Search
+         </button>
+        </div>
+       </div>
+      </div>
+     </form>
+    </section>
+    <!-- Suggested Mentors Carousel -->
+    <section class="mb-4" id="suggestedMentors">
+     <div class="d-flex align-items-center justify-content-between mb-2">
+      <h2 class="h5 mb-0">
+       Recommended For You
+      </h2>
+      <div class="text-muted small">
+       Based on your profile and interests
+      </div>
+     </div>
+     <div class="carousel slide" data-bs-ride="carousel" id="suggestedCarousel">
+      <div class="carousel-inner" id="suggestedCarouselInner">
+       <!-- Slides injected by JS -->
+      </div>
+      <button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#suggestedCarousel" type="button">
+       <span aria-hidden="true" class="carousel-control-prev-icon">
+       </span>
+       <span class="visually-hidden">
+        Previous
+       </span>
+      </button>
+      <button class="carousel-control-next" data-bs-slide="next" data-bs-target="#suggestedCarousel" type="button">
+       <span aria-hidden="true" class="carousel-control-next-icon">
+       </span>
+       <span class="visually-hidden">
+        Next
+       </span>
+      </button>
+     </div>
+    </section>
+    <!-- Insights + Results -->
+    <div class="row g-3">
+     <div class="col-lg-9">
+      <!-- Results Header -->
+      <div class="d-flex align-items-center justify-content-between mb-2">
+       <h2 class="h5 mb-0">
+        All Mentors
+       </h2>
+       <div class="small text-muted" id="pagingInfo">
+        Showing 1–12 of 120
+       </div>
+      </div>
+      <!-- Loading State -->
+      <div class="row g-3 d-none" id="resultsLoading">
+       <div aria-hidden="true" class="col-12 col-md-6 col-lg-4">
+        <div class="card p-3">
+         <div class="skeleton mb-2" style="height:140px;">
+         </div>
+         <div class="skeleton mb-2" style="width:60%;">
+         </div>
+         <div class="skeleton mb-2" style="width:80%;">
+         </div>
+         <div class="skeleton mb-2" style="width:50%;">
+         </div>
+         <div class="skeleton" style="height:36px;">
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="true" class="col-12 col-md-6 col-lg-4">
+        <div class="card p-3">
+         <div class="skeleton mb-2" style="height:140px;">
+         </div>
+         <div class="skeleton mb-2" style="width:60%;">
+         </div>
+         <div class="skeleton mb-2" style="width:80%;">
+         </div>
+         <div class="skeleton mb-2" style="width:50%;">
+         </div>
+         <div class="skeleton" style="height:36px;">
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="true" class="col-12 col-md-6 col-lg-4">
+        <div class="card p-3">
+         <div class="skeleton mb-2" style="height:140px;">
+         </div>
+         <div class="skeleton mb-2" style="width:60%;">
+         </div>
+         <div class="skeleton mb-2" style="width:80%;">
+         </div>
+         <div class="skeleton mb-2" style="width:50%;">
+         </div>
+         <div class="skeleton" style="height:36px;">
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Results Grid -->
+      <div class="row g-3" id="resultsGrid">
+       <!-- Mentor cards injected by JS -->
+      </div>
+      <!-- No Results -->
+      <div class="empty-state mt-3 d-none" id="noResults">
+       <i class="fa-regular fa-face-frown-open fa-2x text-warning">
+       </i>
+       <div class="empty-state-text">
+        No mentors match your search. Try adjusting filters or clearing them.
+       </div>
+       <button class="btn btn-light" id="noResultsClear">
+        Clear Filters
+       </button>
+      </div>
+      <!-- Pagination Controls -->
+      <nav aria-label="Mentor results pagination" class="mt-3">
+       <ul class="pagination" id="pagination">
+        <!-- Pagination injected by JS -->
+       </ul>
+      </nav>
+     </div>
+     <div class="col-lg-3">
+      <!-- Insights Card with Chart.js -->
+      <div class="card">
+       <div class="card-header">
+        <span class="fw-semibold">
+         Industry Insights
+        </span>
+       </div>
+       <div class="card-body">
+        <canvas aria-label="Industry distribution chart" height="220" id="industryChart">
+        </canvas>
+        <div class="text-muted small mt-2">
+         Distribution of industries among current results.
+        </div>
+       </div>
+      </div>
+      <!-- Tips -->
+      <div class="card mt-3">
+       <div class="card-header">
+        <span class="fw-semibold">
+         Tips
+        </span>
+       </div>
+       <div class="card-body small">
+        <ul class="mb-0 ps-3">
+         <li>
+          Start with a personalized message when you connect.
+         </li>
+         <li>
+          Filter by skills to find domain-aligned mentors.
+         </li>
+         <li>
+          Check “Recently Active” for quick responses.
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- Toast Container -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+     <div aria-atomic="true" aria-live="polite" class="toast align-items-center text-bg-primary border-0" id="actionToast" role="status">
+      <div class="d-flex">
+       <div class="toast-body" id="toastMessage">
+        Action completed.
+       </div>
+       <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+       </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="border-top mt-4 py-3">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+     <img alt="Alumni Connect" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px;"/>
+     <span class="small text-muted">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./mentor_directory_page.html" style="--bs-btn-border-color:#1E3A8A; --bs-btn-color:#1E3A8A;">
+      <i class="fa-solid fa-user-group me-1">
+      </i>
+      Find Mentor
+     </a>
+     <a class="btn btn-sm btn-success" data-role="alumnus-only" href="./post_job_page.html" style="background:#10B981; border-color:#10B981;">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Post Job
+     </a>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Page JS: Data, Rendering, Interactions -->
+  <script>
+   // Mock Data
+const companies = ["Google", "Microsoft", "Amazon", "Meta", "OpenAI", "NVIDIA", "Tesla", "Adobe"];
+const industries = ["Software", "AI/ML", "FinTech", "Healthcare", "Automotive", "EdTech", "E-commerce", "Cybersecurity"];
+const skills = ["Python", "JavaScript", "Product Management", "Data Science", "Cloud", "DevOps", "UX/UI", "AI/ML", "Leadership", "Marketing"];
+const locations = ["Remote", "San Francisco, CA", "New York, NY", "Seattle, WA", "Austin, TX", "London, UK", "Bengaluru, IN", "Toronto, CA"];
+
+// Generate mentors mock
+const mentorList = Array.from({
+    length: 48
+}).map((_, idx) => {
+    const name = ["Alex", "Jordan", "Taylor", "Sam", "Jamie", "Chris", "Morgan", "Riley", "Devin", "Avery"][idx % 10] + " " + ["Lee", "Patel", "Garcia", "Kim", "Chen", "Nguyen", "Singh", "Brown", "Martinez", "Davis"][Math.floor(idx / 10) % 10];
+    const company = companies[idx % companies.length];
+    const industry = industries[(idx * 3) % industries.length];
+    const role = ["Software Engineer", "Product Manager", "Data Scientist", "Solutions Architect", "UX Designer", "ML Engineer"][idx % 6];
+    const skillSet = [skills[idx % skills.length], skills[(idx + 2) % skills.length], skills[(idx + 5) % skills.length]];
+    const location = locations[(idx * 2) % locations.length];
+    const status = ["none", "pending", "connected"][idx % 3];
+    const lastActiveDays = (idx * 7) % 60; // simulate last active
+    const id = idx + 1;
+    return {
+        id,
+        fullName: name,
+        profilePictureUrl: `https://picsum.photos/seed/mentor_${id}/200/200`,
+        jobTitle: role,
+        currentCompany: company,
+        industry,
+        skills: skillSet,
+        location,
+        connectionStatus: status,
+        lastActiveDays
+    };
+});
+
+const suggestedMentorsData = mentorList.slice(0, 9);
+
+// State
+let filteredList = [...mentorList];
+let currentPage = 1;
+let pageSize = 12;
+let industryChart = null;
+
+// DOM refs
+const companySelect = document.getElementById('companySelect');
+const industrySelect = document.getElementById('industrySelect');
+const skillsSelect = document.getElementById('skillsSelect');
+const locationSelect = document.getElementById('locationSelect');
+const sortSelect = document.getElementById('sortSelect');
+const keywordInput = document.getElementById('keywordInput');
+const resultsGrid = document.getElementById('resultsGrid');
+const resultsLoading = document.getElementById('resultsLoading');
+const noResults = document.getElementById('noResults');
+const paginationEl = document.getElementById('pagination');
+const resultsSummary = document.getElementById('resultsSummary');
+const pagingInfo = document.getElementById('pagingInfo');
+
+// Populate filter options
+function populateOptions() {
+    companies.forEach(c => companySelect.append(new Option(c, c)));
+    industries.forEach(i => industrySelect.append(new Option(i, i)));
+    locations.forEach(l => locationSelect.append(new Option(l, l)));
+    skills.forEach(s => skillsSelect.append(new Option(s, s)));
+}
+
+// Filtering
+function applyFilters() {
+    const kw = keywordInput.value.trim().toLowerCase();
+    const comp = companySelect.value;
+    const ind = industrySelect.value;
+    const loc = locationSelect.value;
+    const selectedSkills = Array.from(skillsSelect.selectedOptions).map(o => o.value);
+
+    let list = mentorList.filter(m => {
+        const kwMatch = !kw || `${m.fullName} ${m.jobTitle} ${m.currentCompany} ${m.skills.join(' ')}`.toLowerCase().includes(kw);
+        const compMatch = !comp || m.currentCompany === comp;
+        const indMatch = !ind || m.industry === ind;
+        const locMatch = !loc || m.location === loc;
+        const skillsMatch = selectedSkills.length === 0 || selectedSkills.every(s => m.skills.includes(s));
+        return kwMatch && compMatch && indMatch && locMatch && skillsMatch;
+    });
+
+    // Sorting
+    const sort = sortSelect.value;
+    if (sort === 'az') {
+        list.sort((a, b) => a.fullName.localeCompare(b.fullName));
+    } else if (sort === 'recent') {
+        list.sort((a, b) => a.lastActiveDays - b.lastActiveDays); // smaller = more recent
+    } // relevance is default (no extra sort for mock)
+
+    filteredList = list;
+    currentPage = 1;
+    renderResults();
+    updateInsightsChart();
+}
+
+// Render results grid and pagination
+function renderResults() {
+    const total = filteredList.length;
+    resultsSummary.textContent = `${total} mentor${total===1?'':'s'} available`;
+
+    if (total === 0) {
+        resultsGrid.innerHTML = '';
+        noResults.classList.remove('d-none');
+        paginationEl.innerHTML = '';
+        pagingInfo.textContent = 'No results';
+        return;
+    } else {
+        noResults.classList.add('d-none');
+    }
+
+    const start = (currentPage - 1) * pageSize;
+    const pageItems = filteredList.slice(start, start + pageSize);
+
+    resultsGrid.innerHTML = pageItems.map(renderMentorCard).join('');
+
+    const showingStart = total === 0 ? 0 : start + 1;
+    const showingEnd = Math.min(start + pageSize, total);
+    pagingInfo.textContent = `Showing ${showingStart}–${showingEnd} of ${total}`;
+
+    renderPagination(total);
+    bindCardActions();
+}
+
+function renderMentorCard(m) {
+    const statusLabel = m.connectionStatus === 'pending' ? 'Pending' : (m.connectionStatus === 'connected' ? 'Connected' : 'Connect');
+    const disabled = m.connectionStatus !== 'none' ? 'disabled' : '';
+    const btnClass = m.connectionStatus === 'connected' ? 'btn-success' : (m.connectionStatus === 'pending' ? 'btn-secondary' : 'btn-primary');
+    return `
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card mentor-card h-100">
+            <div class="card-body d-grid gap-2">
+              <div class="d-flex align-items-center gap-3">
+                <img class="rounded-circle" src="${m.profilePictureUrl}" alt="${m.fullName}" width="64" height="64" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fallback/120/120';" />
+                <div>
+                  <a href="./profile_page.html" class="h6 d-block mb-0 text-decoration-none text-dark">${m.fullName}</a>
+                  <div class="text-muted small">${m.jobTitle} • ${m.currentCompany}</div>
+                  <div class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>${m.location}</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                ${m.skills.slice(0,3).map(s => `<span class="badge-soft info">${s}</span>`).join('')}
+              </div>
+            </div>
+            <div class="card-footer d-flex gap-2">
+              <button class="btn ${btnClass} flex-grow-1 btn-connect" data-id="${m.id}" ${disabled}>${statusLabel}</button>
+              <a class="btn btn-light" href="./profile_page.html"><i class="fa-regular fa-address-card"></i></a>
+            </div>
+          </div>
+        </div>`;
+}
+
+function renderPagination(total) {
+    const totalPages = Math.ceil(total / pageSize);
+    let html = '';
+    const disabledPrev = currentPage === 1 ? 'disabled' : '';
+    const disabledNext = currentPage === totalPages ? 'disabled' : '';
+
+    html += `<li class="page-item ${disabledPrev}"><a class="page-link" href="#" data-page="prev">Previous</a></li>`;
+    const maxPagesToShow = Math.min(totalPages, 7);
+    let startPage = Math.max(1, currentPage - 3);
+    let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+    if (endPage - startPage + 1 < maxPagesToShow) {
+        startPage = Math.max(1, endPage - maxPagesToShow + 1);
+    }
+    for (let p = startPage; p <= endPage; p++) {
+        html += `<li class="page-item ${p===currentPage?'active':''}"><a class="page-link" href="#" data-page="${p}">${p}</a></li>`;
+    }
+    html += `<li class="page-item ${disabledNext}"><a class="page-link" href="#" data-page="next">Next</a></li>`;
+    paginationEl.innerHTML = html;
+
+    paginationEl.querySelectorAll('a.page-link').forEach(a => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const val = a.getAttribute('data-page');
+        const totalPagesLocal = Math.ceil(filteredList.length / pageSize);
+        if (val === 'prev' && currentPage > 1) currentPage--;
+        else if (val === 'next' && currentPage < totalPagesLocal) currentPage++;
+        else if (!isNaN(parseInt(val))) currentPage = parseInt(val);
+        renderResults();
+        updateInsightsChart();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }));
+}
+
+function bindCardActions() {
+    document.querySelectorAll('.btn-connect').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const id = parseInt(btn.getAttribute('data-id'));
+            const mentor = mentorList.find(m => m.id === id);
+            if (!mentor || btn.disabled) return;
+
+            const {
+                value: message
+            } = await Swal.fire({
+                title: `Connect with ${mentor.fullName}`,
+                input: 'textarea',
+                inputLabel: 'Personalized Message',
+                inputPlaceholder: 'Write a brief note about your interests and what you hope to learn...',
+                inputAttributes: {
+                    'aria-label': 'Your message'
+                },
+                showCancelButton: true,
+                confirmButtonText: 'Send Request',
+                confirmButtonColor: '#1E3A8A',
+                preConfirm: (val) => {
+                    if (!val || val.trim().length < 10) {
+                        Swal.showValidationMessage('Please write at least 10 characters.');
+                    }
+                }
+            });
+
+            if (message) {
+                // Simulate API call
+                btn.disabled = true;
+                btn.textContent = 'Sending...';
+                setTimeout(() => {
+                    mentor.connectionStatus = 'pending';
+                    btn.classList.remove('btn-primary');
+                    btn.classList.add('btn-secondary');
+                    btn.textContent = 'Pending';
+                    showToast('Connection request sent');
+                }, 900);
+            }
+        });
+    });
+}
+
+function showToast(msg) {
+    const tm = document.getElementById('toastMessage');
+    tm.textContent = msg;
+    const toast = new bootstrap.Toast(document.getElementById('actionToast'));
+    toast.show();
+}
+
+// Suggested Mentors Carousel rendering (3 per slide)
+function renderSuggestedCarousel() {
+    const container = document.getElementById('suggestedCarouselInner');
+    const chunkSize = 3;
+    let html = '';
+    for (let i = 0; i < suggestedMentorsData.length; i += chunkSize) {
+        const chunk = suggestedMentorsData.slice(i, i + chunkSize);
+        html += `<div class="carousel-item ${i===0?'active':''}"><div class="row g-3">
+          ${chunk.map(m => `
+            <div class="col-12 col-md-4">
+              <div class="card h-100 mentor-suggest-card">
+                <div class="card-body text-center">
+                  <a href="./profile_page.html" class="d-inline-block mb-2">
+                    <img class="rounded-circle" src="${m.profilePictureUrl}" alt="${m.fullName}" width="80" height="80" onerror="this.onerror=null;this.src='https://picsum.photos/seed/fallback/120/120';" />
+                  </a>
+                  <a href="./profile_page.html" class="h6 d-block text-decoration-none text-dark mb-1">${m.fullName}</a>
+                  <div class="text-muted small mb-2">${m.jobTitle} • ${m.currentCompany}</div>
+                  <div class="d-flex justify-content-center flex-wrap gap-1 mb-2">
+                    ${m.skills.slice(0,2).map(s => `<span class='badge-soft info'>${s}</span>`).join('')}
+                  </div>
+                  <button class="btn btn-primary btn-sm btn-connect" data-id="${m.id}"><i class="fa-solid fa-user-plus me-1"></i> Connect</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div></div>`;
+    }
+    container.innerHTML = html;
+    bindCardActions();
+}
+
+// Insights chart
+function updateInsightsChart() {
+    const counts = {};
+    filteredList.forEach(m => {
+        counts[m.industry] = (counts[m.industry] || 0) + 1;
+    });
+    const labels = Object.keys(counts);
+    const data = Object.values(counts);
+
+    const ctx = document.getElementById('industryChart');
+    const palette = [
+        '#1E3A8A', '#10B981', '#0099D2', '#00774E', '#FFA500', '#CD2026', '#6C757D', '#8B5CF6', '#06B6D4', '#F59E0B'
+    ];
+    if (industryChart) {
+        industryChart.data.labels = labels;
+        industryChart.data.datasets[0].data = data;
+        industryChart.update();
+    } else {
+        industryChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels,
+                datasets: [{
+                    data,
+                    backgroundColor: labels.map((_, i) => palette[i % palette.length]),
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            }
+        });
+    }
+}
+
+// Events
+document.getElementById('mentorSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    resultsLoading.classList.remove('d-none');
+    resultsGrid.innerHTML = '';
+    noResults.classList.add('d-none');
+    setTimeout(() => {
+        resultsLoading.classList.add('d-none');
+        applyFilters();
+    }, 400);
+});
+
+document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+    keywordInput.value = '';
+    companySelect.value = '';
+    industrySelect.value = '';
+    locationSelect.value = '';
+    Array.from(skillsSelect.options).forEach(o => o.selected = false);
+    sortSelect.value = 'relevance';
+    applyFilters();
+});
+
+document.getElementById('noResultsClear').addEventListener('click', () => {
+    document.getElementById('clearFiltersBtn').click();
+});
+
+sortSelect.addEventListener('change', () => applyFilters());
+
+// Save Search demo
+document.getElementById('saveSearchBtn').addEventListener('click', async () => {
+    const {
+        value: name
+    } = await Swal.fire({
+        title: 'Save this search',
+        input: 'text',
+        inputLabel: 'Search name',
+        inputPlaceholder: 'e.g., "PM mentors in Seattle"',
+        showCancelButton: true,
+        confirmButtonText: 'Save',
+        confirmButtonColor: '#1E3A8A',
+        preConfirm: (val) => {
+            if (!val) Swal.showValidationMessage('Please provide a name');
+        }
+    });
+    if (name) showToast('Search saved');
+});
+
+// Global search demo
+document.getElementById('globalSearchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = document.getElementById('globalSearchInput').value.trim();
+    if (q) {
+        keywordInput.value = q;
+        applyFilters();
+    }
+});
+
+// Init
+populateOptions();
+renderSuggestedCarousel();
+applyFilters();
+  </script>
+ </body>
+</html>

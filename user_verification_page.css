@@ -1,0 +1,81 @@
+/* user_verification_page.css - Page specific styles for User Verification Page */
+/* Layout accommodation for left sidebar offcanvas on lg+ */
+@media (min-width: 992px) {
+    body.has-admin-sidebar {
+        padding-left: 280px
+        }
+    #adminSidebar {
+        width: 280px
+        }
+    .offcanvas-lg {
+        transform: none !important;
+        visibility: visible !important
+        }
+    }
+/* Main spacing under sticky header already handled by .main-panel padding */
+/* Document viewer viewport */
+.doc-viewport {
+    min-height: 360px;
+    height: 520px;
+    overflow: hidden
+    }
+@media (min-width: 576px) {
+    .doc-viewport {
+        height: 560px
+        }
+    }
+.doc-viewport iframe {
+    background: #fff
+    }
+/* Sticky actions card on the right column */
+.sticky-actions {
+    position: sticky;
+    top: 84px
+    }
+/* Buttons subtle micro-interactions */
+#approveBtn:active, #rejectBtn:active {
+    transform: translatey(1px)
+    }
+/* Improve table row hover */
+#checksTable tbody tr:hover {
+    background: rgba(0, 0, 0, 0.025)
+    }
+/* Utilities for badges (Bootstrap 5.3 subtle variants may vary) */
+.bg-success-subtle {
+    background: #e6f5ef !important
+    }
+.bg-warning-subtle {
+    background: #fff6e5 !important
+    }
+.bg-danger-subtle {
+    background: #fae8e9 !important
+    }
+.text-success {
+    color: var(--color-success) !important
+    }
+.text-warning {
+    color: var(--color-warning) !important
+    }
+.text-danger {
+    color: var(--color-error) !important
+    }
+/* Header view switcher alignment fix on small screens */
+@media (max-width: 575.98px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px
+        }
+    }
+/* Improve breadcrumb spacing */
+.breadcrumb {
+    margin-top: 6px
+    }
+/* Card headers typographic tuning */
+.card-header .widget-title {
+    font-weight: 700
+    }
+/* Skeleton tweaks for profile block */
+#profileSkeleton .skeleton {
+    border-radius: 6px
+    }

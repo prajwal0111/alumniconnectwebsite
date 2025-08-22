@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect • Edit Profile
+  </title>
+  <!-- Poppins Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfAm9P1ZGU8bV0U6P0JQGk5q2ATqNqdG4U02zW3oeXJQGiz7Zy5yxK7Q==" referrerpolicy="no-referrer" rel="stylesheet">
+   <!-- Global Theme CSS -->
+   <link href="style.css" rel="stylesheet">
+    <!-- Page-specific CSS -->
+    <link href="edit_profile.css" rel="stylesheet"/>
+   </link>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Top Nav) - Needed on this authenticated page -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarUser" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarUser" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./user_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/52/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#userNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNavbar">
+     <form class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" placeholder="Search mentors, jobs, or people" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 role-alumni-only d-none">
+       <a class="btn btn-sm" href="./post_job.html" style="background:#10B981;color:#0b2a1f;">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         3
+        </span>
+       </a>
+       <ul aria-labelledby="notifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./requests_page.html">
+          New mentorship request received
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./chat_page.html">
+          You have new messages
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./job_board.html">
+          New job matches available
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link position-relative" href="./chat_page.html">
+        <i class="fas fa-envelope">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         2
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="userMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user28/28/28';" src="https://via.placeholder.com/28"/>
+        <span id="navUserName">
+         Alex Johnson
+        </span>
+       </a>
+       <ul aria-labelledby="userMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="d-flex">
+   <!-- Left Sidebar (Visible on authenticated pages) -->
+   <aside class="collapse d-lg-block bg-light border-end" id="sidebarUser" style="width:280px;min-height:100vh;">
+    <div class="p-3 border-bottom" style="background:#F8FAFC;">
+     <a class="d-flex align-items-center text-decoration-none" href="./user_dashboard.html">
+      <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo34/68/34';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+      <span class="fw-bold text-dark">
+       Alumni Connect
+      </span>
+     </a>
+    </div>
+    <div class="p-3 border-bottom">
+     <div class="d-flex align-items-center">
+      <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user40/40/40';" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold" id="sidebarUserName">
+        Alex Johnson
+       </div>
+       <div class="text-muted small" id="sidebarUserRole">
+        Student
+        <!-- Student or Alumni -->
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="p-3">
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Overview
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./user_dashboard.html">
+        <i class="fas fa-tachometer-alt me-2 text-secondary">
+        </i>
+        Dashboard
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Mentorship &amp; Network
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./search_page.html?type=people">
+        <i class="fas fa-search me-2 text-secondary">
+        </i>
+        Find Mentors &amp; Alumni
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./connections_page.html">
+        <i class="fas fa-user-friends me-2 text-secondary">
+        </i>
+        Connections
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./requests_page.html">
+        <i class="fas fa-user-plus me-2 text-secondary">
+        </i>
+        Requests
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Jobs
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./job_board.html">
+        <i class="fas fa-briefcase me-2 text-secondary">
+        </i>
+        Job Board
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./post_job.html">
+        <i class="fas fa-plus-circle me-2 text-secondary">
+        </i>
+        Post a Job
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./job_management.html">
+        <i class="fas fa-tasks me-2 text-secondary">
+        </i>
+        Job Management
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./referral_form.html">
+        <i class="fas fa-share-square me-2 text-secondary">
+        </i>
+        Referrals
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Messages
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./chat_page.html">
+        <i class="fas fa-comments me-2 text-secondary">
+        </i>
+        Chat
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Profile
+     </div>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./user_profile.html">
+        <i class="fas fa-id-badge me-2 text-secondary">
+        </i>
+        My Profile
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark active" href="./edit_profile.html">
+        <i class="fas fa-user-cog me-2 text-secondary">
+        </i>
+        Edit Profile
+       </a>
+      </li>
+     </ul>
+    </div>
+    <style>
+     #sidebarUser .nav-link{border-radius:.5rem;}
+        #sidebarUser .nav-link:hover{background:#eef2ff;}
+        #sidebarUser .nav-link.active{background:#1E3A8A;color:#fff;}
+    </style>
+   </aside>
+   <!-- Main Content Area -->
+   <main class="flex-grow-1">
+    <div class="container-fluid py-4">
+     <!-- Breadcrumbs and Page Header -->
+     <div class="page-header">
+      <div>
+       <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-1">
+         <li class="breadcrumb-item">
+          <a href="./home_page.html">
+           Home
+          </a>
+         </li>
+         <li class="breadcrumb-item">
+          <a href="./user_profile.html">
+           Profile
+          </a>
+         </li>
+         <li aria-current="page" class="breadcrumb-item active">
+          Edit
+         </li>
+        </ol>
+       </nav>
+       <h1 class="page-title">
+        Edit Profile
+       </h1>
+       <div class="text-muted">
+        Keep your profile up to date to improve mentorship matching and job opportunities.
+       </div>
+      </div>
+      <div class="d-none d-md-flex align-items-center gap-2">
+       <span class="badge-soft info">
+        <i class="fa-solid fa-circle-info">
+        </i>
+        Changes autosave draft locally
+       </span>
+      </div>
+     </div>
+     <!-- System Feedback / Alerts Placeholder -->
+     <div class="alert d-none" id="formAlert" role="alert">
+     </div>
+     <!-- Loading/Skeleton State for initial data fetch -->
+     <div class="card mb-4" id="editorSkeleton">
+      <div class="card-body">
+       <div class="skeleton mb-3" style="height:24px;width:220px">
+       </div>
+       <div class="skeleton mb-2" style="height:14px;width:50%">
+       </div>
+       <hr/>
+       <div class="row g-3">
+        <div class="col-md-3">
+         <div class="skeleton" style="height:160px">
+         </div>
+        </div>
+        <div class="col-md-9">
+         <div class="skeleton mb-2" style="height:40px">
+         </div>
+         <div class="skeleton mb-2" style="height:40px">
+         </div>
+         <div class="skeleton mb-2" style="height:40px">
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Profile Editor Form -->
+     <form class="d-none" id="profileEditorForm" novalidate="">
+      <!-- Personal Info Section -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-user text-primary">
+         </i>
+         <span class="widget-title">
+          Personal Information
+         </span>
+        </div>
+        <button aria-controls="personalInfoSection" aria-expanded="true" class="btn btn-light btn-sm" data-bs-target="#personalInfoSection" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-chevron-down">
+         </i>
+        </button>
+       </div>
+       <div class="collapse show" id="personalInfoSection">
+        <div class="card-body">
+         <div class="row g-4 align-items-start">
+          <div class="col-12 col-md-3">
+           <label class="form-label">
+            Profile Picture
+           </label>
+           <div class="profile-pic-uploader border rounded p-2 text-center">
+            <img alt="Profile picture preview" class="img-fluid rounded mb-2" id="profilePreview" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/240/240';" src="https://via.placeholder.com/240"/>
+            <div class="d-grid gap-2">
+             <input accept="image/jpeg,image/png" class="form-control" id="profilePicInput" type="file">
+              <small class="text-muted">
+               JPG or PNG, up to 5MB
+              </small>
+              <div class="progress d-none" id="uploadProgressWrap">
+               <div aria-valuemax="100" aria-valuemin="0" class="progress-bar" id="uploadProgress" role="progressbar" style="width: 0%;">
+                0%
+               </div>
+              </div>
+              <div class="invalid-feedback d-none" id="uploadError">
+               File must be JPG/PNG and less than 5MB.
+              </div>
+             </input>
+            </div>
+           </div>
+          </div>
+          <div class="col-12 col-md-9">
+           <div class="row g-3">
+            <div class="col-12">
+             <label class="form-label" for="fullName">
+              Full Name
+              <span class="text-danger">
+               *
+              </span>
+             </label>
+             <input class="form-control" id="fullName" maxlength="120" name="fullName" placeholder="Enter your full name" required="" type="text"/>
+             <div class="invalid-feedback">
+              Full name is required.
+             </div>
+            </div>
+            <div class="col-12">
+             <label class="form-label" for="headline">
+              Professional Headline
+              <span class="text-danger">
+               *
+              </span>
+             </label>
+             <input class="form-control" id="headline" maxlength="150" name="headline" placeholder="e.g., Software Engineer at Acme" required="" type="text"/>
+             <div class="form-text">
+              Max 150 characters.
+             </div>
+             <div class="invalid-feedback">
+              A short headline is required.
+             </div>
+            </div>
+            <div class="col-md-6">
+             <label class="form-label" for="email">
+              Email
+             </label>
+             <input class="form-control" id="email" name="email" placeholder="you@example.com" type="email"/>
+            </div>
+            <div class="col-md-6">
+             <label class="form-label" for="phone">
+              Phone
+             </label>
+             <input class="form-control" id="phone" name="phone" placeholder="(555) 123-4567" type="tel"/>
+            </div>
+            <div class="col-md-6">
+             <label class="form-label" for="location">
+              Location
+             </label>
+             <input class="form-control" id="location" name="location" placeholder="City, Country" type="text"/>
+            </div>
+            <div class="col-md-6">
+             <label class="form-label" for="website">
+              Website / Portfolio
+             </label>
+             <input class="form-control" id="website" name="website" placeholder="https://" type="url"/>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+      <!-- Experience Section -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-briefcase text-primary">
+         </i>
+         <span class="widget-title">
+          Experience
+         </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <button aria-controls="experienceSection" aria-expanded="true" class="btn btn-light btn-sm" data-bs-target="#experienceSection" data-bs-toggle="collapse" type="button">
+          <i class="fa-solid fa-chevron-down">
+          </i>
+         </button>
+         <button class="btn btn-info btn-sm text-white" id="addExperienceBtn" type="button">
+          <i class="fa-solid fa-plus me-1">
+          </i>
+          Add Experience
+         </button>
+        </div>
+       </div>
+       <div class="collapse show" id="experienceSection">
+        <div class="card-body">
+         <div class="d-grid gap-3" id="experienceList">
+         </div>
+        </div>
+       </div>
+      </section>
+      <!-- Education Section -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-graduation-cap text-primary">
+         </i>
+         <span class="widget-title">
+          Education
+         </span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+         <button aria-controls="educationSection" aria-expanded="true" class="btn btn-light btn-sm" data-bs-target="#educationSection" data-bs-toggle="collapse" type="button">
+          <i class="fa-solid fa-chevron-down">
+          </i>
+         </button>
+         <button class="btn btn-info btn-sm text-white" id="addEducationBtn" type="button">
+          <i class="fa-solid fa-plus me-1">
+          </i>
+          Add Education
+         </button>
+        </div>
+       </div>
+       <div class="collapse show" id="educationSection">
+        <div class="card-body">
+         <div class="d-grid gap-3" id="educationList">
+         </div>
+        </div>
+       </div>
+      </section>
+      <!-- Skills Section -->
+      <section class="app-card mb-4">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-lightbulb text-primary">
+         </i>
+         <span class="widget-title">
+          Skills
+         </span>
+        </div>
+        <button aria-controls="skillsSection" aria-expanded="true" class="btn btn-light btn-sm" data-bs-target="#skillsSection" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-chevron-down">
+         </i>
+        </button>
+       </div>
+       <div class="collapse show" id="skillsSection">
+        <div class="card-body">
+         <div class="mb-2">
+          Add your top skills. Press Enter to add.
+         </div>
+         <div class="skills-input-group">
+          <div class="position-relative">
+           <input class="form-control" id="skillInput" placeholder="Type a skill (e.g., JavaScript, Data Analysis)" type="text"/>
+           <ul class="list-group position-absolute w-100 d-none" id="skillSuggestions">
+           </ul>
+          </div>
+         </div>
+         <div class="mt-3 d-flex flex-wrap gap-2" id="skillsTags">
+         </div>
+         <div class="form-text">
+          Skills must be 2–50 characters. You can add up to 25 skills.
+         </div>
+        </div>
+       </div>
+      </section>
+      <!-- Mentorship Settings (Alumni only) -->
+      <section class="app-card mb-5 role-alumni-only d-none" id="mentorshipSettings">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-hands-helping text-primary">
+         </i>
+         <span class="widget-title">
+          Mentorship Settings
+         </span>
+        </div>
+        <button aria-controls="mentorshipSection" aria-expanded="true" class="btn btn-light btn-sm" data-bs-target="#mentorshipSection" data-bs-toggle="collapse" type="button">
+         <i class="fa-solid fa-chevron-down">
+         </i>
+        </button>
+       </div>
+       <div class="collapse show" id="mentorshipSection">
+        <div class="card-body">
+         <div class="form-check form-switch mb-3">
+          <input class="form-check-input" id="mentorAvailability" role="switch" type="checkbox"/>
+          <label class="form-check-label" for="mentorAvailability">
+           Available for mentorship
+          </label>
+         </div>
+         <label class="form-label">
+          Areas of Expertise
+         </label>
+         <input class="form-control" id="expertiseAreas" placeholder="e.g., Resume Review, Interview Prep, Data Science" type="text"/>
+         <div class="form-text">
+          Comma-separated topics. Students won't see this section.
+         </div>
+        </div>
+       </div>
+      </section>
+      <!-- Sticky Action Bar -->
+      <div class="editor-action-bar border-top bg-white">
+       <div class="container-fluid py-2 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+        <div class="text-muted small d-flex align-items-center gap-2">
+         <span id="saveStatus">
+          <i class="fa-regular fa-circle">
+          </i>
+          No changes
+         </span>
+        </div>
+        <div class="d-flex gap-2">
+         <button class="btn btn-light" id="cancelBtn" type="button">
+          <i class="fa-solid fa-xmark me-1">
+          </i>
+          Cancel
+         </button>
+         <button class="btn btn-primary" disabled="" id="saveBtn" type="button">
+          <span aria-hidden="true" class="spinner-border spinner-border-sm me-2 d-none" id="saveSpinner" role="status">
+          </span>
+          <i class="fa-solid fa-floppy-disk me-1">
+          </i>
+          Save Changes
+         </button>
+        </div>
+       </div>
+      </div>
+     </form>
+    </div>
+    <!-- Footer (bottom) -->
+    <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+     <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+       <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo18/36/18';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+       <span class="text-muted small">
+        © 2025 Alumni Connect
+       </span>
+      </div>
+      <ul class="nav small align-items-center">
+       <li class="nav-item">
+        <a class="nav-link px-2 text-muted" href="./job_board.html">
+         <i class="fas fa-briefcase me-1">
+         </i>
+         Jobs
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link px-2 text-muted" href="./search_page.html?type=people">
+         <i class="fas fa-user-friends me-1">
+         </i>
+         Mentors
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link px-2 text-muted" href="./connections_page.html">
+         <i class="fas fa-network-wired me-1">
+         </i>
+         Network
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link px-2 text-muted" href="./home_page.html#terms">
+         Terms
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link px-2 text-muted" href="./home_page.html#privacy">
+         Privacy
+        </a>
+       </li>
+      </ul>
+     </div>
+    </footer>
+   </main>
+  </div>
+  <!-- Bootstrap Toast for minor notifications -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-success border-0" id="saveToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      <i class="fa-regular fa-circle-check me-1">
+      </i>
+      Draft saved locally.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- SweetAlert2 -->
+  <script crossorigin="anonymous" integrity="sha256-L6N3P++0Aaq4fmGyJcQ0QtzBWgVjOV1rK3atP/rXG2Y=" src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- Bootstrap Bundle JS -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Page Script -->
+  <script>
+   // Mock initial data fetch
+const initialProfileData = {
+    userName: 'Alex Johnson',
+    role: 'Alumnus', // 'Student' or 'Alumnus'
+    personal: {
+        imageUrl: 'https://via.placeholder.com/240',
+        fullName: 'Alex Johnson',
+        headline: 'Senior Data Scientist at NeoLabs',
+        email: 'alex.johnson@example.com',
+        phone: '(555) 987-6543',
+        location: 'Austin, USA',
+        website: 'https://alex-portfolio.example.com'
+    },
+    experiences: [{
+        title: 'Senior Data Scientist',
+        company: 'NeoLabs',
+        start: '2019-06',
+        end: '',
+        current: true,
+        description: 'Leading ML initiatives across product analytics and personalization.'
+    }, {
+        title: 'Data Scientist',
+        company: 'Quantica',
+        start: '2016-08',
+        end: '2019-05',
+        current: false,
+        description: 'Built forecasting models and experimentation frameworks.'
+    }],
+    education: [{
+        institution: 'State University',
+        degree: 'M.S.',
+        field: 'Data Science',
+        start: '2014-09',
+        end: '2016-06'
+    }, {
+        institution: 'City College',
+        degree: 'B.S.',
+        field: 'Computer Science',
+        start: '2010-09',
+        end: '2014-06'
+    }],
+    skills: ['Python', 'Machine Learning', 'SQL', 'Data Visualization'],
+    mentorship: {
+        available: true,
+        expertise: 'Resume Review, Interview Prep, MLOps'
+    }
+};
+
+const state = {
+    profileData: null,
+    isSaving: false,
+    isDirty: false,
+    formErrors: {},
+    draftsTimer: null
+};
+
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+function setDirty(flag = true) {
+    state.isDirty = flag;
+    $('#saveBtn').disabled = !state.isDirty;
+    $('#saveStatus').innerHTML = state.isDirty ? '<i class="fa-solid fa-pen-to-square text-warning"></i> Unsaved changes' : '<i class="fa-regular fa-circle"></i> No changes';
+    if (state.isDirty) {
+        // auto-save draft locally after short delay
+        if (state.draftsTimer) clearTimeout(state.draftsTimer);
+        state.draftsTimer = setTimeout(() => {
+            try {
+                localStorage.setItem('profileDraft', JSON.stringify(state.profileData));
+            } catch (e) {}
+            const toast = new bootstrap.Toast($('#saveToast'));
+            toast.show();
+        }, 1200);
+    }
+    // Warn when leaving
+    window.onbeforeunload = state.isDirty ? () => true : null;
+}
+
+function showAlert(type, message) {
+    const el = $('#formAlert');
+    el.className = `alert alert-${type}`;
+    el.textContent = message;
+    el.classList.remove('d-none');
+    setTimeout(() => el.classList.add('d-none'), 3500);
+}
+
+function populatePersonal(data) {
+    $('#profilePreview').src = data.imageUrl || 'https://via.placeholder.com/240';
+    $('#fullName').value = data.fullName || '';
+    $('#headline').value = data.headline || '';
+    $('#email').value = data.email || '';
+    $('#phone').value = data.phone || '';
+    $('#location').value = data.location || '';
+    $('#website').value = data.website || '';
+}
+
+function expItemTemplate(idx, exp = {}) {
+    const id = `exp_${idx}`;
+    return `
+        <div class="card border rounded experience-item" data-index="${idx}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <div class="fw-semibold">${exp.title || '<span class="text-muted">New Experience</span>'}</div>
+                <div class="text-muted small">${exp.company || ''}</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-light edit-exp"><i class="fa-regular fa-pen-to-square"></i> Edit</button>
+                <button type="button" class="btn btn-sm btn-danger delete-exp"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="text-muted small mb-2">${formatDates(exp)}</div>
+            <div class="mb-2">${(exp.description || '').slice(0, 240)}</div>
+            <div class="exp-form d-none mt-3">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Job Title <span class="text-danger">*</span></label><input type="text" class="form-control exp-title" required value="${escapeHtml(exp.title || '')}"></div>
+                <div class="col-md-6"><label class="form-label">Company <span class="text-danger">*</span></label><input type="text" class="form-control exp-company" required value="${escapeHtml(exp.company || '')}"></div>
+                <div class="col-md-6">
+                  <label class="form-label">Start</label>
+                  <input type="month" class="form-control exp-start" value="${exp.start || ''}">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">End</label>
+                  <input type="month" class="form-control exp-end" value="${exp.end || ''}" ${exp.current ? 'disabled' : ''}>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input exp-current" type="checkbox" id="${id}_current" ${exp.current ? 'checked' : ''}>
+                    <label class="form-check-label" for="${id}_current">I currently work here</label>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Description</label>
+                  <textarea class="form-control exp-desc" rows="3">${escapeHtml(exp.description || '')}</textarea>
+                </div>
+              </div>
+              <div class="d-flex gap-2 mt-3">
+                <button type="button" class="btn btn-success btn-sm save-exp"><i class="fa-regular fa-floppy-disk me-1"></i> Save</button>
+                <button type="button" class="btn btn-light btn-sm cancel-exp">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}
+
+function eduItemTemplate(idx, ed = {}) {
+    const id = `edu_${idx}`;
+    return `
+        <div class="card border rounded education-item" data-index="${idx}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+              <div>
+                <div class="fw-semibold">${ed.institution || '<span class="text-muted">New Education</span>'}</div>
+                <div class="text-muted small">${[ed.degree, ed.field].filter(Boolean).join(' • ')}</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-sm btn-light edit-edu"><i class="fa-regular fa-pen-to-square"></i> Edit</button>
+                <button type="button" class="btn btn-sm btn-danger delete-edu"><i class="fa-regular fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="text-muted small mb-2">${formatDates(ed)}</div>
+            <div class="edu-form d-none mt-3">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Institution <span class="text-danger">*</span></label><input type="text" class="form-control edu-inst" required value="${escapeHtml(ed.institution || '')}"></div>
+                <div class="col-md-3"><label class="form-label">Degree <span class="text-danger">*</span></label><input type="text" class="form-control edu-degree" required value="${escapeHtml(ed.degree || '')}"></div>
+                <div class="col-md-3"><label class="form-label">Field of Study</label><input type="text" class="form-control edu-field" value="${escapeHtml(ed.field || '')}"></div>
+                <div class="col-md-6"><label class="form-label">Start</label><input type="month" class="form-control edu-start" value="${ed.start || ''}"></div>
+                <div class="col-md-6"><label class="form-label">End</label><input type="month" class="form-control edu-end" value="${ed.end || ''}"></div>
+              </div>
+              <div class="d-flex gap-2 mt-3">
+                <button type="button" class="btn btn-success btn-sm save-edu"><i class="fa-regular fa-floppy-disk me-1"></i> Save</button>
+                <button type="button" class="btn btn-light btn-sm cancel-edu">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}
+
+function formatDates(item) {
+    const fmt = (m) => m ? (m.split('-')[1] + '/' + m.split('-')[0]) : '';
+    const start = fmt(item.start);
+    const end = item.current ? 'Present' : (fmt(item.end) || '');
+    if (!start && !end) return '';
+    return [start, end].filter(Boolean).join(' - ');
+}
+
+function escapeHtml(str) {
+    return String(str).replace(/[&<>'"]/g, s => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '\'': '&#39;',
+        '"': '&quot;'
+    } [s]));
+}
+
+function renderExperienceList() {
+    const wrap = $('#experienceList');
+    wrap.innerHTML = '';
+    state.profileData.experiences.forEach((exp, i) => {
+        const div = document.createElement('div');
+        div.innerHTML = expItemTemplate(i, exp);
+        const node = div.firstElementChild;
+        wrap.appendChild(node);
+    });
+}
+
+function renderEducationList() {
+    const wrap = $('#educationList');
+    wrap.innerHTML = '';
+    state.profileData.education.forEach((ed, i) => {
+        const div = document.createElement('div');
+        div.innerHTML = eduItemTemplate(i, ed);
+        const node = div.firstElementChild;
+        wrap.appendChild(node);
+    });
+}
+
+// Skills tag handling
+const ALL_SKILLS = ['Python', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'SQL', 'NoSQL', 'Data Analysis', 'Machine Learning', 'Deep Learning', 'Computer Vision', 'NLP', 'AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'CI/CD', 'Product Management', 'Design Thinking', 'Figma', 'Tableau', 'Power BI', 'R', 'Go', 'Rust', 'C++', 'Java'];
+
+function renderSkills() {
+    const cont = $('#skillsTags');
+    cont.innerHTML = '';
+    state.profileData.skills.forEach((skill, idx) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag skill-tag';
+        tag.innerHTML = `<i class="fa-solid fa-hashtag text-muted me-1"></i>${escapeHtml(skill)} <span class="remove" role="button" aria-label="Remove ${escapeHtml(skill)}" data-index="${idx}"><i class="fa-solid fa-xmark"></i></span>`;
+        cont.appendChild(tag);
+    });
+    updateSkillInputState();
+}
+
+function updateSkillInputState() {
+    const input = $('#skillInput');
+    input.disabled = state.profileData.skills.length >= 25;
+}
+
+function filterSkillSuggestions(q) {
+    const query = q.trim().toLowerCase();
+    if (!query) return [];
+    return ALL_SKILLS.filter(s => s.toLowerCase().includes(query) && !state.profileData.skills.includes(s)).slice(0, 8);
+}
+
+function showSuggestions(list) {
+    const ul = $('#skillSuggestions');
+    ul.innerHTML = '';
+    if (!list.length) {
+        ul.classList.add('d-none');
+        return;
+    }
+    list.forEach(s => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item list-group-item-action';
+        li.textContent = s;
+        li.tabIndex = 0;
+        ul.appendChild(li);
+    });
+    ul.classList.remove('d-none');
+}
+
+function hideSuggestions() {
+    $('#skillSuggestions').classList.add('d-none');
+}
+
+// Validation helpers
+function validatePersonal() {
+    const fullName = $('#fullName');
+    const headline = $('#headline');
+    let valid = true;
+    [fullName, headline].forEach(inp => {
+        if (!inp.value.trim()) {
+            inp.classList.add('is-invalid');
+            valid = false;
+        } else {
+            inp.classList.remove('is-invalid');
+        }
+    });
+    return valid;
+}
+
+function validateExperience() {
+    return state.profileData.experiences.every(e => (e.title || '').trim() && (e.company || '').trim());
+}
+
+function validateEducation() {
+    return state.profileData.education.every(e => (e.institution || '').trim() && (e.degree || '').trim());
+}
+
+async function handleSave() {
+    if (state.isSaving) return;
+    const personalValid = validatePersonal();
+    const expValid = validateExperience();
+    const eduValid = validateEducation();
+    if (!personalValid || !expValid || !eduValid) {
+        showAlert('danger', 'Please complete required fields before saving.');
+        return;
+    }
+    state.isSaving = true;
+    $('#saveSpinner').classList.remove('d-none');
+    $('#saveBtn').disabled = true;
+
+    // Simulated API call
+    await new Promise(res => setTimeout(res, 1200));
+
+    state.isSaving = false;
+    $('#saveSpinner').classList.add('d-none');
+    setDirty(false);
+
+    Swal.fire({
+        icon: 'success',
+        title: 'Profile Updated',
+        text: 'Your profile has been saved successfully.',
+        confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-success') || '#198754'
+    }).then(() => {
+        window.onbeforeunload = null;
+        window.location.href = './user_profile.html';
+    });
+}
+
+function handleCancel() {
+    if (!state.isDirty) {
+        window.location.href = './user_profile.html';
+        return;
+    }
+    Swal.fire({
+        icon: 'warning',
+        title: 'Discard changes?',
+        text: 'You have unsaved changes. Are you sure you want to leave?',
+        showCancelButton: true,
+        confirmButtonText: 'Discard',
+        cancelButtonText: 'Stay',
+        reverseButtons: true
+    }).then(res => {
+        if (res.isConfirmed) {
+            window.onbeforeunload = null;
+            window.location.href = './user_profile.html';
+        }
+    });
+}
+
+// File upload handling
+function handleFileSelect(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const validTypes = ['image/jpeg', 'image/png'];
+    if (!validTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+        $('#uploadError').classList.remove('d-none');
+        return;
+    }
+    $('#uploadError').classList.add('d-none');
+    // preview
+    const reader = new FileReader();
+    reader.onload = () => {
+        $('#profilePreview').src = reader.result;
+        setDirty(true);
+    };
+    reader.readAsDataURL(file);
+    // fake upload progress
+    const wrap = $('#uploadProgressWrap');
+    const bar = $('#uploadProgress');
+    wrap.classList.remove('d-none');
+    let p = 0;
+    const t = setInterval(() => {
+        p += 10;
+        bar.style.width = p + '%';
+        bar.textContent = p + '%';
+        if (p >= 100) {
+            clearInterval(t);
+            setTimeout(() => wrap.classList.add('d-none'), 300);
+        }
+    }, 80);
+}
+
+// Experience events delegation
+function bindExperienceEvents() {
+    $('#experienceList').addEventListener('click', (e) => {
+        const card = e.target.closest('.experience-item');
+        if (!card) return;
+        const idx = Number(card.getAttribute('data-index'));
+        if (e.target.closest('.edit-exp')) {
+            card.querySelector('.exp-form').classList.toggle('d-none');
+        } else if (e.target.closest('.delete-exp')) {
+            state.profileData.experiences.splice(idx, 1);
+            renderExperienceList();
+            setDirty(true);
+        } else if (e.target.closest('.save-exp')) {
+            const title = card.querySelector('.exp-title').value.trim();
+            const company = card.querySelector('.exp-company').value.trim();
+            if (!title || !company) {
+                showAlert('warning', 'Experience requires Job Title and Company.');
+                return;
+            }
+            const current = card.querySelector('.exp-current').checked;
+            const start = card.querySelector('.exp-start').value;
+            const end = current ? '' : card.querySelector('.exp-end').value;
+            const desc = card.querySelector('.exp-desc').value;
+            state.profileData.experiences[idx] = {
+                title,
+                company,
+                start,
+                end,
+                current,
+                description: desc
+            };
+            renderExperienceList();
+            setDirty(true);
+        } else if (e.target.closest('.cancel-exp')) {
+            card.querySelector('.exp-form').classList.add('d-none');
+        }
+    });
+
+    // Handle current checkbox toggling end date field
+    $('#experienceList').addEventListener('change', (e) => {
+        if (e.target.classList.contains('exp-current')) {
+            const card = e.target.closest('.experience-item');
+            const end = card.querySelector('.exp-end');
+            end.disabled = e.target.checked;
+        }
+    });
+}
+
+// Education events delegation
+function bindEducationEvents() {
+    $('#educationList').addEventListener('click', (e) => {
+        const card = e.target.closest('.education-item');
+        if (!card) return;
+        const idx = Number(card.getAttribute('data-index'));
+        if (e.target.closest('.edit-edu')) {
+            card.querySelector('.edu-form').classList.toggle('d-none');
+        } else if (e.target.closest('.delete-edu')) {
+            state.profileData.education.splice(idx, 1);
+            renderEducationList();
+            setDirty(true);
+        } else if (e.target.closest('.save-edu')) {
+            const inst = card.querySelector('.edu-inst').value.trim();
+            const degree = card.querySelector('.edu-degree').value.trim();
+            if (!inst || !degree) {
+                showAlert('warning', 'Education requires Institution and Degree.');
+                return;
+            }
+            const field = card.querySelector('.edu-field').value;
+            const start = card.querySelector('.edu-start').value;
+            const end = card.querySelector('.edu-end').value;
+            state.profileData.education[idx] = {
+                institution: inst,
+                degree,
+                field,
+                start,
+                end
+            };
+            renderEducationList();
+            setDirty(true);
+        } else if (e.target.closest('.cancel-edu')) {
+            card.querySelector('.edu-form').classList.add('d-none');
+        }
+    });
+}
+
+// Skills input events
+function bindSkillsEvents() {
+    $('#skillInput').addEventListener('input', (e) => {
+        const v = e.target.value;
+        const list = filterSkillSuggestions(v);
+        showSuggestions(list);
+    });
+    $('#skillInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = e.target.value.trim();
+            if (val.length < 2 || val.length > 50) return;
+            if (state.profileData.skills.includes(val)) return;
+            state.profileData.skills.push(val);
+            renderSkills();
+            e.target.value = '';
+            hideSuggestions();
+            setDirty(true);
+        }
+    });
+    $('#skillSuggestions').addEventListener('click', (e) => {
+        if (e.target.matches('li')) {
+            const val = e.target.textContent;
+            state.profileData.skills.push(val);
+            $('#skillInput').value = '';
+            hideSuggestions();
+            renderSkills();
+            setDirty(true);
+        }
+    });
+    $('#skillsTags').addEventListener('click', (e) => {
+        const rm = e.target.closest('.remove');
+        if (!rm) return;
+        const idx = Number(rm.getAttribute('data-index'));
+        state.profileData.skills.splice(idx, 1);
+        renderSkills();
+        setDirty(true);
+    });
+    document.addEventListener('click', (e) => {
+        if (!$('#skillSuggestions').contains(e.target) && e.target !== $('#skillInput')) hideSuggestions();
+    });
+}
+
+function attachPersonalListeners() {
+    ['fullName', 'headline', 'email', 'phone', 'location', 'website'].forEach(id => {
+        $('#' + id).addEventListener('input', (e) => {
+            state.profileData.personal[id] = e.target.value;
+            if (id === 'fullName') {
+                $('#navUserName').textContent = e.target.value || 'Your Name';
+                $('#sidebarUserName').textContent = e.target.value || 'Your Name';
+            }
+            if (id === 'headline') {
+                if (!e.target.value.trim()) e.target.classList.add('is-invalid');
+                else e.target.classList.remove('is-invalid');
+            }
+            setDirty(true);
+        });
+    });
+    $('#profilePicInput').addEventListener('change', handleFileSelect);
+}
+
+function initRoleVisibility(role) {
+    $('#sidebarUserRole').textContent = role === 'Alumnus' ? 'Alumni' : 'Student';
+    if (role === 'Alumnus') {
+        $$('.role-alumni-only').forEach(el => el.classList.remove('d-none'));
+    }
+}
+
+function hydrateForm() {
+    populatePersonal(state.profileData.personal);
+    renderExperienceList();
+    renderEducationList();
+    renderSkills();
+    if (state.profileData.role === 'Alumnus') {
+        $('#mentorAvailability').checked = !!state.profileData.mentorship.available;
+        $('#expertiseAreas').value = state.profileData.mentorship.expertise || '';
+    }
+}
+
+// Add buttons
+function bindAddButtons() {
+    $('#addExperienceBtn').addEventListener('click', () => {
+        state.profileData.experiences.unshift({
+            title: '',
+            company: '',
+            start: '',
+            end: '',
+            current: false,
+            description: ''
+        });
+        renderExperienceList();
+        setDirty(true);
+    });
+    $('#addEducationBtn').addEventListener('click', () => {
+        state.profileData.education.unshift({
+            institution: '',
+            degree: '',
+            field: '',
+            start: '',
+            end: ''
+        });
+        renderEducationList();
+        setDirty(true);
+    });
+}
+
+// Mentorship handlers
+function bindMentorship() {
+    $('#mentorAvailability')?.addEventListener('change', (e) => {
+        state.profileData.mentorship.available = e.target.checked;
+        setDirty(true);
+    });
+    $('#expertiseAreas')?.addEventListener('input', (e) => {
+        state.profileData.mentorship.expertise = e.target.value;
+        setDirty(true);
+    });
+}
+
+// Action bar buttons
+function bindActionBar() {
+    $('#saveBtn').addEventListener('click', handleSave);
+    $('#cancelBtn').addEventListener('click', handleCancel);
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', async () => {
+    // Simulate fetch delay
+    await new Promise(res => setTimeout(res, 700));
+
+    state.profileData = JSON.parse(JSON.stringify(initialProfileData));
+    // If local draft exists, merge
+    try {
+        const draft = localStorage.getItem('profileDraft');
+        if (draft) Object.assign(state.profileData, JSON.parse(draft));
+    } catch (e) {}
+
+    $('#editorSkeleton').classList.add('d-none');
+    $('#profileEditorForm').classList.remove('d-none');
+
+    // Setup page with data
+    $('#navUserName').textContent = state.profileData.userName;
+    $('#sidebarUserName').textContent = state.profileData.userName;
+    initRoleVisibility(state.profileData.role);
+    hydrateForm();
+
+    attachPersonalListeners();
+    bindExperienceEvents();
+    bindEducationEvents();
+    bindSkillsEvents();
+    bindAddButtons();
+    bindMentorship();
+    bindActionBar();
+});
+  </script>
+ </body>
+</html>

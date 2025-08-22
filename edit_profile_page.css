@@ -1,0 +1,99 @@
+/* edit_profile_page.css - Page-specific styles for Edit Profile Page */
+/* Typography override to Poppins for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Reserve space for responsive offcanvas sidebar on lg+ */
+#userSidebar {
+    --bs-offcanvas-width: 260px
+    }
+@media (min-width: 992px) {
+    .content-with-sidebar {
+        margin-left: 260px
+        }
+    }
+/* Section cards refinement */
+.section-card .card-header .widget-title {
+    font-weight: 600
+    }
+.section-card .card-header {
+    background: var(--surface-muted)
+    }
+/* Profile photo uploader */
+.profile-photo-uploader .photo-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px
+    }
+.profile-photo-uploader .profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: var(--shadow-1)
+    }
+.profile-photo-uploader .change-photo-btn {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translatex(-50%);
+    background: var(--surface-0);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-1)
+    }
+/* Skills suggestions dropdown */
+.skills-suggestion-dropdown {
+    max-height: 220px;
+    overflow: auto
+    }
+.skills-suggestion-dropdown .list-group-item {
+    cursor: pointer
+    }
+.skills-suggestion-dropdown .list-group-item:hover {
+    background: var(--neutral-soft)
+    }
+/* Experience and Education blocks */
+.exp-item, .edu-item {
+    background: var(--surface-0)
+    }
+.exp-item h6, .edu-item h6 {
+    font-weight: 600;
+    color: var(--text-strong)
+    }
+.exp-item .form-label, .edu-item .form-label {
+    font-weight: 500
+    }
+/* Sticky form action bar */
+.form-actions-sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+    background: var(--surface-0);
+    border-top: 1px solid var(--border-color);
+    padding: 10px 12px;
+    border-bottom-left-radius: var(--radius-1);
+    border-bottom-right-radius: var(--radius-1);
+    box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04)
+    }
+/* Invalid inputs subtle highlight */
+/* Breadcrumb spacing */
+.breadcrumb {
+    margin-bottom: var(--space-3)
+    }
+/* Improve small button contrast on white card headers */
+.section-card .btn.btn-outline-primary.btn-sm {
+    --bs-btn-color: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary)
+    }
+/* Responsive tweaks */
+@media (max-width: 575.98px) {
+    .profile-photo-uploader .photo-wrapper {
+        width: 96px;
+        height: 96px
+        }
+    .profile-photo-uploader .profile-photo {
+        width: 96px;
+        height: 96px
+        }
+    }

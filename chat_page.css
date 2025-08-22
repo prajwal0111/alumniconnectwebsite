@@ -1,0 +1,101 @@
+:root {
+    --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"
+    }
+/* Sidebar width and content offset for large screens */
+#userSidebar {
+    --bs-offcanvas-width: 280px
+    }
+@media (min-width: 992px) {
+    .main-content-wrapper {
+        margin-left: 280px
+        }
+    }
+/* Chat layout sizing */
+.chat-shell {
+    min-height: calc(100vh - 140px)
+    }
+.conversation-card {
+    min-height: calc(100vh - 180px)
+    }
+.conversation-list-panel {
+    overflow-y: auto;
+    max-height: calc(100vh - 260px)
+    }
+/* Chat card as flex column */
+.chat-card {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 180px)
+    }
+.chat-card .chat-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--surface-muted)
+    }
+.message-list-container {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--surface-0)
+    }
+.message-input-bar {
+    border-top: 1px solid var(--border-color);
+    background: var(--surface-muted);
+    padding: 8px
+    }
+/* Conversation items */
+.conv-item {
+    transition: background-color 0.15s ease, color 0.15s ease
+    }
+.conv-item.active {
+    background: var(--primary-soft);
+    border-left: 3px solid var(--color-primary)
+    }
+.conv-item:hover {
+    background: var(--neutral-soft)
+    }
+/* Status dot tweak */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--neutral-soft);
+    border: 1px solid var(--border-color)
+    }
+.status-dot.success {
+    background: var(--color-success);
+    border-color: var(--color-success)
+    }
+/* Message bubbles (leverages base theme classes) */
+.message-bubble {
+    max-width: 80%
+    }
+@media (max-width: 575.98px) {
+    .message-bubble {
+        max-width: 90%
+        }
+    }
+/* Utilities */
+#participantName {
+    color: var(--text-strong)
+    }
+#participantStatusText {
+    color: var(--text-muted)
+    }
+/* Ensure offcanvas overlays above content */
+#convOffcanvas {
+    z-index: 1065
+    }
+/* Improve scrollbars for lists (optional aesthetic) */
+.conversation-list-panel::-webkit-scrollbar, .message-list-container::-webkit-scrollbar {
+    width: 8px
+    }
+.conversation-list-panel::-webkit-scrollbar-thumb, .message-list-container::-webkit-scrollbar-thumb {
+    background: var(--divider-color);
+    border-radius: 8px
+    }
+/* Fix footer spacing on small screens when virtual keyboard shows */
+@supports (-webkit-touch-callout: none) {
+    .message-input-bar {
+        padding-bottom: 12px;
+        }
+    }

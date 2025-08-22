@@ -1,0 +1,60 @@
+/* Admin Dashboard page-specific styles */
+/* Typography override to use Poppins as primary brand font */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Metric card enhancements */
+.metric-card {
+    transition: transform 0.15s ease, box-shadow 0.2s ease
+    }
+.metric-card:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-2)
+    }
+/* Skeleton helpers for this page */
+.skeleton-line {
+    display: inline-block;
+    width: 120px;
+    height: 1.6rem;
+    border-radius: 8px;
+    background-image: linear-gradient(90deg, #f0f3f7 0, #e6ebf1 40px, #f0f3f7 80px);
+    background-size: 600px 100%;
+    animation: shimmer 1.25s linear infinite
+    }
+.skeleton-block {
+    border-radius: 12px;
+    background-image: linear-gradient(90deg, #f0f3f7 0, #e6ebf1 40px, #f0f3f7 80px);
+    background-size: 600px 100%;
+    animation: shimmer 1.25s linear infinite
+    }
+/* Charts container responsive height */
+#userGrowthChart, #engagementChart {
+    min-height: 220px
+    }
+/* Status badge subtle backgrounds (Bootstrap 5.3 has *-subtle classes; ensure good borders) */
+.badge.bg-success-subtle {
+    background-color: var(--success-soft) !important;
+    color: var(--color-success) !important
+    }
+.badge.bg-warning-subtle {
+    background-color: var(--warning-soft) !important;
+    color: #5a3f00 !important
+    }
+/* Table clickable headers */
+th[role="button"] {
+    cursor: pointer
+    }
+th[aria-sort="ascending"] i, th[aria-sort="descending"] i {
+    color: var(--color-primary)
+    }
+/* Maintain layout with sidebar and header */
+@media (min-width: 992px) {
+    main .main-panel {
+        padding-left: 24px;
+        padding-right: 24px
+        }
+    }
+/* Toast polish */
+#refreshToast {
+    box-shadow: var(--shadow-2)
+    }

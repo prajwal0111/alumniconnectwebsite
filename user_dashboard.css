@@ -1,0 +1,35 @@
+/* user_dashboard.css — Page-specific styles (avoid duplications with style.css) */
+/* Welcome banner visuals */
+#welcomeSection {
+    background: linear-gradient(180deg, #fff 0%, #f9fbff 100%)
+    }
+/* Metric cards equal height alignment when wrapping */
+#metricsRow .metric-card {
+    min-height: 120px
+    }
+/* Chart card ensure height */
+#activityChart {
+    min-height: 260px
+    }
+/* Recommendation cards grid tightening */
+#recoGrid .user-profile-card {
+    transition: transform 0.15s ease, box-shadow 0.2s ease
+    }
+#recoGrid .user-profile-card:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-2)
+    }
+/* Tables align and wrap notes gracefully */
+.table-theme td {
+    vertical-align: middle
+    }
+/* Toast customization for better readability */
+#appToast.toast {
+    opacity: 0.98
+    }
+/* Responsive spacing adjustments */
+@media (max-width: 575.98px) {
+    #metricsRow .metric-card {
+        min-height: auto
+        }
+    }

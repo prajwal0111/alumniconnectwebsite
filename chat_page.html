@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Messages • Alumni Connect
+  </title>
+  <!-- Brand typography: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.min.css" rel="stylesheet"/>
+  <!-- Global site theme -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page specific CSS -->
+  <link href="chat_page.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- Header (included for authenticated pages like Chat) -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="userSidebar" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#userSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center text-white" href="./profile_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand/26/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span class="fw-semibold">
+      Alumni Connect
+     </span>
+    </a>
+    <form class="d-none d-md-flex ms-3 me-auto" role="search" style="max-width:520px; width:100%;">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" placeholder="Search mentors, jobs..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item dropdown me-2">
+      <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <i class="fa-solid fa-bolt me-1">
+       </i>
+       Quick Actions
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./mentor_directory_page.html">
+         <i class="fa-solid fa-user-group me-2">
+         </i>
+         Find a Mentor
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="student-only" href="./job_board.html">
+         <i class="fa-solid fa-briefcase me-2">
+         </i>
+         Browse Jobs
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./post_job_page.html">
+         <i class="fa-solid fa-plus me-2">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./my_jobs_page.html">
+         <i class="fa-solid fa-list me-2">
+         </i>
+         My Jobs
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="#" title="Notifications">
+       <i class="fa-regular fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        3
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./chat_page.html" title="Messages">
+       <i class="fa-regular fa-envelope">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <img alt="User" class="rounded-circle me-2" height="28" onerror="this.onerror=null;this.src='https://picsum.photos/seed/u/28/28';" src="https://via.placeholder.com/28x28.png?text=U" width="28"/>
+       <span>
+        User
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./edit_profile_page.html">
+         <i class="fa-solid fa-user-pen me-2">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#">
+         <i class="fa-solid fa-right-from-bracket me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Sidebar (included on chat page) -->
+  <div aria-labelledby="userSidebarLabel" class="offcanvas offcanvas-start offcanvas-lg show" data-bs-backdrop="false" data-bs-scroll="true" id="userSidebar" style="visibility:visible;" tabindex="-1">
+   <div class="offcanvas-header border-bottom">
+    <a class="d-flex align-items-center text-decoration-none" href="./profile_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand2/32/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px;"/>
+     <span class="fs-6 fw-bold" style="color:#1E3A8A;">
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset d-lg-none" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0 d-flex flex-column">
+    <!-- Profile summary -->
+    <div class="px-3 py-3 border-bottom d-flex align-items-center">
+     <img alt="User Avatar" class="rounded-circle me-2" height="40" onerror="this.onerror=null;this.src='https://picsum.photos/seed/u2/40/40';" src="https://via.placeholder.com/40x40.png?text=U" width="40"/>
+     <div class="d-flex flex-column">
+      <strong class="small">
+       User Name
+      </strong>
+      <span class="badge rounded-pill" style="background:#10B981;">
+       Student/Alumnus
+      </span>
+     </div>
+    </div>
+    <nav class="nav flex-column py-2">
+     <!-- Overview -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./profile_page.html">
+      <i class="fa-solid fa-gauge me-2 text-primary">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <!-- Mentorship group -->
+     <a aria-controls="userMentorshipMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userMentorshipMenu" role="button">
+      <i class="fa-solid fa-people-arrows me-2 text-primary">
+      </i>
+      <span>
+       Mentorship
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userMentorshipMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./mentor_directory_page.html">
+       <i class="fa-solid fa-user-group me-2">
+       </i>
+       <span>
+        Mentor Directory
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./requests_page.html">
+       <i class="fa-solid fa-address-card me-2">
+       </i>
+       <span>
+        Requests
+       </span>
+      </a>
+     </div>
+     <!-- Network & Messages -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./connections_page.html">
+      <i class="fa-solid fa-user-group me-2 text-primary">
+      </i>
+      <span>
+       Connections
+      </span>
+     </a>
+     <a class="nav-link px-3 py-2 d-flex align-items-center active" href="./chat_page.html">
+      <i class="fa-solid fa-comments me-2 text-primary">
+      </i>
+      <span>
+       Messages
+      </span>
+     </a>
+     <!-- Jobs group -->
+     <a aria-controls="userJobsMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userJobsMenu" role="button">
+      <i class="fa-solid fa-briefcase me-2 text-primary">
+      </i>
+      <span>
+       Jobs
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userJobsMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./job_board.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        Job Board
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./post_job_page.html">
+       <i class="fa-solid fa-plus me-2">
+       </i>
+       <span>
+        Post Job
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./my_jobs_page.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        My Jobs
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./job_applications_page.html">
+       <i class="fa-solid fa-file-signature me-2">
+       </i>
+       <span>
+        Applications
+       </span>
+      </a>
+     </div>
+     <!-- Profile group -->
+     <a aria-controls="userAccountMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userAccountMenu" role="button">
+      <i class="fa-solid fa-address-card me-2 text-primary">
+      </i>
+      <span>
+       Profile
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userAccountMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./profile_page.html">
+       <i class="fa-regular fa-address-card me-2">
+       </i>
+       <span>
+        My Profile
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./edit_profile_page.html">
+       <i class="fa-solid fa-user-pen me-2">
+       </i>
+       <span>
+        Edit Profile
+       </span>
+      </a>
+     </div>
+    </nav>
+    <!-- Footer area within sidebar -->
+    <div class="mt-auto p-3 small text-muted border-top">
+     <div class="d-flex gap-2 flex-wrap">
+      <a class="text-decoration-none" href="#">
+       Terms
+      </a>
+      <a class="text-decoration-none" href="#">
+       Privacy
+      </a>
+     </div>
+     <div class="mt-2">
+      © Alumni Connect
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   #userSidebar .nav-link { color:#334155; border-radius:.375rem; }
+    #userSidebar .nav-link:hover { background:#F1F5F9; color:#1E3A8A; }
+    #userSidebar .nav-link.active { background:#E0E7FF; color:#1E3A8A; }
+  </style>
+  <!-- Main content wrapper (offset for sidebar on lg+) -->
+  <main class="main-content-wrapper">
+   <div class="container-fluid py-3">
+    <!-- Breadcrumbs -->
+    <nav aria-label="breadcrumb" class="mb-3">
+     <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+       <a href="./profile_page.html">
+        Home
+       </a>
+      </li>
+      <li aria-current="page" class="breadcrumb-item active">
+       Messages
+      </li>
+     </ol>
+    </nav>
+    <!-- Page header -->
+    <div class="page-header align-items-center mb-3">
+     <div class="d-flex align-items-center gap-2">
+      <i class="fa-solid fa-comments text-primary">
+      </i>
+      <h1 class="page-title mb-0">
+       Messages
+      </h1>
+     </div>
+     <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm btn-primary" id="newChatBtn">
+       <i class="fa-solid fa-plus me-1">
+       </i>
+       New Chat
+      </button>
+      <div class="view-switcher d-none d-md-inline-flex">
+       <div class="option active">
+        Chat
+       </div>
+      </div>
+     </div>
+    </div>
+    <!-- System feedback area -->
+    <div class="alert alert-info d-flex align-items-center py-2" id="systemFeedback" role="alert">
+     <i class="fa-solid fa-circle-nodes me-2">
+     </i>
+     <div>
+      Connecting to chat server…
+     </div>
+    </div>
+    <!-- Chat Layout: Two columns -->
+    <div class="row g-3 chat-shell">
+     <!-- Conversation List (Desktop/Tablet) -->
+     <div class="col-md-4 col-lg-3 d-none d-md-block">
+      <div class="card h-100 conversation-card">
+       <div class="card-header d-flex align-items-center justify-content-between">
+        <span class="fw-semibold">
+         Conversations
+        </span>
+        <button class="btn btn-sm btn-light" id="refreshConversations">
+         <i class="fa-solid fa-rotate">
+         </i>
+        </button>
+       </div>
+       <div class="p-2 border-bottom">
+        <div class="input-group input-group-sm">
+         <span class="input-group-text">
+          <i class="fa-solid fa-magnifying-glass">
+          </i>
+         </span>
+         <input class="form-control" id="conversationSearch" placeholder="Search by name…" type="text"/>
+        </div>
+       </div>
+       <div class="conversation-list-panel list-group list-group-flush" id="conversationList">
+        <!-- Conversations populated by JS -->
+       </div>
+       <div class="card-footer small text-muted">
+        Showing
+        <span id="convCount">
+         0
+        </span>
+        conversations
+       </div>
+      </div>
+     </div>
+     <!-- Chat Window -->
+     <div class="col-12 col-md-8 col-lg-9">
+      <div class="card chat-card h-100">
+       <!-- Chat Header -->
+       <div class="chat-header d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+         <button aria-controls="convOffcanvas" class="btn btn-light btn-sm d-md-none" data-bs-target="#convOffcanvas" data-bs-toggle="offcanvas">
+          <i class="fa-solid fa-list">
+          </i>
+         </button>
+         <a class="d-flex align-items-center text-decoration-none" href="./profile_page.html" id="participantProfileLink">
+          <img alt="Avatar" class="rounded-circle" height="40" id="participantAvatar" onerror="this.onerror=null;this.src='https://picsum.photos/seed/p1/40/40';" src="https://picsum.photos/id/1011/40/40" width="40"/>
+          <div class="ms-2">
+           <div class="fw-semibold" id="participantName">
+            Select a conversation
+           </div>
+           <div class="d-flex align-items-center gap-1 small text-muted">
+            <span class="status-dot" id="participantStatusDot">
+            </span>
+            <span id="participantStatusText">
+             —
+            </span>
+           </div>
+          </div>
+         </a>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+         <button class="btn btn-sm btn-outline-primary" id="viewProfileBtn">
+          <i class="fa-regular fa-address-card me-1">
+          </i>
+          View Profile
+         </button>
+         <div class="dropdown">
+          <button aria-expanded="false" class="btn btn-sm btn-light" data-bs-toggle="dropdown" type="button">
+           <i class="fa-solid fa-ellipsis">
+           </i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+           <li>
+            <a class="dropdown-item" href="#" id="muteConversation">
+             <i class="fa-regular fa-bell-slash me-2">
+             </i>
+             Mute
+            </a>
+           </li>
+           <li>
+            <a class="dropdown-item text-danger" href="#" id="clearConversation">
+             <i class="fa-regular fa-trash-can me-2">
+             </i>
+             Clear Conversation
+            </a>
+           </li>
+          </ul>
+         </div>
+        </div>
+       </div>
+       <!-- Message List -->
+       <div class="message-list-container" id="messageList">
+        <div class="empty-state" id="emptyChatState">
+         <div class="text-center">
+          <i class="fa-regular fa-comments fa-2x text-muted mb-2">
+          </i>
+          <div class="fw-semibold mb-1">
+           No conversation selected
+          </div>
+          <div class="text-muted">
+           Choose a conversation from the list to view and send messages.
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Message Input -->
+       <div class="message-input-bar">
+        <div class="input-group">
+         <textarea class="form-control message-text-input" id="messageInput" placeholder="Type a message… (Press Enter to send)" rows="1"></textarea>
+         <button class="btn btn-primary" disabled="" id="sendBtn">
+          <i class="fa-solid fa-paper-plane">
+          </i>
+         </button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main>
+  <!-- Mobile Offcanvas: Conversation List -->
+  <div aria-labelledby="convOffcanvasLabel" class="offcanvas offcanvas-start" id="convOffcanvas" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="convOffcanvasLabel">
+     Conversations
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body d-flex flex-column">
+    <div class="mb-2">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input class="form-control" id="conversationSearchMobile" placeholder="Search by name…" type="text"/>
+     </div>
+    </div>
+    <div class="list-group overflow-auto" id="conversationListMobile" style="max-height: 70vh;">
+     <!-- Mobile conversations populated by JS -->
+    </div>
+   </div>
+  </div>
+  <!-- Footer (included) -->
+  <footer class="border-top mt-4 py-3">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/brand3/22/22';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px;"/>
+     <span class="small text-muted">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./mentor_directory_page.html" style="--bs-btn-border-color:#1E3A8A; --bs-btn-color:#1E3A8A;">
+      <i class="fa-solid fa-user-group me-1">
+      </i>
+      Find Mentor
+     </a>
+     <a class="btn btn-sm btn-success" data-role="alumnus-only" href="./post_job_page.html" style="background:#10B981; border-color:#10B981;">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Post Job
+     </a>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Toast container (Bootstrap) -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="chatToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body">
+      Connected to chat server.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.7/dist/sweetalert2.all.min.js">
+  </script>
+  <!-- dayjs for time formatting -->
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.10/dayjs.min.js">
+  </script>
+  <script>
+   // Page state and mock data
+const state = {
+    currentUser: {
+        id: 'me',
+        name: 'You'
+    },
+    activeConversationId: null,
+    conversations: [{
+        id: 'c1',
+        name: 'John Carter',
+        avatar: 'https://picsum.photos/id/1019/40/40',
+        lastMessage: 'See you tomorrow!',
+        timestamp: dayjs().subtract(15, 'minute').toDate(),
+        unread: 2,
+        online: true
+    }, {
+        id: 'c2',
+        name: 'Priya Shah',
+        avatar: 'https://picsum.photos/id/1027/40/40',
+        lastMessage: 'Thanks for sharing the resume.',
+        timestamp: dayjs().subtract(1, 'hour').toDate(),
+        unread: 0,
+        online: false
+    }, {
+        id: 'c3',
+        name: 'Wei Lin',
+        avatar: 'https://picsum.photos/id/1005/40/40',
+        lastMessage: 'Let\'s schedule a call.',
+        timestamp: dayjs().subtract(3, 'hour').toDate(),
+        unread: 1,
+        online: true
+    }, {
+        id: 'c4',
+        name: 'Amara Ndlovu',
+        avatar: 'https://picsum.photos/id/1011/40/40',
+        lastMessage: 'I\'ve annotated your portfolio.',
+        timestamp: dayjs().subtract(1, 'day').toDate(),
+        unread: 0,
+        online: false
+    }, {
+        id: 'c5',
+        name: 'Miguel Santos',
+        avatar: 'https://picsum.photos/id/1012/40/40',
+        lastMessage: 'Congrats on the offer!',
+        timestamp: dayjs().subtract(2, 'day').toDate(),
+        unread: 0,
+        online: true
+    }, {
+        id: 'c6',
+        name: 'Ava Thompson',
+        avatar: 'https://picsum.photos/id/1013/40/40',
+        lastMessage: 'Please see my feedback.',
+        timestamp: dayjs().subtract(6, 'day').toDate(),
+        unread: 0,
+        online: false
+    }],
+    messages: {
+        c1: [{
+            id: 'm1',
+            senderId: 'c1',
+            text: 'Hey! Did you review the mock interview notes?',
+            at: dayjs().subtract(45, 'minute').toDate()
+        }, {
+            id: 'm2',
+            senderId: 'me',
+            text: 'Yes, super helpful. I\'ll revise my answers.',
+            at: dayjs().subtract(35, 'minute').toDate()
+        }, {
+            id: 'm3',
+            senderId: 'c1',
+            text: 'Awesome. See you tomorrow!',
+            at: dayjs().subtract(15, 'minute').toDate()
+        }],
+        c2: [{
+            id: 'm1',
+            senderId: 'me',
+            text: 'I\'ve attached my resume.',
+            at: dayjs().subtract(3, 'hour').toDate()
+        }, {
+            id: 'm2',
+            senderId: 'c2',
+            text: 'Thanks for sharing the resume.',
+            at: dayjs().subtract(1, 'hour').toDate()
+        }],
+        c3: [{
+            id: 'm1',
+            senderId: 'c3',
+            text: 'Let\'s schedule a call this week?',
+            at: dayjs().subtract(4, 'hour').toDate()
+        }],
+        c4: [{
+            id: 'm1',
+            senderId: 'c4',
+            text: 'I\'ve annotated your portfolio. See comments.',
+            at: dayjs().subtract(22, 'hour').toDate()
+        }],
+        c5: [{
+            id: 'm1',
+            senderId: 'c5',
+            text: 'Congrats on the offer! 🎉',
+            at: dayjs().subtract(2, 'day').toDate()
+        }],
+        c6: [{
+            id: 'm1',
+            senderId: 'me',
+            text: 'Could you review my cover letter?',
+            at: dayjs().subtract(8, 'day').toDate()
+        }, {
+            id: 'm2',
+            senderId: 'c6',
+            text: 'Please see my feedback.',
+            at: dayjs().subtract(6, 'day').toDate()
+        }]
+    },
+    searchQuery: ''
+};
+
+// Elements
+const conversationListEl = document.getElementById('conversationList');
+const conversationListMobileEl = document.getElementById('conversationListMobile');
+const convCountEl = document.getElementById('convCount');
+const searchDesktop = document.getElementById('conversationSearch');
+const searchMobile = document.getElementById('conversationSearchMobile');
+const messageListEl = document.getElementById('messageList');
+const emptyChatStateEl = document.getElementById('emptyChatState');
+const inputEl = document.getElementById('messageInput');
+const sendBtn = document.getElementById('sendBtn');
+const systemFeedback = document.getElementById('systemFeedback');
+const participantNameEl = document.getElementById('participantName');
+const participantAvatarEl = document.getElementById('participantAvatar');
+const participantStatusTextEl = document.getElementById('participantStatusText');
+const participantStatusDotEl = document.getElementById('participantStatusDot');
+const participantProfileLink = document.getElementById('participantProfileLink');
+
+// Helpers
+function formatTime(date) {
+    return dayjs(date).format('h:mm A');
+}
+
+function filteredConversations() {
+    const q = state.searchQuery.trim().toLowerCase();
+    if (!q) return state.conversations;
+    return state.conversations.filter(c => c.name.toLowerCase().includes(q));
+}
+
+function renderConversationItem(c) {
+    const active = state.activeConversationId === c.id;
+    const unreadBadge = c.unread > 0 ? `<span class="badge rounded-pill bg-danger ms-2">${c.unread}</span>` : '';
+    const onlineDot = c.online ? '<span class="status-dot success me-1"></span>' : '<span class="status-dot me-1"></span>';
+    return `
+        <button class="list-group-item list-group-item-action d-flex align-items-start gap-2 conv-item ${active ? 'active' : ''}" data-id="${c.id}">
+          <img src="${c.avatar}" alt="${c.name}" class="rounded-circle flex-shrink-0" width="40" height="40" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${c.id}/40/40';">
+          <div class="flex-grow-1 text-start">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="fw-semibold text-truncate">${c.name}</div>
+              <small class="text-muted ms-2">${formatTime(c.timestamp)}</small>
+            </div>
+            <div class="d-flex align-items-center justify-content-between">
+              <small class="text-muted text-truncate d-inline-block" style="max-width: 160px;">${c.lastMessage}</small>
+              ${unreadBadge}
+            </div>
+            <div class="small text-muted d-flex align-items-center">${onlineDot}<span>${c.online ? 'Online' : 'Offline'}</span></div>
+          </div>
+        </button>`;
+}
+
+function renderConversationLists() {
+    const items = filteredConversations().map(renderConversationItem).join('');
+    conversationListEl.innerHTML = items || '<div class="p-3 text-muted">No conversations found.</div>';
+    conversationListMobileEl.innerHTML = items || '<div class="p-3 text-muted">No conversations found.</div>';
+    convCountEl.textContent = filteredConversations().length;
+    // Attach click handlers
+    conversationListEl.querySelectorAll('.conv-item').forEach(btn => btn.addEventListener('click', onSelectConversation));
+    conversationListMobileEl.querySelectorAll('.conv-item').forEach(btn => btn.addEventListener('click', (e) => {
+        onSelectConversation(e);
+        const offcanvas = bootstrap.Offcanvas.getOrCreateInstance('#convOffcanvas');
+        offcanvas.hide();
+    }));
+}
+
+function onSelectConversation(e) {
+    const id = e.currentTarget.getAttribute('data-id');
+    state.activeConversationId = id;
+    // Mark as read
+    const conv = state.conversations.find(c => c.id === id);
+    if (!conv) return;
+    conv.unread = 0;
+    // Update participant header
+    participantNameEl.textContent = conv.name;
+    participantAvatarEl.src = conv.avatar;
+    participantStatusTextEl.textContent = conv.online ? 'Online' : 'Offline';
+    participantStatusDotEl.classList.toggle('success', !!conv.online);
+    participantProfileLink.href = './profile_page.html';
+    // Render conversations to update badges
+    renderConversationLists();
+    // Render messages
+    renderMessages();
+    // Toast feedback
+    showToast(`${conv.name} selected`);
+}
+
+function renderMessages() {
+    const id = state.activeConversationId;
+    messageListEl.innerHTML = '';
+    if (!id) {
+        messageListEl.appendChild(emptyChatStateEl);
+        emptyChatStateEl.classList.remove('d-none');
+        return;
+    }
+    emptyChatStateEl.classList.add('d-none');
+    const list = state.messages[id] || [];
+    const wrapper = document.createElement('div');
+    wrapper.className = 'message-list';
+    list.forEach(m => {
+        const isOutgoing = m.senderId === 'me';
+        const row = document.createElement('div');
+        row.className = `message-row ${isOutgoing ? 'outgoing' : 'incoming'}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'message-bubble';
+        bubble.innerHTML = `<div class="message-text">${escapeHtml(m.text)}</div><div class="message-metadata small mt-1">${formatTime(m.at)}</div>`;
+        row.appendChild(bubble);
+        wrapper.appendChild(row);
+    });
+    messageListEl.appendChild(wrapper);
+    // Auto-scroll to bottom
+    requestAnimationFrame(() => {
+        messageListEl.scrollTop = messageListEl.scrollHeight;
+    });
+}
+
+function escapeHtml(text) {
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+function handleSearch(e) {
+    state.searchQuery = e.target.value || '';
+    renderConversationLists();
+}
+
+function updateSendButton() {
+    const hasText = inputEl.value.trim().length > 0;
+    sendBtn.disabled = !hasText || !state.activeConversationId;
+}
+
+function sendMessage() {
+    if (!state.activeConversationId) return;
+    const text = inputEl.value.trim();
+    if (!text) return;
+    const msg = {
+        id: 'm' + Math.random().toString(36).slice(2),
+        senderId: 'me',
+        text,
+        at: new Date()
+    };
+    state.messages[state.activeConversationId] = state.messages[state.activeConversationId] || [];
+    state.messages[state.activeConversationId].push(msg);
+    // Update last message preview
+    const conv = state.conversations.find(c => c.id === state.activeConversationId);
+    conv.lastMessage = text;
+    conv.timestamp = msg.at;
+    inputEl.value = '';
+    updateSendButton();
+    renderMessages();
+    renderConversationLists();
+    // Simulate incoming reply
+    simulateIncomingReply(conv);
+}
+
+function simulateIncomingReply(conv) {
+    setTimeout(() => {
+        const replyText = 'Got it!';
+        const reply = {
+            id: 'm' + Math.random().toString(36).slice(2),
+            senderId: conv.id,
+            text: replyText,
+            at: new Date()
+        };
+        state.messages[conv.id].push(reply);
+        conv.lastMessage = replyText;
+        conv.timestamp = reply.at;
+        // If not the active window, increment unread
+        if (state.activeConversationId !== conv.id) conv.unread += 1;
+        renderMessages();
+        renderConversationLists();
+    }, 1200);
+}
+
+function showToast(text) {
+    const toastEl = document.getElementById('chatToast');
+    toastEl.querySelector('.toast-body').textContent = text;
+    const toast = bootstrap.Toast.getOrCreateInstance(toastEl, {
+        delay: 2200
+    });
+    toast.show();
+}
+
+// Infinite scroll (load older messages mock)
+let loadingOlder = false;
+messageListEl.addEventListener('scroll', () => {
+    if (messageListEl.scrollTop < 10 && !loadingOlder && state.activeConversationId) {
+        loadingOlder = true;
+        const skeleton = document.createElement('div');
+        skeleton.className = 'p-2';
+        skeleton.innerHTML = '<div class="skeleton mb-2"></div><div class="skeleton" style="width:70%"></div>';
+        messageListEl.prepend(skeleton);
+        setTimeout(() => {
+            const older = {
+                id: 'm' + Math.random().toString(36).slice(2),
+                senderId: state.activeConversationId,
+                text: 'Earlier message…',
+                at: dayjs().subtract(2, 'day').toDate()
+            };
+            state.messages[state.activeConversationId].unshift(older);
+            renderMessages();
+            loadingOlder = false;
+        }, 900);
+    }
+});
+
+// Controls and events
+searchDesktop.addEventListener('input', handleSearch);
+searchMobile.addEventListener('input', handleSearch);
+inputEl.addEventListener('input', updateSendButton);
+inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+document.getElementById('sendBtn').addEventListener('click', sendMessage);
+
+document.getElementById('refreshConversations').addEventListener('click', () => {
+    showToast('Conversations refreshed');
+    renderConversationLists();
+});
+
+document.getElementById('newChatBtn').addEventListener('click', () => {
+    Swal.fire({
+        title: 'Start a new chat',
+        input: 'text',
+        inputLabel: 'Enter name',
+        inputPlaceholder: 'Search by name…',
+        showCancelButton: true,
+        confirmButtonText: 'Start',
+    }).then(result => {
+        if (result.isConfirmed && result.value) {
+            Swal.fire('Coming soon', 'User directory integration will let you start chats.', 'info');
+        }
+    });
+});
+
+document.getElementById('clearConversation').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!state.activeConversationId) return;
+    const conv = state.conversations.find(c => c.id === state.activeConversationId);
+    Swal.fire({
+        title: 'Clear conversation?',
+        text: `This will remove messages with ${conv.name} from this device.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        confirmButtonText: 'Clear',
+    }).then(res => {
+        if (res.isConfirmed) {
+            state.messages[conv.id] = [];
+            renderMessages();
+            showToast('Conversation cleared');
+        }
+    });
+});
+
+document.getElementById('muteConversation').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!state.activeConversationId) return;
+    Swal.fire({
+        icon: 'success',
+        title: 'Muted',
+        text: 'You will not receive notifications for this conversation.'
+    });
+});
+
+document.getElementById('viewProfileBtn').addEventListener('click', () => {
+    window.location.href = './profile_page.html';
+});
+
+// Simulate connection ready
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        systemFeedback.classList.replace('alert-info', 'alert-success');
+        systemFeedback.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i><div>Connected to chat server.</div>';
+        showToast('Connected to chat server');
+    }, 800);
+    renderConversationLists();
+});
+  </script>
+ </body>
+</html>

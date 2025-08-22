@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect — User Dashboard
+  </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkfAm9P1Z8/c/V90VKWa6wZHwOfZxY/8j6I17WLYcz7W7/wZB6+Jx04hQ==" referrerpolicy="no-referrer" rel="stylesheet">
+   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet"/>
+   <link href="style.css" rel="stylesheet"/>
+   <link href="user_dashboard.css" rel="stylesheet"/>
+   <link href="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" rel="icon"/>
+   <style>
+    body { font-family: 'Poppins', var(--font-sans); }
+   </style>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Top Navbar) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarUser" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarUser" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./user_dashboard.html">
+     <img alt="Logo" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/40/40';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#userNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNavbar">
+     <form class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search mentors, jobs, or people" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 role-alumni-only d-none">
+       <a class="btn btn-sm" href="./post_job.html" style="background:#10B981;color:#0b2a1f;">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         3
+        </span>
+       </a>
+       <ul aria-labelledby="notifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./requests_page.html">
+          New mentorship request received
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./chat_page.html">
+          You have new messages
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./job_board.html">
+          New job matches available
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link position-relative" href="./chat_page.html">
+        <i class="fas fa-envelope">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="navUnreadCount">
+         2
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="userMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/me/28/28';" src="https://via.placeholder.com/28"/>
+        <span id="navUserName">
+         User
+        </span>
+       </a>
+       <ul aria-labelledby="userMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="container-fluid">
+   <div class="row">
+    <!-- Sidebar (Left) -->
+    <aside class="collapse d-lg-block bg-light border-end" id="sidebarUser" style="width:280px;min-height:100vh;">
+     <div class="p-3 border-bottom" style="background:#F8FAFC;">
+      <a class="d-flex align-items-center text-decoration-none" href="./user_dashboard.html">
+       <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo2/34/34';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+       <span class="fw-bold text-dark">
+        Alumni Connect
+       </span>
+      </a>
+     </div>
+     <div class="p-3 border-bottom">
+      <div class="d-flex align-items-center">
+       <img alt="Avatar" class="rounded-circle me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/avatar/40/40';" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold" id="sidebarUserName">
+         {{userName}}
+        </div>
+        <div class="text-muted small" id="sidebarUserRole">
+         {{userRole}}
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="p-3">
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Overview
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark active" href="./user_dashboard.html">
+         <i class="fas fa-tachometer-alt me-2 text-secondary">
+         </i>
+         Dashboard
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Mentorship &amp; Network
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./search_page.html?type=people">
+         <i class="fas fa-search me-2 text-secondary">
+         </i>
+         Find Mentors &amp; Alumni
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./connections_page.html">
+         <i class="fas fa-user-friends me-2 text-secondary">
+         </i>
+         Connections
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./requests_page.html">
+         <i class="fas fa-user-plus me-2 text-secondary">
+         </i>
+         Requests
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Jobs
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./job_board.html">
+         <i class="fas fa-briefcase me-2 text-secondary">
+         </i>
+         Job Board
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="./post_job.html">
+         <i class="fas fa-plus-circle me-2 text-secondary">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="./job_management.html">
+         <i class="fas fa-tasks me-2 text-secondary">
+         </i>
+         Job Management
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="./referral_form.html">
+         <i class="fas fa-share-square me-2 text-secondary">
+         </i>
+         Referrals
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Messages
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./chat_page.html">
+         <i class="fas fa-comments me-2 text-secondary">
+         </i>
+         Chat
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Profile
+      </div>
+      <ul class="nav nav-pills flex-column gap-1">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./user_profile.html">
+         <i class="fas fa-id-badge me-2 text-secondary">
+         </i>
+         My Profile
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="./edit_profile.html">
+         <i class="fas fa-user-cog me-2 text-secondary">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+      </ul>
+     </div>
+     <style>
+      #sidebarUser .nav-link{border-radius:.5rem;}
+          #sidebarUser .nav-link:hover{background:#eef2ff;}
+          #sidebarUser .nav-link.active{background:#1E3A8A;color:#fff;}
+     </style>
+    </aside>
+    <!-- Main Content -->
+    <main class="col p-3 p-lg-4" id="mainContent">
+     <!-- System Feedback / Alerts Area -->
+     <div class="mb-3 d-none" id="alertArea">
+      <div class="alert alert-warning d-flex align-items-center" role="alert">
+       <i class="fa-solid fa-triangle-exclamation me-2">
+       </i>
+       <div id="alertMessage">
+        Temporary system notice will appear here.
+       </div>
+      </div>
+     </div>
+     <!-- Dashboard Header: Welcome + Profile Completion -->
+     <section class="app-card mb-4 overflow-hidden" id="welcomeSection">
+      <div class="row g-0">
+       <div class="col-12 col-lg-8 p-4 p-lg-5">
+        <div class="d-flex align-items-center gap-2 mb-2">
+         <span class="badge-soft info">
+          <i class="fa-solid fa-sparkles">
+          </i>
+          Welcome
+         </span>
+        </div>
+        <h1 class="mb-2">
+         Hello,
+         <span id="welcomeName">
+          Alex
+         </span>
+         👋
+        </h1>
+        <p class="text-muted mb-4">
+         Here’s a quick snapshot of your activity and recommendations to help you move forward today.
+        </p>
+        <div class="mb-2 d-flex justify-content-between align-items-center">
+         <span class="fw-semibold">
+          Profile completion
+         </span>
+         <span class="text-muted small">
+          <span id="profilePercentText">
+           0%
+          </span>
+          complete
+         </span>
+        </div>
+        <div class="progress mb-3" style="height:12px;">
+         <div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-bar" id="profileProgress" role="progressbar" style="width: 0%">
+         </div>
+        </div>
+        <a class="btn btn-info btn-sm" href="./edit_profile.html">
+         <i class="fa-solid fa-pen-to-square me-1">
+         </i>
+         Complete Profile
+        </a>
+       </div>
+       <div class="col-12 col-lg-4 p-4 bg-info-soft d-flex align-items-center justify-content-center">
+        <div class="text-center">
+         <div class="mb-3">
+          <i class="fa-solid fa-bullseye text-info" style="font-size:40px;">
+          </i>
+         </div>
+         <div class="text-muted">
+          Tip: Add your top 3 skills to get better mentor and job matches.
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Quick Metrics -->
+     <section class="grid auto-fit-lg mb-4" id="metricsRow">
+      <div class="metric-card">
+       <div class="metric-title">
+        Connections
+       </div>
+       <div class="metric-value" id="metricConnections">
+        --
+       </div>
+       <div class="d-flex align-items-center gap-2 small text-muted">
+        <i class="fa-solid fa-arrow-trend-up text-success">
+        </i>
+        +5 this month
+       </div>
+      </div>
+      <div class="metric-card">
+       <div class="metric-title">
+        Unread Messages
+       </div>
+       <div class="metric-value" id="metricUnread">
+        --
+       </div>
+       <div class="small text-muted">
+        Check your latest conversations
+       </div>
+      </div>
+      <div class="metric-card">
+       <div class="metric-title">
+        Pending Requests
+       </div>
+       <div class="metric-value" id="metricRequests">
+        --
+       </div>
+       <div class="small text-muted">
+        Action required
+       </div>
+      </div>
+      <div class="metric-card">
+       <div class="metric-title">
+        Job Matches
+       </div>
+       <div class="metric-value" id="metricJobs">
+        --
+       </div>
+       <div class="small text-muted">
+        Based on your profile
+       </div>
+      </div>
+     </section>
+     <!-- Activity Chart -->
+     <section class="app-card mb-4">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-chart-line text-info">
+        </i>
+        <span class="widget-title">
+         Activity Overview
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <select class="form-select form-select-sm" id="chartRange" style="max-width:160px;">
+         <option value="6">
+          Last 6 months
+         </option>
+         <option value="12">
+          Last 12 months
+         </option>
+        </select>
+       </div>
+      </div>
+      <div class="card-body">
+       <canvas aria-label="Connections and messages over time" height="120" id="activityChart" role="img">
+       </canvas>
+      </div>
+     </section>
+     <!-- Recommendations Section -->
+     <section class="app-card mb-4" id="recommendations">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-user-tie text-primary">
+        </i>
+        <span class="widget-title" id="recoTitle">
+         Recommended Mentors
+        </span>
+       </div>
+       <div class="d-flex align-items-center gap-2">
+        <div class="input-group input-group-sm" style="max-width:280px;">
+         <span class="input-group-text bg-white">
+          <i class="fa-solid fa-magnifying-glass text-muted">
+          </i>
+         </span>
+         <input class="form-control" id="recoFilter" placeholder="Filter by role, company, skills" type="text"/>
+        </div>
+        <select class="form-select form-select-sm" id="recoSort" style="max-width:180px;">
+         <option value="match">
+          Sort: Best match
+         </option>
+         <option value="experience">
+          Sort: Experience
+         </option>
+         <option value="recent">
+          Sort: Recently active
+         </option>
+        </select>
+       </div>
+      </div>
+      <div class="card-body">
+       <div class="loading-state" id="recoLoading">
+        <div class="skeleton" style="height:20px;max-width:240px;">
+        </div>
+        <div class="skeleton" style="height:160px;">
+        </div>
+       </div>
+       <div class="row g-3" hidden="" id="recoGrid">
+        <!-- Recommendation cards injected here -->
+       </div>
+      </div>
+     </section>
+     <!-- Key Activity Feeds (Tabs) -->
+     <section class="app-card mb-5">
+      <div class="card-header">
+       <div class="title d-flex align-items-center gap-2">
+        <i class="fa-solid fa-list-check text-secondary">
+        </i>
+        <span class="widget-title">
+         Your Activity
+        </span>
+       </div>
+       <div class="view-switcher d-none d-md-inline-flex">
+        <div class="option active">
+         <i class="fa-solid fa-table-list">
+         </i>
+        </div>
+        <div class="option">
+         <i class="fa-solid fa-grid-2">
+         </i>
+        </div>
+       </div>
+      </div>
+      <div class="card-body">
+       <ul class="nav nav-tabs" id="activityTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+         <button aria-controls="tab-requests" aria-selected="true" class="nav-link active" data-bs-target="#tab-requests" data-bs-toggle="tab" id="requests-tab" role="tab" type="button">
+          Pending Requests
+         </button>
+        </li>
+        <li class="nav-item" role="presentation">
+         <button aria-controls="tab-jobs" aria-selected="false" class="nav-link" data-bs-target="#tab-jobs" data-bs-toggle="tab" id="jobs-tab" role="tab" type="button">
+          Job Recommendations
+         </button>
+        </li>
+        <li class="nav-item" role="presentation">
+         <button aria-controls="tab-messages" aria-selected="false" class="nav-link" data-bs-target="#tab-messages" data-bs-toggle="tab" id="messages-tab" role="tab" type="button">
+          Recent Messages
+         </button>
+        </li>
+       </ul>
+       <div class="tab-content pt-3">
+        <!-- Pending Requests -->
+        <div aria-labelledby="requests-tab" class="tab-pane fade show active" id="tab-requests" role="tabpanel">
+         <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <div class="input-group input-group-sm" style="max-width:260px;">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-filter text-muted">
+            </i>
+           </span>
+           <input class="form-control" id="reqFilter" placeholder="Filter by name or note" type="text"/>
+          </div>
+          <select class="form-select form-select-sm" id="reqSort" style="max-width:180px;">
+           <option value="newest">
+            Sort: Newest
+           </option>
+           <option value="oldest">
+            Sort: Oldest
+           </option>
+           <option value="name">
+            Sort: Name
+           </option>
+          </select>
+         </div>
+         <div class="table-responsive">
+          <table class="table table-theme align-middle">
+           <thead>
+            <tr>
+             <th>
+              Name
+             </th>
+             <th>
+              Message
+             </th>
+             <th>
+              Date
+             </th>
+             <th class="text-end">
+              Actions
+             </th>
+            </tr>
+           </thead>
+           <tbody id="requestsTbody">
+            <!-- Rows injected -->
+           </tbody>
+          </table>
+         </div>
+         <div class="d-flex justify-content-between align-items-center small text-muted">
+          <div id="reqPaginationText">
+           Showing 0–0 of 0
+          </div>
+          <div class="btn-group btn-group-sm" role="group">
+           <button class="btn btn-light" id="reqPrev">
+            <i class="fa-solid fa-chevron-left">
+            </i>
+           </button>
+           <button class="btn btn-light" id="reqNext">
+            <i class="fa-solid fa-chevron-right">
+            </i>
+           </button>
+          </div>
+         </div>
+        </div>
+        <!-- Job Recommendations -->
+        <div aria-labelledby="jobs-tab" class="tab-pane fade" id="tab-jobs" role="tabpanel">
+         <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <div class="input-group input-group-sm" style="max-width:300px;">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-magnifying-glass text-muted">
+            </i>
+           </span>
+           <input class="form-control" id="jobFilter" placeholder="Search by title, company, location" type="text"/>
+          </div>
+          <select class="form-select form-select-sm" id="jobSort" style="max-width:220px;">
+           <option value="match">
+            Sort: Best match
+           </option>
+           <option value="date">
+            Sort: Most recent
+           </option>
+           <option value="company">
+            Sort: Company
+           </option>
+          </select>
+         </div>
+         <div class="table-responsive">
+          <table class="table table-theme align-middle">
+           <thead>
+            <tr>
+             <th>
+              Title
+             </th>
+             <th>
+              Company
+             </th>
+             <th>
+              Location
+             </th>
+             <th>
+              Posted
+             </th>
+             <th class="text-end">
+              Action
+             </th>
+            </tr>
+           </thead>
+           <tbody id="jobsTbody">
+            <!-- Rows injected -->
+           </tbody>
+          </table>
+         </div>
+         <div class="d-flex justify-content-between align-items-center small text-muted">
+          <div id="jobPaginationText">
+           Showing 0–0 of 0
+          </div>
+          <div class="btn-group btn-group-sm" role="group">
+           <button class="btn btn-light" id="jobPrev">
+            <i class="fa-solid fa-chevron-left">
+            </i>
+           </button>
+           <button class="btn btn-light" id="jobNext">
+            <i class="fa-solid fa-chevron-right">
+            </i>
+           </button>
+          </div>
+         </div>
+        </div>
+        <!-- Recent Messages -->
+        <div aria-labelledby="messages-tab" class="tab-pane fade" id="tab-messages" role="tabpanel">
+         <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <div class="input-group input-group-sm" style="max-width:300px;">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-magnifying-glass text-muted">
+            </i>
+           </span>
+           <input class="form-control" id="msgFilter" placeholder="Search by sender or snippet" type="text"/>
+          </div>
+         </div>
+         <div class="list-group" id="messagesList">
+          <!-- Message previews injected -->
+         </div>
+         <div class="d-flex justify-content-between align-items-center small text-muted mt-2">
+          <div id="msgPaginationText">
+           Showing 0–0 of 0
+          </div>
+          <a class="text-decoration-none" href="./chat_page.html">
+           <i class="fa-solid fa-arrow-right">
+           </i>
+           Go to Messages
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Toasts Container for system feedback -->
+     <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1060">
+      <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-dark border-0" id="appToast" role="alert">
+       <div class="d-flex">
+        <div class="toast-body" id="toastBody">
+         Action completed.
+        </div>
+        <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+        </button>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <!-- Footer -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logof/18/18';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small align-items-center">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./job_board.html">
+       <i class="fas fa-briefcase me-1">
+       </i>
+       Jobs
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./search_page.html?type=people">
+       <i class="fas fa-user-friends me-1">
+       </i>
+       Mentors
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./connections_page.html">
+       <i class="fas fa-network-wired me-1">
+       </i>
+       Network
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#terms">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./home_page.html#privacy">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Mock user context
+const currentUser = {
+    id: 1001,
+    firstName: 'Alex',
+    lastName: 'Johnson',
+    role: 'Student', // Change to 'Alumni' to preview differences
+    profileCompletion: 72,
+    metrics: {
+        connections: 128,
+        unread: 2,
+        requests: 3,
+        jobs: 12
+    }
+};
+
+// Utilities
+const toastEl = document.getElementById('appToast');
+const toast = toastEl ? new bootstrap.Toast(toastEl) : null;
+
+function showToast(msg) {
+    if (!toast) return;
+    document.getElementById('toastBody').textContent = msg;
+    toast.show();
+}
+
+// Populate header/sidebar names and role
+function populateUserShell() {
+    document.getElementById('navUserName').textContent = currentUser.firstName;
+    document.getElementById('sidebarUserName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+    document.getElementById('sidebarUserRole').textContent = currentUser.role;
+    document.getElementById('welcomeName').textContent = currentUser.firstName;
+    document.getElementById('navUnreadCount').textContent = currentUser.metrics.unread;
+    // Toggle alumni-only controls
+    document.querySelectorAll('.role-alumni-only').forEach(el => {
+        if (currentUser.role === 'Alumni') el.classList.remove('d-none');
+        else el.classList.add('d-none');
+    });
+    // Update metrics
+    document.getElementById('metricConnections').textContent = currentUser.metrics.connections;
+    document.getElementById('metricUnread').textContent = currentUser.metrics.unread;
+    document.getElementById('metricRequests').textContent = currentUser.metrics.requests;
+    document.getElementById('metricJobs').textContent = currentUser.metrics.jobs;
+    // Profile completion
+    const pct = currentUser.profileCompletion;
+    document.getElementById('profilePercentText').textContent = pct + '%';
+    const bar = document.getElementById('profileProgress');
+    bar.style.width = pct + '%';
+    bar.setAttribute('aria-valuenow', pct);
+    // Recommendations title by role
+    document.getElementById('recoTitle').textContent = currentUser.role === 'Alumni' ? 'Recommended Mentees' : 'Recommended Mentors';
+}
+
+// Mock data generators
+function mockRecommendations() {
+    const base = [{
+        id: 201,
+        name: 'Priya Natarajan',
+        headline: 'Senior Data Scientist at VertexAI',
+        avatar: 'https://i.pravatar.cc/100?img=12',
+        match: 98,
+        exp: 9,
+        recent: 2,
+        company: 'VertexAI',
+        skills: ['ML', 'NLP']
+    }, {
+        id: 202,
+        name: 'Miguel Santos',
+        headline: 'Software Engineer at NovaTech',
+        avatar: 'https://i.pravatar.cc/100?img=22',
+        match: 92,
+        exp: 5,
+        recent: 1,
+        company: 'NovaTech',
+        skills: ['React', 'Node']
+    }, {
+        id: 203,
+        name: 'Ava Thompson',
+        headline: 'Product Manager at Orbit',
+        avatar: 'https://i.pravatar.cc/100?img=32',
+        match: 90,
+        exp: 7,
+        recent: 5,
+        company: 'Orbit',
+        skills: ['PM', 'Agile']
+    }, {
+        id: 204,
+        name: 'Daniel Kim',
+        headline: 'Cloud Architect at Nimbus',
+        avatar: 'https://i.pravatar.cc/100?img=45',
+        match: 88,
+        exp: 10,
+        recent: 3,
+        company: 'Nimbus',
+        skills: ['AWS', 'GCP']
+    }, {
+        id: 205,
+        name: 'Sara Ibrahim',
+        headline: 'UX Designer at PixelWorks',
+        avatar: 'https://i.pravatar.cc/100?img=55',
+        match: 86,
+        exp: 6,
+        recent: 1,
+        company: 'PixelWorks',
+        skills: ['UX', 'Research']
+    }, {
+        id: 206,
+        name: 'Ethan Zhang',
+        headline: 'FinTech Analyst at Quanta',
+        avatar: 'https://i.pravatar.cc/100?img=66',
+        match: 85,
+        exp: 4,
+        recent: 7,
+        company: 'Quanta',
+        skills: ['Finance', 'SQL']
+    }];
+    return base;
+}
+
+function mockRequests() {
+    return [{
+        id: 501,
+        name: 'Jamie Lee',
+        note: 'Would love to connect for mentorship guidance.',
+        date: '2025-07-10'
+    }, {
+        id: 502,
+        name: 'Ravi Patel',
+        note: 'Interested in data science career advice.',
+        date: '2025-07-09'
+    }, {
+        id: 503,
+        name: 'Chen Wei',
+        note: 'Looking for referral opportunity.',
+        date: '2025-07-08'
+    }, {
+        id: 504,
+        name: 'Emma Wilson',
+        note: 'Alumni from CS 2022 seeking guidance.',
+        date: '2025-07-07'
+    }, {
+        id: 505,
+        name: 'Noah Brown',
+        note: 'Can we schedule a quick chat this week?',
+        date: '2025-07-06'
+    }, {
+        id: 506,
+        name: 'Olivia Garcia',
+        note: 'Help with interview prep if possible.',
+        date: '2025-07-05'
+    }];
+}
+
+function mockJobs() {
+    return [{
+        id: 801,
+        title: 'Software Engineer',
+        company: 'NovaTech',
+        location: 'Remote',
+        posted: '2025-07-09',
+        salary: 120000
+    }, {
+        id: 802,
+        title: 'Data Analyst',
+        company: 'Quanta',
+        location: 'Austin, TX',
+        posted: '2025-07-08',
+        salary: 90000
+    }, {
+        id: 803,
+        title: 'Product Manager',
+        company: 'Orbit',
+        location: 'San Francisco, CA',
+        posted: '2025-07-06',
+        salary: 150000
+    }, {
+        id: 804,
+        title: 'UX Designer',
+        company: 'PixelWorks',
+        location: 'New York, NY',
+        posted: '2025-07-05',
+        salary: 110000
+    }, {
+        id: 805,
+        title: 'Cloud Architect',
+        company: 'Nimbus',
+        location: 'Seattle, WA',
+        posted: '2025-07-04',
+        salary: 165000
+    }, {
+        id: 806,
+        title: 'ML Engineer',
+        company: 'VertexAI',
+        location: 'Boston, MA',
+        posted: '2025-07-03',
+        salary: 155000
+    }];
+}
+
+function mockMessages() {
+    return [{
+        id: 901,
+        sender: 'Priya Natarajan',
+        snippet: 'Let’s review your resume tomorrow at 3 PM.',
+        date: '2025-07-10',
+        unread: true
+    }, {
+        id: 902,
+        sender: 'Miguel Santos',
+        snippet: 'Check the repo updates I pushed.',
+        date: '2025-07-09',
+        unread: true
+    }, {
+        id: 903,
+        sender: 'Career Services',
+        snippet: 'New postings match your profile.',
+        date: '2025-07-08',
+        unread: false
+    }, {
+        id: 904,
+        sender: 'Daniel Kim',
+        snippet: 'Cloud cert prep materials attached.',
+        date: '2025-07-07',
+        unread: false
+    }, {
+        id: 905,
+        sender: 'Ava Thompson',
+        snippet: 'Congrats on your internship!',
+        date: '2025-07-06',
+        unread: false
+    }];
+}
+
+// Recommendations rendering
+function renderRecommendations(list) {
+    const grid = document.getElementById('recoGrid');
+    grid.innerHTML = '';
+    list.forEach(u => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 col-xl-4';
+        col.innerHTML = `
+          <div class="user-profile-card h-100 d-flex flex-column">
+            <div class="d-flex align-items-center mb-2">
+              <img src="${u.avatar}" alt="${u.name}" class="rounded-circle me-3" width="48" height="48" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${u.id}/48/48';">
+              <div>
+                <a href="./user_profile.html?id=${u.id}" class="fw-bold text-decoration-none text-dark">${u.name}</a>
+                <div class="text-muted small">${u.headline}</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="badge-soft primary"><i class="fa-solid fa-thumbs-up"></i> ${u.match}% match</span>
+              <span class="badge-soft info"><i class="fa-solid fa-building"></i> ${u.company}</span>
+            </div>
+            <div class="mt-auto d-flex gap-2">
+              <a class="btn btn-light btn-sm" href="./user_profile.html?id=${u.id}"><i class="fa-regular fa-id-card me-1"></i> View Profile</a>
+              <button class="btn btn-primary btn-sm" data-userid="${u.id}" data-username="${u.name}" onclick="sendConnect(this)"><i class="fa-solid fa-paper-plane me-1"></i> Connect</button>
+            </div>
+          </div>`;
+        grid.appendChild(col);
+    });
+}
+
+// Connect with SweetAlert2
+function sendConnect(btn) {
+    const userId = btn.getAttribute('data-userid');
+    const name = btn.getAttribute('data-username');
+    Swal.fire({
+        title: `Connect with ${name}`,
+        html: `
+          <div class="text-start">
+            <label class="form-label">Add a message (optional)</label>
+            <textarea id="connectMsg" class="form-control" rows="3" placeholder="Hi ${name}, I’d like to connect to learn more about ..."></textarea>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: 'Send Request',
+        icon: 'info',
+        preConfirm: () => {
+            return {
+                message: document.getElementById('connectMsg').value
+            };
+        }
+    }).then(result => {
+        if (result.isConfirmed) {
+            // Simulate API call
+            setTimeout(() => {
+                btn.disabled = true;
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-success');
+                btn.innerHTML = '<i class="fa-solid fa-check me-1"></i> Sent';
+                showToast('Connection request sent.');
+            }, 600);
+        }
+    });
+}
+window.sendConnect = sendConnect;
+
+// Requests table rendering with simple pagination
+let reqData = [],
+    reqPage = 1,
+    reqPageSize = 5,
+    filteredReq = [];
+
+function filterSortRequests() {
+    const q = document.getElementById('reqFilter').value.toLowerCase();
+    const sort = document.getElementById('reqSort').value;
+    filteredReq = reqData.filter(r => r.name.toLowerCase().includes(q) || r.note.toLowerCase().includes(q));
+    filteredReq.sort((a, b) => {
+        if (sort === 'newest') return new Date(b.date) - new Date(a.date);
+        if (sort === 'oldest') return new Date(a.date) - new Date(b.date);
+        return a.name.localeCompare(b.name);
+    });
+    reqPage = 1;
+    renderRequestsPage();
+}
+
+function renderRequestsPage() {
+    const tbody = document.getElementById('requestsTbody');
+    tbody.innerHTML = '';
+    const start = (reqPage - 1) * reqPageSize;
+    const slice = filteredReq.slice(start, start + reqPageSize);
+    slice.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><i class="fa-regular fa-user me-2 text-secondary"></i>${r.name}</td>
+          <td class="text-muted">${r.note}</td>
+          <td>${new Date(r.date).toLocaleDateString()}</td>
+          <td class="text-end">
+            <button class="btn btn-success btn-sm me-2" data-id="${r.id}" onclick="acceptRequest(${r.id})"><i class="fa-solid fa-check"></i></button>
+            <button class="btn btn-danger btn-sm" data-id="${r.id}" onclick="declineRequest(${r.id})"><i class="fa-solid fa-xmark"></i></button>
+          </td>`;
+        tbody.appendChild(tr);
+    });
+    const total = filteredReq.length;
+    const shownTo = Math.min(start + slice.length, total);
+    document.getElementById('reqPaginationText').textContent = `Showing ${start+1}-${shownTo} of ${total}`;
+    document.getElementById('reqPrev').disabled = reqPage === 1;
+    document.getElementById('reqNext').disabled = shownTo >= total;
+}
+
+function acceptRequest(id) {
+    Swal.fire({
+        title: 'Accept request?',
+        icon: 'question',
+        showCancelButton: true
+    }).then(res => {
+        if (res.isConfirmed) {
+            reqData = reqData.filter(r => r.id !== id);
+            filterSortRequests();
+            showToast('Request accepted.');
+        }
+    });
+}
+
+function declineRequest(id) {
+    Swal.fire({
+        title: 'Decline request?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33'
+    }).then(res => {
+        if (res.isConfirmed) {
+            reqData = reqData.filter(r => r.id !== id);
+            filterSortRequests();
+            showToast('Request declined.');
+        }
+    });
+}
+window.acceptRequest = acceptRequest;
+window.declineRequest = declineRequest;
+
+// Jobs table
+let jobData = [],
+    jobPage = 1,
+    jobPageSize = 5,
+    filteredJobs = [];
+
+function filterSortJobs() {
+    const q = document.getElementById('jobFilter').value.toLowerCase();
+    const sort = document.getElementById('jobSort').value;
+    filteredJobs = jobData.filter(j => `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q));
+    filteredJobs.sort((a, b) => {
+        if (sort === 'date') return new Date(b.posted) - new Date(a.posted);
+        if (sort === 'company') return a.company.localeCompare(b.company);
+        return b.id - a.id; // mock best match
+    });
+    jobPage = 1;
+    renderJobsPage();
+}
+
+function renderJobsPage() {
+    const tbody = document.getElementById('jobsTbody');
+    tbody.innerHTML = '';
+    const start = (jobPage - 1) * jobPageSize;
+    const slice = filteredJobs.slice(start, start + jobPageSize);
+    slice.forEach(j => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><a href="./job_details.html?id=${j.id}" class="text-decoration-none">${j.title}</a></td>
+          <td>${j.company}</td>
+          <td>${j.location}</td>
+          <td>${new Date(j.posted).toLocaleDateString()}</td>
+          <td class="text-end">
+            <a class="btn btn-outline-primary btn-sm" href="./job_details.html?id=${j.id}"><i class="fa-regular fa-eye me-1"></i> View</a>
+          </td>`;
+        tbody.appendChild(tr);
+    });
+    const total = filteredJobs.length;
+    const shownTo = Math.min(start + slice.length, total);
+    document.getElementById('jobPaginationText').textContent = `Showing ${start+1}-${shownTo} of ${total}`;
+    document.getElementById('jobPrev').disabled = jobPage === 1;
+    document.getElementById('jobNext').disabled = shownTo >= total;
+}
+
+// Messages list
+let msgData = [],
+    msgPageSize = 5;
+
+function renderMessages() {
+    const q = document.getElementById('msgFilter').value?.toLowerCase() || '';
+    const list = document.getElementById('messagesList');
+    list.innerHTML = '';
+    const filtered = msgData.filter(m => `${m.sender} ${m.snippet}`.toLowerCase().includes(q)).slice(0, msgPageSize);
+    filtered.forEach(m => {
+        const a = document.createElement('a');
+        a.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-start';
+        a.href = `./chat_page.html?conversationId=${m.id}`;
+        a.innerHTML = `
+          <div class="me-3">
+            <div class="fw-semibold ${m.unread?'text-strong':''}"><i class="fa-regular fa-message me-2 text-secondary"></i>${m.sender}</div>
+            <div class="text-muted small">${m.snippet}</div>
+          </div>
+          <span class="text-muted small">${new Date(m.date).toLocaleDateString()}</span>`;
+        list.appendChild(a);
+    });
+    document.getElementById('msgPaginationText').textContent = `Showing 1-${Math.min(filtered.length,msgPageSize)} of ${msgData.length}`;
+}
+
+// Chart.js Activity Chart
+let chart;
+
+function renderChart(months = 6) {
+    const ctx = document.getElementById('activityChart');
+    const labels = [];
+    const now = new Date();
+    for (let i = months - 1; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        labels.push(d.toLocaleString(undefined, {
+            month: 'short'
+        }));
+    }
+    const connections = labels.map(() => Math.floor(Math.random() * 20) + 5);
+    const messages = labels.map(() => Math.floor(Math.random() * 40) + 10);
+    if (chart) chart.destroy();
+    chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [{
+                label: 'New Connections',
+                data: connections,
+                tension: 0.35,
+                borderColor: 'rgba(30,58,138,1)',
+                backgroundColor: 'rgba(30,58,138,0.1)',
+                fill: true,
+                pointRadius: 3
+            }, {
+                label: 'Messages',
+                data: messages,
+                tension: 0.35,
+                borderColor: 'rgba(0,153,210,1)',
+                backgroundColor: 'rgba(0,153,210,0.08)',
+                fill: true,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true
+                },
+                tooltip: {
+                    enabled: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Event bindings
+document.addEventListener('DOMContentLoaded', () => {
+    populateUserShell();
+
+    // Chart
+    renderChart(parseInt(document.getElementById('chartRange').value, 10));
+    document.getElementById('chartRange').addEventListener('change', e => {
+        renderChart(parseInt(e.target.value, 10));
+    });
+
+    // Recommendations
+    const recos = mockRecommendations();
+    setTimeout(() => {
+        document.getElementById('recoLoading').hidden = true;
+        document.getElementById('recoGrid').hidden = false;
+        renderRecommendations(recos);
+    }, 700);
+    document.getElementById('recoFilter').addEventListener('input', e => {
+        const q = e.target.value.toLowerCase();
+        const filtered = recos.filter(u => `${u.name} ${u.headline} ${u.company} ${u.skills.join(' ')}`.toLowerCase().includes(q));
+        renderRecommendations(filtered);
+    });
+    document.getElementById('recoSort').addEventListener('change', e => {
+        const val = e.target.value;
+        const arr = [...recos];
+        if (val === 'experience') arr.sort((a, b) => b.exp - a.exp);
+        else if (val === 'recent') arr.sort((a, b) => a.recent - b.recent);
+        else arr.sort((a, b) => b.match - a.match);
+        renderRecommendations(arr);
+    });
+
+    // Requests
+    reqData = mockRequests();
+    document.getElementById('reqFilter').addEventListener('input', filterSortRequests);
+    document.getElementById('reqSort').addEventListener('change', filterSortRequests);
+    document.getElementById('reqPrev').addEventListener('click', () => {
+        if (reqPage > 1) {
+            reqPage--;
+            renderRequestsPage();
+        }
+    });
+    document.getElementById('reqNext').addEventListener('click', () => {
+        const total = filteredReq.length;
+        if (reqPage * reqPageSize < total) {
+            reqPage++;
+            renderRequestsPage();
+        }
+    });
+    filterSortRequests();
+
+    // Jobs
+    jobData = mockJobs();
+    document.getElementById('jobFilter').addEventListener('input', filterSortJobs);
+    document.getElementById('jobSort').addEventListener('change', filterSortJobs);
+    document.getElementById('jobPrev').addEventListener('click', () => {
+        if (jobPage > 1) {
+            jobPage--;
+            renderJobsPage();
+        }
+    });
+    document.getElementById('jobNext').addEventListener('click', () => {
+        const total = filteredJobs.length;
+        if (jobPage * jobPageSize < total) {
+            jobPage++;
+            renderJobsPage();
+        }
+    });
+    filterSortJobs();
+
+    // Messages
+    msgData = mockMessages();
+    document.getElementById('msgFilter').addEventListener('input', renderMessages);
+    renderMessages();
+
+    // Optional: show a system alert once
+    setTimeout(() => {
+        const alertArea = document.getElementById('alertArea');
+        document.getElementById('alertMessage').textContent = 'Scheduled maintenance on Friday, 8-9 PM UTC.';
+        alertArea.classList.remove('d-none');
+        setTimeout(() => alertArea.classList.add('d-none'), 8000);
+    }, 1200);
+});
+  </script>
+ </body>
+</html>

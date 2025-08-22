@@ -1,0 +1,59 @@
+/* job_details_page.css - Page-specific styles for Job Details Page */
+/* Use Poppins everywhere on this page, respecting the theme scale */
+body {
+    font-family: "Poppins", var(--font-sans), sans-serif
+    }
+/* Make the left offcanvas behave like a fixed sidebar on lg+ and push content */
+@media (min-width: 992px) {
+    .offcanvas-lg.offcanvas-start {
+        width: var(--sidebar-expanded);
+        visibility: visible !important;
+        transform: none !important
+        }
+    .with-sidebar {
+        padding-left: var(--sidebar-expanded)
+        }
+    }
+/* Job title hierarchy */
+#jobTitle {
+    font-size: 1.75rem;
+    font-weight: 700
+    }
+@media (min-width: 1200px) {
+    #jobTitle {
+        font-size: 2rem
+        }
+    }
+/* Sticky action card on desktop for better UX */
+.sticky-actions {
+    position: sticky;
+    top: 84px
+    }
+/* Sortable header hover state */
+#openRolesTable thead th.sortable {
+    cursor: pointer;
+    white-space: nowrap
+    }
+#openRolesTable thead th.sortable:hover {
+    color: var(--color-primary)
+    }
+/* Similar job cards make equal height */
+#similarJobs .card {
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-1)
+    }
+#similarJobs .card:hover {
+    box-shadow: var(--shadow-2)
+    }
+/* Compact badges inside the header */
+.badge-soft {
+    user-select: none
+    }
+/* Minor tweaks */
+#rolesFilter {
+    max-width: 260px
+    }
+/* Ensure images keep rounded appearance */
+#companyLogo, #companyLogoSide {
+    object-fit: cover
+    }

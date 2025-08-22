@@ -1,0 +1,71 @@
+/* Edit Profile Page - page-specific styles (edit_profile.css) */
+/* Use Poppins for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Personal picture uploader */
+.profile-pic-uploader img {
+    max-height: 240px;
+    object-fit: cover
+    }
+.profile-pic-uploader .progress {
+    height: 8px
+    }
+/* Experience/Education cards spacing */
+.experience-item .card-body, .education-item .card-body {
+    padding: 16px
+    }
+.experience-item .exp-form .form-label, .education-item .edu-form .form-label {
+    font-weight: 600
+    }
+/* Skills tags */
+.skill-tag {
+    background: var(--neutral-soft);
+    border: 1px solid var(--border-color)
+    }
+.skill-tag .remove {
+    cursor: pointer
+    }
+.skill-tag .remove:hover {
+    opacity: 1;
+    color: var(--color-error)
+    }
+/* Skill suggestions dropdown */
+#skillSuggestions {
+    max-height: 220px;
+    overflow: auto;
+    z-index: 1055
+    }
+#skillSuggestions .list-group-item {
+    cursor: pointer
+    }
+#skillSuggestions .list-group-item:hover, #skillSuggestions .list-group-item:focus {
+    background: var(--neutral-soft)
+    }
+/* Sticky editor action bar */
+.editor-action-bar {
+    position: sticky;
+    bottom: 0;
+    box-shadow: var(--shadow-1)
+    }
+@supports (backdrop-filter: blur(6px)) {
+    .editor-action-bar {
+        background: rgba(255, 255, 255, .9);
+        backdrop-filter: saturate(160%) blur(6px);
+        }
+    }
+/* Form validation visuals */
+.is-invalid {
+    border-color: var(--color-error) !important
+    }
+/* Breadcrumb tighten */
+.breadcrumb {
+    padding-top: 0;
+    padding-bottom: 0
+    }
+/* Make main content not hide under sticky bar on small screens */
+@media (max-width: 575.98px) {
+    .editor-action-bar {
+        padding-bottom: env(safe-area-inset-bottom)
+        }
+    }

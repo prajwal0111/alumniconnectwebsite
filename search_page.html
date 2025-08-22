@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Alumni Connect · Search
+  </title>
+  <!-- Brand Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <!-- Choices.js for enhanced selects/multi-selects -->
+  <link href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" rel="stylesheet">
+   <!-- Global App Theme -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page specific CSS -->
+   <link href="search_page.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body>
+  <!-- Header (Common Component) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarUser" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarUser" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="/dashboard">
+     <img alt="Logo" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#userNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNavbar">
+     <form class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" placeholder="Search mentors, jobs, or people" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 role-alumni-only d-none">
+       <a class="btn btn-sm" href="/jobs/post" style="background:#10B981;color:#0b2a1f;">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         3
+        </span>
+       </a>
+       <ul aria-labelledby="notifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./requests_page.html">
+          New mentorship request received
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./chat_page.html">
+          You have new messages
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./job_board.html">
+          New job matches available
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link position-relative" href="./chat_page.html">
+        <i class="fas fa-envelope">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         2
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="userMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/28"/>
+        {{userName}}
+       </a>
+       <ul aria-labelledby="userMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <style>
+   .role-alumni-only{ /* toggle to show for alumni users via JS by removing d-none */ }
+  </style>
+  <div class="container-fluid">
+   <div class="d-flex">
+    <!-- Sidebar (Common Component) -->
+    <aside class="collapse d-lg-block bg-light border-end" id="sidebarUser" style="width:280px;min-height:100vh;">
+     <div class="p-3 border-bottom" style="background:#F8FAFC;">
+      <a class="d-flex align-items-center text-decoration-none" href="/dashboard">
+       <img alt="Alumni Connect" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+       <span class="fw-bold text-dark">
+        Alumni Connect
+       </span>
+      </a>
+     </div>
+     <div class="p-3 border-bottom">
+      <div class="d-flex align-items-center">
+       <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/40"/>
+       <div>
+        <div class="fw-semibold">
+         {{userName}}
+        </div>
+        <div class="text-muted small">
+         {{userRole}}
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="p-3">
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Overview
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/dashboard">
+         <i class="fas fa-tachometer-alt me-2 text-secondary">
+         </i>
+         Dashboard
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Mentorship &amp; Network
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark active" href="/search?type=people">
+         <i class="fas fa-search me-2 text-secondary">
+         </i>
+         Find Mentors &amp; Alumni
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/connections">
+         <i class="fas fa-user-friends me-2 text-secondary">
+         </i>
+         Connections
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/requests">
+         <i class="fas fa-user-plus me-2 text-secondary">
+         </i>
+         Requests
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Jobs
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/jobs">
+         <i class="fas fa-briefcase me-2 text-secondary">
+         </i>
+         Job Board
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="/jobs/post">
+         <i class="fas fa-plus-circle me-2 text-secondary">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="/jobs/manage">
+         <i class="fas fa-tasks me-2 text-secondary">
+         </i>
+         Job Management
+        </a>
+       </li>
+       <li class="nav-item role-alumni-only d-none">
+        <a class="nav-link d-flex align-items-center text-dark" href="/referrals">
+         <i class="fas fa-share-square me-2 text-secondary">
+         </i>
+         Referrals
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Messages
+      </div>
+      <ul class="nav nav-pills flex-column gap-1 mb-3">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/messages">
+         <i class="fas fa-comments me-2 text-secondary">
+         </i>
+         Chat
+        </a>
+       </li>
+      </ul>
+      <div class="text-uppercase small fw-bold text-muted mb-2">
+       Profile
+      </div>
+      <ul class="nav nav-pills flex-column gap-1">
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/profile">
+         <i class="fas fa-id-badge me-2 text-secondary">
+         </i>
+         My Profile
+        </a>
+       </li>
+       <li class="nav-item">
+        <a class="nav-link d-flex align-items-center text-dark" href="/profile/edit">
+         <i class="fas fa-user-cog me-2 text-secondary">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+      </ul>
+     </div>
+     <style>
+      #sidebarUser .nav-link{border-radius:.5rem;}
+          #sidebarUser .nav-link:hover{background:#eef2ff;}
+          #sidebarUser .nav-link.active{background:#1E3A8A;color:#fff;}
+     </style>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-grow-1" id="mainContent">
+     <div class="container-fluid py-3 py-lg-4">
+      <!-- Search Header (sticky within content) -->
+      <div class="app-card mb-3 search-header-card shadow-1">
+       <div class="card-body">
+        <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center justify-content-between gap-2 gap-lg-3">
+         <!-- Search Bar -->
+         <form autocomplete="off" class="flex-grow-1" id="searchForm">
+          <div class="input-group">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-magnifying-glass text-muted">
+            </i>
+           </span>
+           <input aria-label="Search" class="form-control" id="searchInput" placeholder="Search by name, company, skills, role, or keywords" type="text" value=""/>
+           <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-magnifying-glass me-2">
+            </i>
+            Search
+           </button>
+          </div>
+         </form>
+         <!-- Mobile Filters trigger -->
+         <button aria-controls="filtersOffcanvas" class="btn btn-light d-lg-none" data-bs-target="#filtersOffcanvas" data-bs-toggle="offcanvas">
+          <i class="fa-solid fa-sliders me-2">
+          </i>
+          Filters
+         </button>
+        </div>
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mt-3" id="searchTabs" role="tablist">
+         <li class="nav-item" role="presentation">
+          <button aria-selected="true" class="nav-link active" data-type="people" id="tab-people" role="tab" type="button">
+           People
+          </button>
+         </li>
+         <li class="nav-item" role="presentation">
+          <button aria-selected="false" class="nav-link" data-type="jobs" id="tab-jobs" role="tab" type="button">
+           Jobs
+          </button>
+         </li>
+        </ul>
+       </div>
+      </div>
+      <div class="row g-3 g-lg-4">
+       <!-- Filter Panel (visible on lg+) -->
+       <div class="col-lg-4 col-xl-3 d-none d-lg-block">
+        <div class="app-card p-3 filter-card">
+         <div class="d-flex align-items-center justify-content-between">
+          <h6 class="mb-0">
+           Filters
+          </h6>
+          <div class="d-flex gap-2">
+           <button class="btn btn-sm btn-primary" id="btnApplyDesktop">
+            Apply
+           </button>
+           <button class="btn btn-sm btn-light" id="btnClearDesktop">
+            Clear
+           </button>
+          </div>
+         </div>
+         <hr/>
+         <div id="filtersDesktop">
+          <!-- People Filters -->
+          <div id="peopleFiltersDesktop">
+           <div class="mb-3">
+            <label class="form-label">
+             Company
+            </label>
+            <input class="form-control" id="filterCompanyDesktop" list="companyOptions" placeholder="e.g., Google"/>
+            <datalist id="companyOptions">
+            </datalist>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Skills
+            </label>
+            <select class="form-select" id="filterSkillsDesktop" multiple="">
+             <!-- dynamically filled -->
+            </select>
+            <small class="form-text">
+             Add one or more skills
+            </small>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Location
+            </label>
+            <input class="form-control" id="filterLocationDesktop" list="locationOptions" placeholder="e.g., San Francisco"/>
+            <datalist id="locationOptions">
+            </datalist>
+           </div>
+           <div class="form-check form-switch mb-3">
+            <input class="form-check-input" id="filterMentorshipDesktop" type="checkbox"/>
+            <label class="form-check-label" for="filterMentorshipDesktop">
+             Mentorship available
+            </label>
+           </div>
+          </div>
+          <!-- Job Filters -->
+          <div class="d-none" id="jobFiltersDesktop">
+           <div class="mb-3">
+            <label class="form-label">
+             Job Type
+            </label>
+            <div class="d-flex flex-wrap gap-2">
+             <div class="form-check">
+              <input class="form-check-input" id="jobTypeJobDesktop" name="jobTypeDesktop" type="radio" value="Job"/>
+              <label class="form-check-label" for="jobTypeJobDesktop">
+               Job
+              </label>
+             </div>
+             <div class="form-check">
+              <input class="form-check-input" id="jobTypeInternshipDesktop" name="jobTypeDesktop" type="radio" value="Internship"/>
+              <label class="form-check-label" for="jobTypeInternshipDesktop">
+               Internship
+              </label>
+             </div>
+            </div>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Company
+            </label>
+            <input class="form-control" id="filterJobCompanyDesktop" list="companyOptionsJobs" placeholder="e.g., Amazon"/>
+            <datalist id="companyOptionsJobs">
+            </datalist>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Location
+            </label>
+            <input class="form-control" id="filterJobLocationDesktop" list="locationOptionsJobs" placeholder="e.g., Remote"/>
+            <datalist id="locationOptionsJobs">
+            </datalist>
+           </div>
+           <div class="mb-3">
+            <label class="form-label">
+             Required Skills
+            </label>
+            <select class="form-select" id="filterJobSkillsDesktop" multiple="">
+            </select>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Results Column -->
+       <div class="col-12 col-lg-8 col-xl-9">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+         <div class="text-muted small" id="resultsSummary">
+          Showing results
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <label class="small text-muted" for="sortSelect">
+           Sort by
+          </label>
+          <select class="form-select form-select-sm" id="sortSelect" style="min-width:200px;">
+           <option selected="" value="relevance">
+            Relevance
+           </option>
+           <option value="name">
+            Name (A-Z)
+           </option>
+           <option value="company">
+            Company
+           </option>
+           <option value="date">
+            Date (Newest)
+           </option>
+          </select>
+         </div>
+        </div>
+        <!-- Status / Alerts -->
+        <div aria-live="polite" class="visually-hidden" id="statusRegion">
+        </div>
+        <!-- Loading State -->
+        <div class="loading-state app-card p-4 d-none" id="loadingState">
+         <div class="skeleton mb-2" style="height:18px;width:40%">
+         </div>
+         <div class="skeleton mb-2" style="height:14px;width:60%">
+         </div>
+         <div class="skeleton mb-2" style="height:14px;width:55%">
+         </div>
+        </div>
+        <!-- Error State -->
+        <div class="alert alert-danger d-none" id="errorState">
+         <i class="fa-solid fa-triangle-exclamation me-2">
+         </i>
+         Unable to load results. Please try again.
+        </div>
+        <!-- Empty State -->
+        <div class="empty-state d-none" id="emptyState">
+         <div class="display-6">
+          No results found
+         </div>
+         <div class="empty-state-text">
+          Try adjusting your filters or search query.
+         </div>
+         <button class="btn btn-light" id="resetFiltersBtn">
+          <i class="fa-solid fa-rotate me-2">
+          </i>
+          Reset filters
+         </button>
+        </div>
+        <!-- Results List -->
+        <div class="search-results" id="resultsList">
+        </div>
+        <!-- Pagination -->
+        <nav aria-label="Search pagination" class="mt-3">
+         <ul class="pagination" id="pagination">
+          <!-- populated by JS -->
+         </ul>
+        </nav>
+       </div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <!-- Filters Offcanvas (mobile) -->
+  <div aria-labelledby="filtersLabel" class="offcanvas offcanvas-end" id="filtersOffcanvas" tabindex="-1">
+   <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="filtersLabel">
+     Filters
+    </h5>
+    <button aria-label="Close" class="btn-close" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body">
+    <div class="d-flex gap-2 mb-2">
+     <button class="btn btn-primary flex-fill" id="btnApplyMobile">
+      <i class="fa-solid fa-filter me-2">
+      </i>
+      Apply
+     </button>
+     <button class="btn btn-light flex-fill" id="btnClearMobile">
+      Clear
+     </button>
+    </div>
+    <hr/>
+    <div id="filtersMobile">
+     <!-- People Filters Mobile -->
+     <div id="peopleFiltersMobile">
+      <div class="mb-3">
+       <label class="form-label">
+        Company
+       </label>
+       <input class="form-control" id="filterCompanyMobile" list="companyOptionsMobile" placeholder="e.g., Google"/>
+       <datalist id="companyOptionsMobile">
+       </datalist>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Skills
+       </label>
+       <select class="form-select" id="filterSkillsMobile" multiple="">
+       </select>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Location
+       </label>
+       <input class="form-control" id="filterLocationMobile" list="locationOptionsMobile" placeholder="e.g., London"/>
+       <datalist id="locationOptionsMobile">
+       </datalist>
+      </div>
+      <div class="form-check form-switch mb-3">
+       <input class="form-check-input" id="filterMentorshipMobile" type="checkbox"/>
+       <label class="form-check-label" for="filterMentorshipMobile">
+        Mentorship available
+       </label>
+      </div>
+     </div>
+     <!-- Job Filters Mobile -->
+     <div class="d-none" id="jobFiltersMobile">
+      <div class="mb-3">
+       <label class="form-label">
+        Job Type
+       </label>
+       <div class="d-flex flex-wrap gap-2">
+        <div class="form-check">
+         <input class="form-check-input" id="jobTypeJobMobile" name="jobTypeMobile" type="radio" value="Job"/>
+         <label class="form-check-label" for="jobTypeJobMobile">
+          Job
+         </label>
+        </div>
+        <div class="form-check">
+         <input class="form-check-input" id="jobTypeInternshipMobile" name="jobTypeMobile" type="radio" value="Internship"/>
+         <label class="form-check-label" for="jobTypeInternshipMobile">
+          Internship
+         </label>
+        </div>
+       </div>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Company
+       </label>
+       <input class="form-control" id="filterJobCompanyMobile" list="companyOptionsJobsMobile" placeholder="e.g., Stripe"/>
+       <datalist id="companyOptionsJobsMobile">
+       </datalist>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Location
+       </label>
+       <input class="form-control" id="filterJobLocationMobile" list="locationOptionsJobsMobile" placeholder="e.g., Remote"/>
+       <datalist id="locationOptionsJobsMobile">
+       </datalist>
+      </div>
+      <div class="mb-3">
+       <label class="form-label">
+        Required Skills
+       </label>
+       <select class="form-select" id="filterJobSkillsMobile" multiple="">
+       </select>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- Toasts Container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1060">
+   <div aria-atomic="true" aria-live="assertive" class="toast align-items-center text-bg-primary border-0" id="liveToast" role="alert">
+    <div class="d-flex">
+     <div class="toast-body" id="toastBody">
+      Action completed.
+     </div>
+     <button aria-label="Close" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" type="button">
+     </button>
+    </div>
+   </div>
+  </div>
+  <!-- Footer (Common Component) -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small align-items-center">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./job_board.html">
+       <i class="fas fa-briefcase me-1">
+       </i>
+       Jobs
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./search_page.html">
+       <i class="fas fa-user-friends me-1">
+       </i>
+       Mentors
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./connections_page.html">
+       <i class="fas fa-network-wired me-1">
+       </i>
+       Network
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Choices.js -->
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js">
+  </script>
+  <script>
+   // --- Utilities ---
+const debounce = (fn, delay = 350) => {
+    let t;
+    return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn.apply(this, args), delay);
+    };
+};
+
+const toast = new bootstrap.Toast(document.getElementById('liveToast'));
+const showToast = (msg, bg = 'primary') => {
+    const toastEl = document.getElementById('liveToast');
+    toastEl.className = `toast align-items-center text-bg-${bg} border-0`;
+    document.getElementById('toastBody').textContent = msg;
+    toast.show();
+};
+
+// --- Mock Data ---
+const peopleData = [{
+    id: 1,
+    name: 'Anita Sharma',
+    title: 'Senior Software Engineer',
+    company: 'Google',
+    location: 'Mountain View, CA',
+    skills: ['Python', 'Machine Learning', 'GCP'],
+    mentorship: true,
+    image: 'https://i.pravatar.cc/150?img=1',
+    connection: 'none'
+}, {
+    id: 2,
+    name: 'Rahul Verma',
+    title: 'Product Manager',
+    company: 'Microsoft',
+    location: 'Redmond, WA',
+    skills: ['Product Management', 'Agile', 'A/B Testing'],
+    mentorship: false,
+    image: 'https://i.pravatar.cc/150?img=2',
+    connection: 'pending'
+}, {
+    id: 3,
+    name: 'Sara Ali',
+    title: 'Data Scientist',
+    company: 'Airbnb',
+    location: 'San Francisco, CA',
+    skills: ['R', 'Python', 'SQL', 'Statistics'],
+    mentorship: true,
+    image: 'https://i.pravatar.cc/150?img=3',
+    connection: 'connected'
+}, {
+    id: 4,
+    name: 'Daniel Kim',
+    title: 'Frontend Engineer',
+    company: 'Meta',
+    location: 'Menlo Park, CA',
+    skills: ['React', 'TypeScript', 'CSS'],
+    mentorship: true,
+    image: 'https://i.pravatar.cc/150?img=4',
+    connection: 'none'
+}, {
+    id: 5,
+    name: 'Priya Singh',
+    title: 'UX Designer',
+    company: 'Adobe',
+    location: 'San Jose, CA',
+    skills: ['UX Research', 'Figma', 'Prototyping'],
+    mentorship: false,
+    image: 'https://i.pravatar.cc/150?img=5',
+    connection: 'none'
+}, {
+    id: 6,
+    name: 'Mohammed Khan',
+    title: 'Cloud Architect',
+    company: 'Amazon',
+    location: 'Seattle, WA',
+    skills: ['AWS', 'DevOps', 'Terraform'],
+    mentorship: true,
+    image: 'https://i.pravatar.cc/150?img=6',
+    connection: 'none'
+}, {
+    id: 7,
+    name: 'Emily Chen',
+    title: 'Data Engineer',
+    company: 'Stripe',
+    location: 'Remote',
+    skills: ['Spark', 'Airflow', 'Python'],
+    mentorship: true,
+    image: 'https://i.pravatar.cc/150?img=7',
+    connection: 'none'
+}, {
+    id: 8,
+    name: 'Carlos Diaz',
+    title: 'AI Researcher',
+    company: 'NVIDIA',
+    location: 'Austin, TX',
+    skills: ['Deep Learning', 'CUDA', 'C++'],
+    mentorship: false,
+    image: 'https://i.pravatar.cc/150?img=8',
+    connection: 'none'
+}, ];
+
+const jobsData = [{
+    id: 101,
+    title: 'Software Engineer, Backend',
+    company: 'Stripe',
+    type: 'Job',
+    location: 'Dublin, IE',
+    posted: '2025-01-18',
+    salary: 185000,
+    skills: ['Go', 'Kubernetes', 'GCP']
+}, {
+    id: 102,
+    title: 'Data Science Intern',
+    company: 'Google',
+    type: 'Internship',
+    location: 'Mountain View, CA',
+    posted: '2025-01-14',
+    salary: 4500,
+    skills: ['Python', 'Pandas', 'SQL']
+}, {
+    id: 103,
+    title: 'Product Manager',
+    company: 'Amazon',
+    type: 'Job',
+    location: 'Seattle, WA',
+    posted: '2025-01-10',
+    salary: 205000,
+    skills: ['Product', 'Agile', 'Metrics']
+}, {
+    id: 104,
+    title: 'Frontend Engineer',
+    company: 'Airbnb',
+    type: 'Job',
+    location: 'San Francisco, CA',
+    posted: '2025-01-22',
+    salary: 190000,
+    skills: ['React', 'TypeScript', 'GraphQL']
+}, {
+    id: 105,
+    title: 'Cloud DevOps Engineer',
+    company: 'Microsoft',
+    type: 'Job',
+    location: 'Redmond, WA',
+    posted: '2025-01-05',
+    salary: 175000,
+    skills: ['Azure', 'CI/CD', 'Terraform']
+}, {
+    id: 106,
+    title: 'UX Design Intern',
+    company: 'Adobe',
+    type: 'Internship',
+    location: 'San Jose, CA',
+    posted: '2025-01-19',
+    salary: 4000,
+    skills: ['Figma', 'Research']
+}, {
+    id: 107,
+    title: 'AI Research Engineer',
+    company: 'NVIDIA',
+    type: 'Job',
+    location: 'Austin, TX',
+    posted: '2025-01-20',
+    salary: 220000,
+    skills: ['PyTorch', 'C++', 'CUDA']
+}, {
+    id: 108,
+    title: 'Data Engineer',
+    company: 'Meta',
+    type: 'Job',
+    location: 'Menlo Park, CA',
+    posted: '2025-01-16',
+    salary: 195000,
+    skills: ['Spark', 'Airflow', 'Python']
+}, ];
+
+// --- State ---
+const state = {
+    type: 'people',
+    query: '',
+    filters: {
+        people: {
+            company: '',
+            skills: [],
+            location: '',
+            mentorship: false
+        },
+        jobs: {
+            jobType: '',
+            company: '',
+            location: '',
+            skills: []
+        }
+    },
+    sort: 'relevance',
+    page: 1,
+    pageSize: 6,
+    results: [],
+    total: 0,
+    loading: false,
+    error: ''
+};
+
+// --- Choices instances ---
+let choicesPeopleDesktop, choicesPeopleMobile, choicesJobDesktop, choicesJobMobile;
+
+function initChoices() {
+    choicesPeopleDesktop = new Choices('#filterSkillsDesktop', {
+        removeItemButton: true,
+        placeholderValue: 'Add skills'
+    });
+    choicesPeopleMobile = new Choices('#filterSkillsMobile', {
+        removeItemButton: true,
+        placeholderValue: 'Add skills'
+    });
+    choicesJobDesktop = new Choices('#filterJobSkillsDesktop', {
+        removeItemButton: true,
+        placeholderValue: 'Add skills'
+    });
+    choicesJobMobile = new Choices('#filterJobSkillsMobile', {
+        removeItemButton: true,
+        placeholderValue: 'Add skills'
+    });
+}
+
+function populateFilterOptions() {
+    // Collect options from data
+    const companies = Array.from(new Set([...peopleData.map(p => p.company), ...jobsData.map(j => j.company)])).sort();
+    const locations = Array.from(new Set([...peopleData.map(p => p.location), ...jobsData.map(j => j.location)])).sort();
+    const skills = Array.from(new Set([...peopleData.flatMap(p => p.skills), ...jobsData.flatMap(j => j.skills)])).sort();
+
+    const fillDatalist = (id, arr) => {
+        const d = document.getElementById(id);
+        d.innerHTML = arr.map(v => `<option value="${v}"></option>`).join('');
+    };
+
+    fillDatalist('companyOptions', companies);
+    fillDatalist('companyOptionsMobile', companies);
+    fillDatalist('companyOptionsJobs', companies);
+    fillDatalist('companyOptionsJobsMobile', companies);
+    fillDatalist('locationOptions', locations);
+    fillDatalist('locationOptionsMobile', locations);
+    fillDatalist('locationOptionsJobs', locations);
+    fillDatalist('locationOptionsJobsMobile', locations);
+
+    const addChoices = (instance, arr) => {
+        instance.clearStore();
+        instance.setChoices(arr.map(s => ({
+            value: s,
+            label: s
+        })), 'value', 'label', true);
+    };
+    addChoices(choicesPeopleDesktop, skills);
+    addChoices(choicesPeopleMobile, skills);
+    addChoices(choicesJobDesktop, skills);
+    addChoices(choicesJobMobile, skills);
+}
+
+// --- Rendering ---
+function formatCurrencyUSD(n) {
+    try {
+        return new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+            maximumFractionDigits: 0
+        }).format(n);
+    } catch {
+        return '$' + n;
+    }
+}
+
+function formatDate(d) {
+    try {
+        return new Date(d).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    } catch {
+        return d;
+    }
+}
+
+function updateSummary() {
+    const start = (state.page - 1) * state.pageSize + 1;
+    const end = Math.min(state.total, state.page * state.pageSize);
+    const label = state.type === 'people' ? 'people' : 'jobs';
+    document.getElementById('resultsSummary').textContent = state.total ? `Showing ${start}-${end} of ${state.total} ${label}` : 'Showing results';
+}
+
+function setLoading(isLoading) {
+    state.loading = isLoading;
+    document.getElementById('loadingState').classList.toggle('d-none', !isLoading);
+}
+
+function setError(msg = '') {
+    state.error = msg;
+    const el = document.getElementById('errorState');
+    el.classList.toggle('d-none', !msg);
+    if (msg) el.textContent = msg;
+}
+
+function renderResults() {
+    const listEl = document.getElementById('resultsList');
+    const emptyEl = document.getElementById('emptyState');
+    listEl.innerHTML = '';
+    emptyEl.classList.add('d-none');
+
+    if (!state.results.length) {
+        emptyEl.classList.remove('d-none');
+        updateSummary();
+        return;
+    }
+
+    if (state.type === 'people') {
+        state.results.forEach(u => listEl.appendChild(renderUserCard(u)));
+    } else {
+        state.results.forEach(j => listEl.appendChild(renderJobCard(j)));
+    }
+    updateSummary();
+}
+
+function renderUserCard(user) {
+    const div = document.createElement('div');
+    div.className = 'user-result-card app-card p-3 hover-shadow mb-3';
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.addEventListener('click', (e) => {
+        if (e.target.closest('.card-actions')) return; // ignore clicks on action buttons
+        window.location.href = './user_profile.html';
+    });
+
+    div.innerHTML = `
+        <div class="d-flex gap-3 align-items-start">
+          <img class="rounded-circle" src="${user.image}" width="56" height="56" alt="${user.name}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${user.id}/56/56';">
+          <div class="flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h5 class="mb-0">${user.name}</h5>
+              ${user.mentorship ? '<span class="badge-soft success">Open to mentorship</span>' : ''}
+            </div>
+            <div class="text-muted">${user.title} · <span class="text-strong">${user.company}</span></div>
+            <div class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i>${user.location}</div>
+            <div class="mt-2 d-flex flex-wrap gap-1">
+              ${user.skills.map(s=>`<span class="badge bg-light text-dark border">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-actions d-flex flex-column align-items-end gap-2">
+            ${renderConnectionButtonHTML(user)}
+          </div>
+        </div>
+      `;
+    // Button behavior
+    const btn = div.querySelector('.connect-btn');
+    if (btn) btn.addEventListener('click', (e) => handleConnectClick(e, user));
+    return div;
+}
+
+function renderConnectionButtonHTML(user) {
+    if (user.connection === 'connected') {
+        return '<button class="btn btn-success btn-sm" disabled><i class="fa-solid fa-user-check me-1"></i> Connected</button>';
+    }
+    if (user.connection === 'pending') {
+        return '<button class="btn btn-light btn-sm" disabled><i class="fa-solid fa-hourglass-half me-1"></i> Pending</button>';
+    }
+    return '<button class="btn btn-primary btn-sm connect-btn"><i class="fa-solid fa-user-plus me-1"></i> Connect</button>';
+}
+
+function handleConnectClick(e, user) {
+    e.stopPropagation();
+    Swal.fire({
+        title: 'Send connection request?',
+        text: `You are connecting with ${user.name}`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Send Request',
+        cancelButtonText: 'Cancel'
+    }).then(res => {
+        if (res.isConfirmed) {
+            user.connection = 'pending';
+            showToast('Connection request sent', 'success');
+            refresh();
+        }
+    });
+}
+
+function renderJobCard(job) {
+    const div = document.createElement('div');
+    div.className = 'job-result-card app-card p-3 mb-3 hover-shadow';
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.addEventListener('click', () => window.location.href = './job_details.html');
+    div.innerHTML = `
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div class="">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <h5 class="mb-0">${job.title}</h5>
+              <span class="badge-soft ${job.type==='Internship' ? 'info' : 'primary'}">${job.type}</span>
+            </div>
+            <div class="text-muted">${job.company} · <i class="fa-solid fa-location-dot me-1 ms-1"></i>${job.location}</div>
+            <div class="text-muted small">Posted ${formatDate(job.posted)} · ${formatCurrencyUSD(job.salary)} total comp est.</div>
+            <div class="mt-2 d-flex flex-wrap gap-1">
+              ${job.skills.map(s=>`<span class="badge bg-light text-dark border">${s}</span>`).join('')}
+            </div>
+          </div>
+          <div class="card-actions d-flex flex-column gap-2">
+            <button class="btn btn-outline-primary btn-sm btn-view">View</button>
+            <button class="btn btn-light btn-sm btn-save"><i class="fa-regular fa-bookmark me-1"></i> Save</button>
+          </div>
+        </div>
+      `;
+    div.querySelector('.btn-view').addEventListener('click', (e) => {
+        e.stopPropagation();
+        window.location.href = './job_details.html';
+    });
+    div.querySelector('.btn-save').addEventListener('click', (e) => {
+        e.stopPropagation();
+        Swal.fire({
+            icon: 'success',
+            title: 'Saved',
+            text: 'Job saved to your list.'
+        });
+    });
+    return div;
+}
+
+function renderPagination() {
+    const ul = document.getElementById('pagination');
+    ul.innerHTML = '';
+    const totalPages = Math.ceil(state.total / state.pageSize) || 1;
+    const makeItem = (label, page, disabled = false, active = false) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled?'disabled':''} ${active?'active':''}`;
+        const a = document.createElement('a');
+        a.className = 'page-link';
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!disabled) {
+                state.page = page;
+                refresh(false);
+            }
+        });
+        li.appendChild(a);
+        return li;
+    };
+    ul.appendChild(makeItem('Prev', Math.max(1, state.page - 1), state.page === 1));
+    const windowSize = 5;
+    let start = Math.max(1, state.page - Math.floor(windowSize / 2));
+    let end = Math.min(totalPages, start + windowSize - 1);
+    if (end - start + 1 < windowSize) start = Math.max(1, end - windowSize + 1);
+    for (let p = start; p <= end; p++) ul.appendChild(makeItem(String(p), p, false, p === state.page));
+    ul.appendChild(makeItem('Next', Math.min(totalPages, state.page + 1), state.page === totalPages));
+}
+
+// --- Query & Filter Logic ---
+function sanitize(str) {
+    return (str || '').toString().replace(/[<>]/g, '');
+}
+
+function applySearchAndFilters() {
+    const q = sanitize(state.query).toLowerCase().trim();
+    let base = state.type === 'people' ? [...peopleData] : [...jobsData];
+
+    // search query filter
+    if (q) {
+        if (state.type === 'people') {
+            base = base.filter(p => [p.name, p.title, p.company, p.location, ...p.skills].some(v => v.toLowerCase().includes(q)));
+        } else {
+            base = base.filter(j => [j.title, j.company, j.location, ...(j.skills || [])].some(v => v.toLowerCase().includes(q)));
+        }
+    }
+
+    // context filters
+    if (state.type === 'people') {
+        const f = state.filters.people;
+        if (f.company) base = base.filter(p => p.company.toLowerCase().includes(f.company.toLowerCase()));
+        if (f.location) base = base.filter(p => p.location.toLowerCase().includes(f.location.toLowerCase()));
+        if (f.skills && f.skills.length) base = base.filter(p => f.skills.every(s => p.skills.map(x => x.toLowerCase()).includes(s.toLowerCase())));
+        if (f.mentorship) base = base.filter(p => p.mentorship);
+    } else {
+        const f = state.filters.jobs;
+        if (f.jobType) base = base.filter(j => j.type === f.jobType);
+        if (f.company) base = base.filter(j => j.company.toLowerCase().includes(f.company.toLowerCase()));
+        if (f.location) base = base.filter(j => j.location.toLowerCase().includes(f.location.toLowerCase()));
+        if (f.skills && f.skills.length) base = base.filter(j => f.skills.every(s => j.skills.map(x => x.toLowerCase()).includes(s.toLowerCase())));
+    }
+
+    // sort
+    if (state.sort === 'name') {
+        base.sort((a, b) => (a.name || a.title).localeCompare(b.name || b.title));
+    } else if (state.sort === 'company') {
+        base.sort((a, b) => (a.company || '').localeCompare(b.company || ''));
+    } else if (state.sort === 'date' && state.type === 'jobs') {
+        base.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+    }
+
+    state.total = base.length;
+    const start = (state.page - 1) * state.pageSize;
+    state.results = base.slice(start, start + state.pageSize);
+}
+
+function refresh(showSpinner = true) {
+    setError('');
+    if (showSpinner) setLoading(true);
+    document.getElementById('statusRegion').textContent = 'Loading results...';
+    // simulate latency
+    setTimeout(() => {
+        try {
+            applySearchAndFilters();
+            renderResults();
+            renderPagination();
+            document.getElementById('statusRegion').textContent = `${state.total} result(s) loaded.`;
+        } catch (e) {
+            console.error(e);
+            setError('Something went wrong while loading results.');
+        } finally {
+            setLoading(false);
+        }
+    }, 400);
+}
+
+// --- Events ---
+function syncFiltersFromUI(context = 'desktop') {
+    if (state.type === 'people') {
+        state.filters.people.company = document.getElementById(context === 'desktop' ? 'filterCompanyDesktop' : 'filterCompanyMobile').value || '';
+        state.filters.people.location = document.getElementById(context === 'desktop' ? 'filterLocationDesktop' : 'filterLocationMobile').value || '';
+        const choices = context === 'desktop' ? choicesPeopleDesktop : choicesPeopleMobile;
+        state.filters.people.skills = choices.getValue(true) || [];
+        state.filters.people.mentorship = document.getElementById(context === 'desktop' ? 'filterMentorshipDesktop' : 'filterMentorshipMobile').checked;
+    } else {
+        state.filters.jobs.jobType = document.querySelector(`input[name="${context==='desktop' ? 'jobTypeDesktop':'jobTypeMobile'}"]:checked`)?._value || document.querySelector(`input[name="${context==='desktop' ? 'jobTypeDesktop':'jobTypeMobile'}"]:checked`)?.value || '';
+        state.filters.jobs.company = document.getElementById(context === 'desktop' ? 'filterJobCompanyDesktop' : 'filterJobCompanyMobile').value || '';
+        state.filters.jobs.location = document.getElementById(context === 'desktop' ? 'filterJobLocationDesktop' : 'filterJobLocationMobile').value || '';
+        const choices = context === 'desktop' ? choicesJobDesktop : choicesJobMobile;
+        state.filters.jobs.skills = choices.getValue(true) || [];
+    }
+}
+
+function clearFiltersUI(context = 'desktop') {
+    if (state.type === 'people') {
+        document.getElementById(context === 'desktop' ? 'filterCompanyDesktop' : 'filterCompanyMobile').value = '';
+        document.getElementById(context === 'desktop' ? 'filterLocationDesktop' : 'filterLocationMobile').value = '';
+        (context === 'desktop' ? choicesPeopleDesktop : choicesPeopleMobile).removeActiveItems();
+        document.getElementById(context === 'desktop' ? 'filterMentorshipDesktop' : 'filterMentorshipMobile').checked = false;
+    } else {
+        document.getElementById(context === 'desktop' ? 'filterJobCompanyDesktop' : 'filterJobCompanyMobile').value = '';
+        document.getElementById(context === 'desktop' ? 'filterJobLocationDesktop' : 'filterJobLocationMobile').value = '';
+        (context === 'desktop' ? choicesJobDesktop : choicesJobMobile).removeActiveItems();
+        document.querySelectorAll(`input[name="${context==='desktop' ? 'jobTypeDesktop':'jobTypeMobile'}"]`).forEach(el => el.checked = false);
+    }
+}
+
+function setActiveTab(type) {
+    state.type = type;
+    state.page = 1;
+    document.getElementById('tab-people').classList.toggle('active', type === 'people');
+    document.getElementById('tab-jobs').classList.toggle('active', type === 'jobs');
+    // toggle filter groups
+    document.getElementById('peopleFiltersDesktop').classList.toggle('d-none', type !== 'people');
+    document.getElementById('jobFiltersDesktop').classList.toggle('d-none', type !== 'jobs');
+    document.getElementById('peopleFiltersMobile').classList.toggle('d-none', type !== 'people');
+    document.getElementById('jobFiltersMobile').classList.toggle('d-none', type !== 'jobs');
+    // sort options relevance resets
+    const sortSelect = document.getElementById('sortSelect');
+    sortSelect.value = 'relevance';
+    state.sort = 'relevance';
+    refresh();
+}
+
+function wireEvents() {
+    // Tabs
+    document.getElementById('tab-people').addEventListener('click', () => setActiveTab('people'));
+    document.getElementById('tab-jobs').addEventListener('click', () => setActiveTab('jobs'));
+
+    // Search
+    document.getElementById('searchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.page = 1;
+        refresh();
+    });
+    document.getElementById('searchInput').addEventListener('input', debounce((e) => {
+        state.query = e.target.value;
+        state.page = 1;
+        refresh();
+    }, 450));
+
+    // Sort
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        state.page = 1;
+        refresh(false);
+    });
+
+    // Filter Apply/Clear Desktop
+    document.getElementById('btnApplyDesktop').addEventListener('click', () => {
+        syncFiltersFromUI('desktop');
+        state.page = 1;
+        refresh();
+    });
+    document.getElementById('btnClearDesktop').addEventListener('click', () => {
+        clearFiltersUI('desktop');
+        syncFiltersFromUI('desktop');
+        state.page = 1;
+        refresh();
+    });
+
+    // Filter Apply/Clear Mobile
+    document.getElementById('btnApplyMobile').addEventListener('click', () => {
+        syncFiltersFromUI('mobile');
+        state.page = 1;
+        refresh();
+        const offcanvasEl = document.getElementById('filtersOffcanvas');
+        bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl).hide();
+    });
+    document.getElementById('btnClearMobile').addEventListener('click', () => {
+        clearFiltersUI('mobile');
+        syncFiltersFromUI('mobile');
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        clearFiltersUI('desktop');
+        clearFiltersUI('mobile');
+        syncFiltersFromUI('desktop');
+        state.page = 1;
+        refresh();
+    });
+}
+
+// --- Init ---
+document.addEventListener('DOMContentLoaded', () => {
+    // Typography preference can be ensured here if needed
+    initChoices();
+    populateFilterOptions();
+    wireEvents();
+    // Defaults
+    state.query = '';
+    setActiveTab('people');
+    refresh();
+});
+  </script>
+ </body>
+</html>

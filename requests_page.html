@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Requests | Alumni Connect
+  </title>
+  <!-- Brand font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <!-- Theme CSS (global) -->
+  <link href="style.css" rel="stylesheet"/>
+  <!-- Page specific CSS -->
+  <link href="requests_page.css" rel="stylesheet"/>
+  <!-- SweetAlert2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.3/dist/sweetalert2.min.css" rel="stylesheet"/>
+  <style>
+   body { font-family: 'Poppins', var(--font-sans); }
+  </style>
+ </head>
+ <body class="min-vh-100 d-flex flex-column bg-light">
+  <!-- Header (Authenticated) -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="userSidebar" class="btn btn-outline-light me-2 d-lg-none" data-bs-target="#userSidebar" data-bs-toggle="offcanvas" type="button">
+     <i class="fa-solid fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center text-white" href="./profile_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/26/26';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span class="fw-semibold">
+      Alumni Connect
+     </span>
+    </a>
+    <form class="d-none d-md-flex ms-3 me-auto" role="search" style="max-width:520px; width:100%;">
+     <div class="input-group input-group-sm">
+      <span class="input-group-text bg-white">
+       <i class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <input aria-label="Search" class="form-control" id="globalSearch" placeholder="Search mentors, jobs..." type="search"/>
+     </div>
+    </form>
+    <ul class="navbar-nav ms-auto align-items-center">
+     <li class="nav-item dropdown me-2">
+      <a aria-expanded="false" class="nav-link dropdown-toggle text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <i class="fa-solid fa-bolt me-1">
+       </i>
+       Quick Actions
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./mentor_directory_page.html">
+         <i class="fa-solid fa-user-group me-2">
+         </i>
+         Find a Mentor
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="student-only" href="./job_board.html">
+         <i class="fa-solid fa-briefcase me-2">
+         </i>
+         Browse Jobs
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./post_job_page.html">
+         <i class="fa-solid fa-plus me-2">
+         </i>
+         Post a Job
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" data-role="alumnus-only" href="./my_jobs_page.html">
+         <i class="fa-solid fa-list me-2">
+         </i>
+         My Jobs
+        </a>
+       </li>
+      </ul>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./profile_page.html" title="Notifications">
+       <i class="fa-regular fa-bell">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        3
+       </span>
+      </a>
+     </li>
+     <li class="nav-item me-2">
+      <a class="nav-link position-relative text-white" href="./chat_page.html" title="Messages">
+       <i class="fa-regular fa-envelope">
+       </i>
+       <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+        2
+       </span>
+      </a>
+     </li>
+     <li class="nav-item dropdown">
+      <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center text-white" data-bs-toggle="dropdown" href="#" role="button">
+       <img alt="User" class="rounded-circle me-2" height="28" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/28/28';" src="https://via.placeholder.com/28x28.png?text=U" width="28"/>
+       <span>
+        User
+       </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end">
+       <li>
+        <a class="dropdown-item" href="./profile_page.html">
+         <i class="fa-regular fa-address-card me-2">
+         </i>
+         Profile
+        </a>
+       </li>
+       <li>
+        <a class="dropdown-item" href="./edit_profile_page.html">
+         <i class="fa-solid fa-user-pen me-2">
+         </i>
+         Edit Profile
+        </a>
+       </li>
+       <li>
+        <hr class="dropdown-divider"/>
+       </li>
+       <li>
+        <a class="dropdown-item" href="#">
+         <i class="fa-solid fa-right-from-bracket me-2">
+         </i>
+         Logout
+        </a>
+       </li>
+      </ul>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Sidebar (Authenticated) -->
+  <div aria-labelledby="userSidebarLabel" class="offcanvas offcanvas-start offcanvas-lg show" data-bs-backdrop="false" data-bs-scroll="true" id="userSidebar" style="visibility:visible;" tabindex="-1">
+   <div class="offcanvas-header border-bottom">
+    <a class="d-flex align-items-center text-decoration-none" href="./profile_page.html">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/32/32';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:32px;"/>
+     <span class="fs-6 fw-bold" style="color:#1E3A8A;">
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-label="Close" class="btn-close text-reset d-lg-none" data-bs-dismiss="offcanvas" type="button">
+    </button>
+   </div>
+   <div class="offcanvas-body p-0 d-flex flex-column">
+    <!-- Profile summary -->
+    <div class="px-3 py-3 border-bottom d-flex align-items-center">
+     <img alt="User Avatar" class="rounded-circle me-2" height="40" onerror="this.onerror=null;this.src='https://picsum.photos/seed/user/40/40';" src="https://via.placeholder.com/40x40.png?text=U" width="40"/>
+     <div class="d-flex flex-column">
+      <strong class="small">
+       User Name
+      </strong>
+      <span class="badge rounded-pill" style="background:#10B981;">
+       Student/Alumnus
+      </span>
+     </div>
+    </div>
+    <nav class="nav flex-column py-2">
+     <!-- Overview -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./profile_page.html">
+      <i class="fa-solid fa-gauge me-2 text-primary">
+      </i>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <!-- Mentorship group -->
+     <a aria-controls="userMentorshipMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userMentorshipMenu" role="button">
+      <i class="fa-solid fa-people-arrows me-2 text-primary">
+      </i>
+      <span>
+       Mentorship
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userMentorshipMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./mentor_directory_page.html">
+       <i class="fa-solid fa-user-group me-2">
+       </i>
+       <span>
+        Mentor Directory
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center active" href="./requests_page.html">
+       <i class="fa-solid fa-address-card me-2">
+       </i>
+       <span>
+        Requests
+       </span>
+      </a>
+     </div>
+     <!-- Network & Messages -->
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./profile_page.html">
+      <i class="fa-solid fa-user-group me-2 text-primary">
+      </i>
+      <span>
+       Connections
+      </span>
+     </a>
+     <a class="nav-link px-3 py-2 d-flex align-items-center" href="./chat_page.html">
+      <i class="fa-solid fa-comments me-2 text-primary">
+      </i>
+      <span>
+       Messages
+      </span>
+     </a>
+     <!-- Jobs group -->
+     <a aria-controls="userJobsMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userJobsMenu" role="button">
+      <i class="fa-solid fa-briefcase me-2 text-primary">
+      </i>
+      <span>
+       Jobs
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userJobsMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./job_board.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        Job Board
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./post_job_page.html">
+       <i class="fa-solid fa-plus me-2">
+       </i>
+       <span>
+        Post Job
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./my_jobs_page.html">
+       <i class="fa-solid fa-list me-2">
+       </i>
+       <span>
+        My Jobs
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" data-role="alumnus-only" href="./job_applications_page.html">
+       <i class="fa-solid fa-file-signature me-2">
+       </i>
+       <span>
+        Applications
+       </span>
+      </a>
+     </div>
+     <!-- Profile group -->
+     <a aria-controls="userAccountMenu" aria-expanded="true" class="nav-link px-3 py-2 d-flex align-items-center" data-bs-toggle="collapse" href="#userAccountMenu" role="button">
+      <i class="fa-solid fa-address-card me-2 text-primary">
+      </i>
+      <span>
+       Profile
+      </span>
+      <i class="fa-solid fa-chevron-down ms-auto small">
+      </i>
+     </a>
+     <div class="collapse show" id="userAccountMenu">
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./profile_page.html">
+       <i class="fa-regular fa-address-card me-2">
+       </i>
+       <span>
+        My Profile
+       </span>
+      </a>
+      <a class="nav-link px-5 py-2 d-flex align-items-center" href="./edit_profile_page.html">
+       <i class="fa-solid fa-user-pen me-2">
+       </i>
+       <span>
+        Edit Profile
+       </span>
+      </a>
+     </div>
+    </nav>
+    <!-- Footer area within sidebar -->
+    <div class="mt-auto p-3 small text-muted border-top">
+     <div class="d-flex gap-2 flex-wrap">
+      <a class="text-decoration-none" href="#">
+       Terms
+      </a>
+      <a class="text-decoration-none" href="#">
+       Privacy
+      </a>
+     </div>
+     <div class="mt-2">
+      © Alumni Connect
+     </div>
+    </div>
+   </div>
+  </div>
+  <style>
+   #userSidebar .nav-link { color:#334155; border-radius:.375rem; }
+    #userSidebar .nav-link:hover { background:#F1F5F9; color:#1E3A8A; }
+    #userSidebar .nav-link.active { background:#E0E7FF; color:#1E3A8A; }
+  </style>
+  <!-- Main Content -->
+  <main class="flex-grow-1 content-wrapper" id="content">
+   <div class="container-fluid py-3 py-lg-4">
+    <!-- Page header -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+     <div>
+      <h1 class="h4 mb-1 text-strong">
+       Requests
+      </h1>
+      <div class="text-muted">
+       Manage incoming mentorship/connection requests and track your sent requests.
+      </div>
+     </div>
+     <div class="d-none d-md-flex align-items-center gap-2">
+      <a class="btn btn-sm btn-primary" href="./mentor_directory_page.html">
+       <i class="fa-solid fa-user-group me-1">
+       </i>
+       Find Mentors
+      </a>
+      <a class="btn btn-sm btn-outline-primary" href="./job_board.html">
+       <i class="fa-solid fa-briefcase me-1">
+       </i>
+       Browse Jobs
+      </a>
+     </div>
+    </div>
+    <!-- KPI row -->
+    <div class="row g-3 mb-3">
+     <div class="col-12 col-md-4">
+      <div class="metric-card h-100">
+       <div class="d-flex align-items-center justify-content-between">
+        <div>
+         <div class="metric-title">
+          Received Pending
+         </div>
+         <div class="metric-value" id="kpiReceivedPending">
+          0
+         </div>
+        </div>
+        <span class="badge-soft info">
+         <i class="fa-regular fa-clock">
+         </i>
+         Pending
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-4">
+      <div class="metric-card h-100">
+       <div class="d-flex align-items-center justify-content-between">
+        <div>
+         <div class="metric-title">
+          Sent Pending
+         </div>
+         <div class="metric-value" id="kpiSentPending">
+          0
+         </div>
+        </div>
+        <span class="badge-soft primary">
+         <i class="fa-solid fa-paper-plane">
+         </i>
+         Outgoing
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="col-12 col-md-4">
+      <div class="metric-card h-100">
+       <div class="d-flex align-items-center justify-content-between">
+        <div class="w-100">
+         <div class="d-flex align-items-center justify-content-between">
+          <div class="metric-title">
+           Acceptance Rate
+          </div>
+          <div class="fw-bold" id="acceptanceRateLabel">
+           0%
+          </div>
+         </div>
+         <div aria-label="Acceptance progress" aria-valuemax="100" aria-valuemin="0" class="progress mt-2" role="progressbar">
+          <div class="progress-bar" id="acceptanceRateBar" style="width: 0%">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="row g-4">
+     <div class="col-12 col-xl-9">
+      <!-- Tabs -->
+      <ul class="nav nav-tabs sticky-subnav" id="requestsTabs" role="tablist">
+       <li class="nav-item" role="presentation">
+        <button aria-controls="received" aria-selected="true" class="nav-link active" data-bs-target="#received" data-bs-toggle="tab" id="received-tab" role="tab" type="button">
+         <i class="fa-solid fa-inbox me-1">
+         </i>
+         Received
+         <span class="badge text-bg-secondary ms-2" id="receivedCount">
+          0
+         </span>
+        </button>
+       </li>
+       <li class="nav-item" role="presentation">
+        <button aria-controls="sent" aria-selected="false" class="nav-link" data-bs-target="#sent" data-bs-toggle="tab" id="sent-tab" role="tab" type="button">
+         <i class="fa-solid fa-paper-plane me-1">
+         </i>
+         Sent
+         <span class="badge text-bg-secondary ms-2" id="sentCount">
+          0
+         </span>
+        </button>
+       </li>
+      </ul>
+      <!-- Filters -->
+      <div class="card mt-3">
+       <div class="card-body py-3">
+        <div class="row g-2 align-items-center">
+         <div class="col-12 col-md-4">
+          <div class="input-group input-group-sm">
+           <span class="input-group-text bg-white">
+            <i class="fa-solid fa-magnifying-glass">
+            </i>
+           </span>
+           <input class="form-control" id="searchInput" placeholder="Search by name or message..." type="text"/>
+          </div>
+         </div>
+         <div class="col-6 col-md-3">
+          <select class="form-select form-select-sm" id="filterType">
+           <option value="all">
+            All Types
+           </option>
+           <option value="Mentorship">
+            Mentorship
+           </option>
+           <option value="Connection">
+            Connection
+           </option>
+          </select>
+         </div>
+         <div class="col-6 col-md-3">
+          <select class="form-select form-select-sm" id="sortBy">
+           <option value="newest">
+            Newest First
+           </option>
+           <option value="oldest">
+            Oldest First
+           </option>
+           <option value="name">
+            Name A–Z
+           </option>
+          </select>
+         </div>
+         <div class="col-12 col-md-2 text-md-end">
+          <button class="btn btn-light btn-sm w-100 w-md-auto" id="clearFilters">
+           <i class="fa-solid fa-broom me-1">
+           </i>
+           Clear
+          </button>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- System feedback area -->
+      <div class="alert alert-info d-none mt-3" id="systemAlert" role="alert">
+       <i class="fa-regular fa-bell me-1">
+       </i>
+       System is updating...
+      </div>
+      <!-- Loading state -->
+      <div class="card mt-3" id="loadingState">
+       <div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-2">
+         <span class="skeleton" style="width:42px;height:42px;border-radius:50%;">
+         </span>
+         <div class="w-100">
+          <div class="skeleton mb-2" style="height:14px;width:40%;">
+          </div>
+          <div class="skeleton" style="height:12px;width:70%;">
+          </div>
+         </div>
+        </div>
+        <div class="d-flex align-items-center gap-3 mb-2">
+         <span class="skeleton" style="width:42px;height:42px;border-radius:50%;">
+         </span>
+         <div class="w-100">
+          <div class="skeleton mb-2" style="height:14px;width:36%;">
+          </div>
+          <div class="skeleton" style="height:12px;width:68%;">
+          </div>
+         </div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+         <span class="skeleton" style="width:42px;height:42px;border-radius:50%;">
+         </span>
+         <div class="w-100">
+          <div class="skeleton mb-2" style="height:14px;width:44%;">
+          </div>
+          <div class="skeleton" style="height:12px;width:62%;">
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Error state (hidden by default) -->
+      <div class="alert alert-danger d-none mt-3" id="errorState" role="alert">
+       <i class="fa-solid fa-triangle-exclamation me-2">
+       </i>
+       Something went wrong. Please try again.
+      </div>
+      <!-- Tab Panes -->
+      <div class="tab-content mt-3" id="requestsTabContent">
+       <!-- Received -->
+       <div aria-labelledby="received-tab" class="tab-pane fade show active" id="received" role="tabpanel" tabindex="0">
+        <div class="d-grid gap-3" id="receivedList">
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-3">
+         <div class="text-muted small" id="receivedPaginationInfo">
+          Showing 0–0 of 0
+         </div>
+         <nav aria-label="Received pagination">
+          <ul class="pagination pagination-sm mb-0" id="receivedPagination">
+          </ul>
+         </nav>
+        </div>
+       </div>
+       <!-- Sent -->
+       <div aria-labelledby="sent-tab" class="tab-pane fade" id="sent" role="tabpanel" tabindex="0">
+        <div class="d-grid gap-3" id="sentList">
+        </div>
+        <div class="d-flex align-items-center justify-content-between mt-3">
+         <div class="text-muted small" id="sentPaginationInfo">
+          Showing 0–0 of 0
+         </div>
+         <nav aria-label="Sent pagination">
+          <ul class="pagination pagination-sm mb-0" id="sentPagination">
+          </ul>
+         </nav>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Insights / Side panel -->
+     <div class="col-12 col-xl-3">
+      <div class="card mb-3">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-solid fa-chart-pie text-primary">
+         </i>
+         Overview
+        </div>
+       </div>
+       <div class="card-body">
+        <canvas aria-label="Requests overview chart" height="220" id="requestsChart">
+        </canvas>
+        <div class="small text-muted mt-2">
+         <i class="fa-regular fa-circle-question me-1">
+         </i>
+         Shows the distribution of received requests by type.
+        </div>
+       </div>
+      </div>
+      <div class="card">
+       <div class="card-header">
+        <div class="title d-flex align-items-center gap-2">
+         <i class="fa-regular fa-lightbulb text-warning">
+         </i>
+         Tips
+        </div>
+       </div>
+       <div class="card-body">
+        <ul class="small mb-0">
+         <li>
+          Personalize your acceptance message to kickstart the conversation.
+         </li>
+         <li>
+          Use filters to quickly locate a specific request.
+         </li>
+         <li>
+          Declined requests are hidden to keep your inbox focused.
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <!-- Toast container (for future use) -->
+   <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer">
+   </div>
+  </main>
+  <!-- Footer (Authenticated) -->
+  <footer class="border-top mt-auto py-3 bg-white">
+   <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+    <div class="d-flex align-items-center mb-2 mb-md-0">
+     <img alt="Alumni Connect" class="me-2" onerror="this.onerror=null;this.src='https://picsum.photos/seed/logo/22/22';" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:22px;"/>
+     <span class="small text-muted">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+     <a class="btn btn-sm btn-outline-primary" href="./mentor_directory_page.html" style="--bs-btn-border-color:#1E3A8A; --bs-btn-color:#1E3A8A;">
+      <i class="fa-solid fa-user-group me-1">
+      </i>
+      Find Mentor
+     </a>
+     <a class="btn btn-sm btn-success" data-role="alumnus-only" href="./post_job_page.html" style="background:#10B981; border-color:#10B981;">
+      <i class="fa-solid fa-plus me-1">
+      </i>
+      Post Job
+     </a>
+    </div>
+    <ul class="nav small">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.3/dist/sweetalert2.all.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Day.js setup
+dayjs.extend(window.dayjs_plugin_relativeTime);
+
+// Mock Data
+const state = {
+    activeTab: 'received',
+    isLoading: true,
+    error: null,
+    search: '',
+    filterType: 'all',
+    sortBy: 'newest',
+    perPage: 5,
+    page: {
+        received: 1,
+        sent: 1
+    },
+    requestsData: {
+        received: [{
+            id: 'r1',
+            type: 'Mentorship',
+            name: 'Alex Johnson',
+            headline: 'Software Engineer at Innotech',
+            message: 'Hi! I saw your profile and would love mentorship on backend careers.',
+            avatar: 'https://i.pravatar.cc/80?img=12',
+            timestamp: dayjs().subtract(2, 'hour').toISOString()
+        }, {
+            id: 'r2',
+            type: 'Connection',
+            name: 'Priya Natarajan',
+            headline: 'Product Manager, FinServe',
+            message: 'We met at the campus event. Let\'s connect and chat more!',
+            avatar: 'https://i.pravatar.cc/80?img=5',
+            timestamp: dayjs().subtract(1, 'day').toISOString()
+        }, {
+            id: 'r3',
+            type: 'Mentorship',
+            name: 'Miguel Santos',
+            headline: 'Data Scientist at DataFlux',
+            message: 'Could you advise me on interview prep for DS roles?',
+            avatar: 'https://i.pravatar.cc/80?img=9',
+            timestamp: dayjs().subtract(3, 'day').toISOString()
+        }, {
+            id: 'r4',
+            type: 'Connection',
+            name: 'Emily Chen',
+            headline: 'UI/UX Designer, Freelance',
+            message: 'Loved your design talk! Would be great to connect.',
+            avatar: 'https://i.pravatar.cc/80?img=32',
+            timestamp: dayjs().subtract(5, 'day').toISOString()
+        }, {
+            id: 'r5',
+            type: 'Mentorship',
+            name: 'Daniel Park',
+            headline: 'SWE Intern @ CloudNet',
+            message: 'Seeking guidance on cloud certifications. Appreciate your time!',
+            avatar: 'https://i.pravatar.cc/80?img=15',
+            timestamp: dayjs().subtract(8, 'day').toISOString()
+        }, {
+            id: 'r6',
+            type: 'Connection',
+            name: 'Sara Ahmed',
+            headline: 'QA Engineer at TestLab',
+            message: 'We share mutual connections. Let\'s connect!',
+            avatar: 'https://i.pravatar.cc/80?img=44',
+            timestamp: dayjs().subtract(10, 'day').toISOString()
+        }, ],
+        sent: [{
+            id: 's1',
+            type: 'Mentorship',
+            name: 'Jordan Lee',
+            headline: 'Sr. Engineer @ Vector',
+            status: 'Pending',
+            avatar: 'https://i.pravatar.cc/80?img=3',
+            timestamp: dayjs().subtract(3, 'hour').toISOString()
+        }, {
+            id: 's2',
+            type: 'Connection',
+            name: 'Aisha Khan',
+            headline: 'Growth Marketer',
+            status: 'Accepted',
+            avatar: 'https://i.pravatar.cc/80?img=18',
+            timestamp: dayjs().subtract(2, 'day').toISOString()
+        }, {
+            id: 's3',
+            type: 'Connection',
+            name: 'Chen Wei',
+            headline: 'Mobile Dev @ AppWorks',
+            status: 'Declined',
+            avatar: 'https://i.pravatar.cc/80?img=25',
+            timestamp: dayjs().subtract(7, 'day').toISOString()
+        }, {
+            id: 's4',
+            type: 'Mentorship',
+            name: 'Olivia Martinez',
+            headline: 'ML Engineer at VisionAI',
+            status: 'Pending',
+            avatar: 'https://i.pravatar.cc/80?img=47',
+            timestamp: dayjs().subtract(1, 'day').toISOString()
+        }, {
+            id: 's5',
+            type: 'Connection',
+            name: 'Noah Smith',
+            headline: 'DevOps @ PipeOps',
+            status: 'Accepted',
+            avatar: 'https://i.pravatar.cc/80?img=7',
+            timestamp: dayjs().subtract(12, 'day').toISOString()
+        }, {
+            id: 's6',
+            type: 'Mentorship',
+            name: 'Grace Kim',
+            headline: 'Data Analyst',
+            status: 'Pending',
+            avatar: 'https://i.pravatar.cc/80?img=36',
+            timestamp: dayjs().subtract(15, 'day').toISOString()
+        }, ]
+    }
+};
+
+// Elements
+const receivedListEl = document.getElementById('receivedList');
+const sentListEl = document.getElementById('sentList');
+const receivedCountEl = document.getElementById('receivedCount');
+const sentCountEl = document.getElementById('sentCount');
+const kpiReceivedPendingEl = document.getElementById('kpiReceivedPending');
+const kpiSentPendingEl = document.getElementById('kpiSentPending');
+const acceptanceRateLabelEl = document.getElementById('acceptanceRateLabel');
+const acceptanceRateBarEl = document.getElementById('acceptanceRateBar');
+const loadingStateEl = document.getElementById('loadingState');
+const errorStateEl = document.getElementById('errorState');
+const searchInputEl = document.getElementById('searchInput');
+const filterTypeEl = document.getElementById('filterType');
+const sortByEl = document.getElementById('sortBy');
+const clearFiltersBtn = document.getElementById('clearFilters');
+const receivedPaginationEl = document.getElementById('receivedPagination');
+const sentPaginationEl = document.getElementById('sentPagination');
+const receivedPaginationInfoEl = document.getElementById('receivedPaginationInfo');
+const sentPaginationInfoEl = document.getElementById('sentPaginationInfo');
+
+// Chart
+let chart;
+
+function computeKPIs() {
+    const receivedPending = state.requestsData.received.length; // all received are pending in this mock
+    const sentPending = state.requestsData.sent.filter(r => r.status === 'Pending').length;
+    const sentAccepted = state.requestsData.sent.filter(r => r.status === 'Accepted').length;
+    const sentTotal = state.requestsData.sent.length;
+    const acceptanceRate = sentTotal ? Math.round((sentAccepted / sentTotal) * 100) : 0;
+
+    kpiReceivedPendingEl.textContent = receivedPending;
+    kpiSentPendingEl.textContent = sentPending;
+    acceptanceRateLabelEl.textContent = acceptanceRate + '%';
+    acceptanceRateBarEl.style.width = acceptanceRate + '%';
+    receivedCountEl.textContent = receivedPending;
+    sentCountEl.textContent = sentTotal;
+}
+
+function updateChart() {
+    const mentorshipCount = state.requestsData.received.filter(r => r.type === 'Mentorship').length;
+    const connectionCount = state.requestsData.received.filter(r => r.type === 'Connection').length;
+    const data = [mentorshipCount, connectionCount];
+    if (!chart) {
+        const ctx = document.getElementById('requestsChart');
+        chart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Mentorship', 'Connection'],
+                datasets: [{
+                    data,
+                    backgroundColor: ['#10B981', '#1E3A8A'],
+                    hoverOffset: 6,
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    } else {
+        chart.data.datasets[0].data = data;
+        chart.update();
+    }
+}
+
+function sortItems(list, sortBy) {
+    const arr = [...list];
+    switch (sortBy) {
+        case 'name':
+            return arr.sort((a, b) => a.name.localeCompare(b.name));
+        case 'oldest':
+            return arr.sort((a, b) => dayjs(a.timestamp).valueOf() - dayjs(b.timestamp).valueOf());
+        case 'newest':
+        default:
+            return arr.sort((a, b) => dayjs(b.timestamp).valueOf() - dayjs(a.timestamp).valueOf());
+    }
+}
+
+function filterItems(list) {
+    const {
+        search,
+        filterType
+    } = state;
+    return list.filter(item => {
+        const matchesType = filterType === 'all' || item.type === filterType;
+        const q = search.trim().toLowerCase();
+        const matchesSearch = !q || item.name.toLowerCase().includes(q) || (item.message || '').toLowerCase().includes(q) || (item.headline || '').toLowerCase().includes(q);
+        return matchesType && matchesSearch;
+    });
+}
+
+function paginate(list, page, perPage) {
+    const total = list.length;
+    const start = (page - 1) * perPage;
+    const end = Math.min(start + perPage, total);
+    const items = list.slice(start, end);
+    return {
+        items,
+        total,
+        startIndex: start + 1,
+        endIndex: end,
+        pageCount: Math.ceil(total / perPage)
+    };
+}
+
+function renderPagination(container, pageInfo, currentPage, onClick) {
+    container.innerHTML = '';
+    const {
+        pageCount
+    } = pageInfo;
+    if (pageCount <= 1) return;
+    const ul = container;
+
+    const createPageItem = (label, page, disabled = false, active = false) => {
+        const li = document.createElement('li');
+        li.className = `page-item ${disabled ? 'disabled' : ''} ${active ? 'active' : ''}`;
+        const a = document.createElement('a');
+        a.className = 'page-link';
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!disabled) onClick(page);
+        });
+        li.appendChild(a);
+        return li;
+    };
+
+    ul.appendChild(createPageItem('«', Math.max(1, currentPage - 1), currentPage === 1));
+    for (let p = 1; p <= pageCount; p++) {
+        ul.appendChild(createPageItem(String(p), p, false, p === currentPage));
+    }
+    ul.appendChild(createPageItem('»', Math.min(pageCount, currentPage + 1), currentPage === pageCount));
+}
+
+function requestCardReceived(r) {
+    return `
+        <div class="card request-card" data-id="${r.id}">
+          <div class="card-body">
+            <div class="d-flex align-items-start gap-3">
+              <img src="${r.avatar}" alt="${r.name}" class="rounded-circle flex-shrink-0" width="48" height="48" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${encodeURIComponent(r.name)}/48/48';">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <a href="./profile_page.html" class="fw-semibold text-decoration-none">${r.name}</a>
+                    <span class="badge-soft ${r.type === 'Mentorship' ? 'success' : 'primary'} ms-2"><i class="fa-regular fa-handshake"></i> ${r.type}</span>
+                    <div class="text-muted small">${r.headline}</div>
+                  </div>
+                  <div class="text-muted small" title="${dayjs(r.timestamp).format('MMM D, YYYY h:mm A')}">${dayjs(r.timestamp).fromNow()}</div>
+                </div>
+                <p class="mt-2 mb-3 text-muted clamp-2">${r.message}</p>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                  <button class="btn btn-success btn-sm action-accept" data-id="${r.id}"><i class="fa-solid fa-check me-1"></i> Accept</button>
+                  <button class="btn btn-outline-danger btn-sm action-decline" data-id="${r.id}"><i class="fa-solid fa-xmark me-1"></i> Decline</button>
+                  <a href="./profile_page.html" class="btn btn-light btn-sm"><i class="fa-regular fa-address-card me-1"></i> View Profile</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}
+
+function requestCardSent(r) {
+    const statusClass = r.status === 'Accepted' ? 'success' : r.status === 'Declined' ? 'danger' : 'secondary';
+    return `
+        <div class="card request-card" data-id="${r.id}">
+          <div class="card-body">
+            <div class="d-flex align-items-start gap-3">
+              <img src="${r.avatar}" alt="${r.name}" class="rounded-circle flex-shrink-0" width="48" height="48" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${encodeURIComponent(r.name)}/48/48';">
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                  <div>
+                    <a href="./profile_page.html" class="fw-semibold text-decoration-none">${r.name}</a>
+                    <span class="badge text-bg-${statusClass} ms-2">${r.status}</span>
+                    <div class="text-muted small">${r.headline}</div>
+                  </div>
+                  <div class="text-muted small" title="${dayjs(r.timestamp).format('MMM D, YYYY h:mm A')}">${dayjs(r.timestamp).fromNow()}</div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap mt-3">
+                  ${r.status === 'Pending' ? `<button class="btn btn-outline-danger btn-sm action-cancel" data-id="${r.id}"><i class="fa-regular fa-trash-can me-1"></i> Cancel Request</button>` : ''}
+                  <a href="./profile_page.html" class="btn btn-light btn-sm"><i class="fa-regular fa-address-card me-1"></i> View Profile</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+}
+
+function renderLists() {
+    // Received
+    const filteredReceived = filterItems(state.requestsData.received);
+    const sortedReceived = sortItems(filteredReceived, state.sortBy);
+    const receivedPageInfo = paginate(sortedReceived, state.page.received, state.perPage);
+    receivedListEl.innerHTML = receivedPageInfo.items.map(requestCardReceived).join('') || emptyState('No received requests match your filters.');
+    receivedPaginationInfoEl.textContent = receivedPageInfo.total ? `Showing ${receivedPageInfo.startIndex}–${receivedPageInfo.endIndex} of ${receivedPageInfo.total}` : 'Showing 0–0 of 0';
+    renderPagination(receivedPaginationEl, receivedPageInfo, state.page.received, (p) => {
+        state.page.received = p;
+        renderLists();
+        attachHandlers();
+    });
+
+    // Sent
+    const filteredSent = filterItems(state.requestsData.sent);
+    const sortedSent = sortItems(filteredSent, state.sortBy);
+    const sentPageInfo = paginate(sortedSent, state.page.sent, state.perPage);
+    sentListEl.innerHTML = sentPageInfo.items.map(requestCardSent).join('') || emptyState('No sent requests match your filters.');
+    sentPaginationInfoEl.textContent = sentPageInfo.total ? `Showing ${sentPageInfo.startIndex}–${sentPageInfo.endIndex} of ${sentPageInfo.total}` : 'Showing 0–0 of 0';
+    renderPagination(sentPaginationEl, sentPageInfo, state.page.sent, (p) => {
+        state.page.sent = p;
+        renderLists();
+        attachHandlers();
+    });
+
+    computeKPIs();
+    updateChart();
+}
+
+function emptyState(text) {
+    return `<div class="empty-state"><div class="text-muted">${text}</div><a href="./mentor_directory_page.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-user-group me-1"></i> Explore Mentors</a></div>`;
+}
+
+function attachHandlers() {
+    // Accept
+    document.querySelectorAll('.action-accept').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const id = e.currentTarget.dataset.id;
+            const req = state.requestsData.received.find(r => r.id === id);
+            if (!req) return;
+            const res = await Swal.fire({
+                title: 'Accept request?',
+                text: `Accept ${req.name}\'s ${req.type.toLowerCase()} request and enable chat?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Accept',
+                confirmButtonColor: '#10B981',
+            });
+            if (res.isConfirmed) {
+                e.currentTarget.disabled = true;
+                e.currentTarget.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Accepting';
+                await new Promise(r => setTimeout(r, 800));
+                state.requestsData.received = state.requestsData.received.filter(r => r.id !== id);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Accepted',
+                    text: `${req.name} has been added to your connections.`,
+                    timer: 1600,
+                    showConfirmButton: false
+                });
+                renderLists();
+                attachHandlers();
+            }
+        });
+    });
+
+    // Decline
+    document.querySelectorAll('.action-decline').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const id = e.currentTarget.dataset.id;
+            const req = state.requestsData.received.find(r => r.id === id);
+            if (!req) return;
+            const res = await Swal.fire({
+                title: 'Decline request?',
+                text: `Decline ${req.name}\'s request? They will be notified.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Decline',
+                confirmButtonColor: '#DC3545',
+            });
+            if (res.isConfirmed) {
+                e.currentTarget.disabled = true;
+                e.currentTarget.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Declining';
+                await new Promise(r => setTimeout(r, 800));
+                state.requestsData.received = state.requestsData.received.filter(r => r.id !== id);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Declined',
+                    text: `${req.name}\'s request has been declined.`,
+                    timer: 1400,
+                    showConfirmButton: false
+                });
+                renderLists();
+                attachHandlers();
+            }
+        });
+    });
+
+    // Cancel sent
+    document.querySelectorAll('.action-cancel').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            const id = e.currentTarget.dataset.id;
+            const req = state.requestsData.sent.find(r => r.id === id);
+            if (!req) return;
+            const res = await Swal.fire({
+                title: 'Cancel this request?',
+                text: `This will remove your pending request to ${req.name}.`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Cancel Request',
+                confirmButtonColor: '#DC3545',
+            });
+            if (res.isConfirmed) {
+                e.currentTarget.disabled = true;
+                e.currentTarget.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Cancelling';
+                await new Promise(r => setTimeout(r, 800));
+                state.requestsData.sent = state.requestsData.sent.filter(r => r.id !== id);
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Cancelled',
+                    text: 'Your request has been cancelled.',
+                    timer: 1300,
+                    showConfirmButton: false
+                });
+                renderLists();
+                attachHandlers();
+            }
+        });
+    });
+}
+
+function initFilters() {
+    searchInputEl.addEventListener('input', () => {
+        state.search = searchInputEl.value;
+        state.page.received = 1;
+        state.page.sent = 1;
+        renderLists();
+        attachHandlers();
+    });
+    filterTypeEl.addEventListener('change', () => {
+        state.filterType = filterTypeEl.value;
+        state.page.received = 1;
+        state.page.sent = 1;
+        renderLists();
+        attachHandlers();
+    });
+    sortByEl.addEventListener('change', () => {
+        state.sortBy = sortByEl.value;
+        renderLists();
+        attachHandlers();
+    });
+    clearFiltersBtn.addEventListener('click', () => {
+        searchInputEl.value = '';
+        filterTypeEl.value = 'all';
+        sortByEl.value = 'newest';
+        state.search = '';
+        state.filterType = 'all';
+        state.sortBy = 'newest';
+        state.page.received = 1;
+        state.page.sent = 1;
+        renderLists();
+        attachHandlers();
+    });
+
+    document.getElementById('requestsTabs').addEventListener('shown.bs.tab', (e) => {
+        const target = e.target.getAttribute('data-bs-target');
+        state.activeTab = target === '#sent' ? 'sent' : 'received';
+    });
+}
+
+// Initialize
+(function init() {
+    // Sidebar width for content offset
+    document.getElementById('userSidebar').style.setProperty('--bs-offcanvas-width', '280px');
+
+    initFilters();
+    // Simulate loading
+    setTimeout(() => {
+        state.isLoading = false;
+        loadingStateEl.classList.add('d-none');
+        computeKPIs();
+        renderLists();
+        attachHandlers();
+    }, 800);
+})();
+  </script>
+ </body>
+</html>

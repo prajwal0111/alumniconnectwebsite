@@ -1,0 +1,61 @@
+/* Job Details page specific styles (job_details.css) */
+/* Use Poppins as primary font for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+.job-company-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-color)
+    }
+.job-glance-list li {
+    display: flex;
+    align-items: center;
+    padding: 4px 0
+    }
+/* Improve prose readability in description */
+.prose p {
+    margin-bottom: 0.75rem
+    }
+.prose ul {
+    padding-left: 1.1rem
+    }
+/* Chart card canvas height control */
+#jobInsightsChart {
+    min-height: 160px
+    }
+/* Table badges mapping to theme */
+.text-bg-primary {
+    color: var(--color-primary) !important
+    }
+.text-bg-success {
+    color: var(--color-success) !important
+    }
+.text-bg-warning {
+    color: #5a3f00 !important
+    }
+.text-bg-danger {
+    color: var(--color-error) !important
+    }
+.text-bg-secondary {
+    background-color: var(--neutral-soft) !important;
+    color: var(--text) !important
+    }
+/* Buttons full width on small screens */
+@media (max-width: 575.98px) {
+    #actionPanel .btn {
+        width: 100%
+        }
+    }
+/* Sticky sidebar spacing fix under navbar */
+@media (min-width: 992px) {
+    .sticky-top {
+        top: 90px
+        }
+    }
+/* Skeleton spacing adjustments within content */
+#jobDescription .skeleton + .skeleton {
+    margin-top: 8px
+    }

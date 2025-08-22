@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   User Profile - Alumni Connect
+  </title>
+  <!-- Brand typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <!-- Bootstrap 5 CSS -->
+  <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" rel="stylesheet"/>
+  <!-- Font Awesome 6 -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+   <!-- SweetAlert2 -->
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+   </script>
+   <!-- Global theme CSS -->
+   <link href="style.css" rel="stylesheet"/>
+   <!-- Page-specific CSS -->
+   <link href="user_profile.css" rel="stylesheet"/>
+  </link>
+ </head>
+ <body class="d-flex flex-column min-vh-100">
+  <!-- Header (Included: Needed on profile page) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background:#1E3A8A;">
+   <div class="container-fluid">
+    <button aria-controls="sidebarUser" aria-expanded="false" aria-label="Toggle sidebar" class="btn btn-outline-light d-lg-none me-2" data-bs-target="#sidebarUser" data-bs-toggle="collapse" type="button">
+     <i class="fas fa-bars">
+     </i>
+    </button>
+    <a class="navbar-brand d-flex align-items-center" href="./user_dashboard.html">
+     <img alt="Logo" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:26px;"/>
+     <span>
+      Alumni Connect
+     </span>
+    </a>
+    <button aria-controls="userNavbar" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#userNavbar" data-bs-toggle="collapse" type="button">
+     <span class="navbar-toggler-icon">
+     </span>
+    </button>
+    <div class="collapse navbar-collapse" id="userNavbar">
+     <form action="./search_page.html" class="d-flex ms-lg-3 flex-grow-1" role="search">
+      <div class="input-group">
+       <span class="input-group-text bg-white">
+        <i class="fas fa-search text-muted">
+        </i>
+       </span>
+       <input aria-label="Search" class="form-control" name="q" placeholder="Search mentors, jobs, or people" type="search"/>
+      </div>
+     </form>
+     <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item me-2 role-alumni-only d-none">
+       <a class="btn btn-sm" href="./post_job.html" style="background:#10B981;color:#0b2a1f;">
+        <i class="fas fa-plus-circle me-1">
+        </i>
+        Post Job
+       </a>
+      </li>
+      <li class="nav-item dropdown me-2">
+       <a aria-expanded="false" class="nav-link position-relative" data-bs-toggle="dropdown" href="#" id="notifDropdown" role="button">
+        <i class="fas fa-bell">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         3
+        </span>
+       </a>
+       <ul aria-labelledby="notifDropdown" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <h6 class="dropdown-header">
+          Notifications
+         </h6>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./requests_page.html">
+          New mentorship request received
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./chat_page.html">
+          You have new messages
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./job_board.html">
+          New job matches available
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="nav-item me-2">
+       <a class="nav-link position-relative" href="./chat_page.html">
+        <i class="fas fa-envelope">
+        </i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+         2
+        </span>
+       </a>
+      </li>
+      <li class="nav-item dropdown">
+       <a aria-expanded="false" class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#" id="userMenu" role="button">
+        <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/28"/>
+        Jordan Lee
+       </a>
+       <ul aria-labelledby="userMenu" class="dropdown-menu dropdown-menu-end">
+        <li>
+         <a class="dropdown-item" href="./user_profile.html">
+          <i class="fas fa-id-badge me-2">
+          </i>
+          My Profile
+         </a>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./edit_profile.html">
+          <i class="fas fa-user-cog me-2">
+          </i>
+          Settings
+         </a>
+        </li>
+        <li>
+         <hr class="dropdown-divider"/>
+        </li>
+        <li>
+         <a class="dropdown-item" href="./login_page.html">
+          <i class="fas fa-sign-out-alt me-2">
+          </i>
+          Logout
+         </a>
+        </li>
+       </ul>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </nav>
+  <div class="d-flex flex-grow-1">
+   <!-- Sidebar (Included: Needed on profile page) -->
+   <aside class="collapse d-lg-block bg-light border-end" id="sidebarUser" style="width:280px;min-height:100vh;">
+    <div class="p-3 border-bottom" style="background:#F8FAFC;">
+     <a class="d-flex align-items-center text-decoration-none" href="./user_dashboard.html">
+      <img alt="Alumni Connect" class="me-2" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:34px;"/>
+      <span class="fw-bold text-dark">
+       Alumni Connect
+      </span>
+     </a>
+    </div>
+    <div class="p-3 border-bottom">
+     <div class="d-flex align-items-center">
+      <img alt="Avatar" class="rounded-circle me-2" src="https://via.placeholder.com/40"/>
+      <div>
+       <div class="fw-semibold">
+        Jordan Lee
+       </div>
+       <div class="text-muted small">
+        Student
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="p-3">
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Overview
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./user_dashboard.html">
+        <i class="fas fa-tachometer-alt me-2 text-secondary">
+        </i>
+        Dashboard
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Mentorship &amp; Network
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./search_page.html?type=people">
+        <i class="fas fa-search me-2 text-secondary">
+        </i>
+        Find Mentors &amp; Alumni
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./connections_page.html">
+        <i class="fas fa-user-friends me-2 text-secondary">
+        </i>
+        Connections
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./requests_page.html">
+        <i class="fas fa-user-plus me-2 text-secondary">
+        </i>
+        Requests
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Jobs
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./job_board.html">
+        <i class="fas fa-briefcase me-2 text-secondary">
+        </i>
+        Job Board
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./post_job.html">
+        <i class="fas fa-plus-circle me-2 text-secondary">
+        </i>
+        Post a Job
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./job_management.html">
+        <i class="fas fa-tasks me-2 text-secondary">
+        </i>
+        Job Management
+       </a>
+      </li>
+      <li class="nav-item role-alumni-only d-none">
+       <a class="nav-link d-flex align-items-center text-dark" href="./referral_form.html">
+        <i class="fas fa-share-square me-2 text-secondary">
+        </i>
+        Referrals
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Messages
+     </div>
+     <ul class="nav nav-pills flex-column gap-1 mb-3">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./chat_page.html">
+        <i class="fas fa-comments me-2 text-secondary">
+        </i>
+        Chat
+       </a>
+      </li>
+     </ul>
+     <div class="text-uppercase small fw-bold text-muted mb-2">
+      Profile
+     </div>
+     <ul class="nav nav-pills flex-column gap-1">
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark active" href="./user_profile.html">
+        <i class="fas fa-id-badge me-2 text-secondary">
+        </i>
+        My Profile
+       </a>
+      </li>
+      <li class="nav-item">
+       <a class="nav-link d-flex align-items-center text-dark" href="./edit_profile.html">
+        <i class="fas fa-user-cog me-2 text-secondary">
+        </i>
+        Edit Profile
+       </a>
+      </li>
+     </ul>
+    </div>
+    <style>
+     #sidebarUser .nav-link{border-radius:.5rem;}
+        #sidebarUser .nav-link:hover{background:#eef2ff;}
+        #sidebarUser .nav-link.active{background:#1E3A8A;color:#fff;}
+    </style>
+   </aside>
+   <!-- Main Content -->
+   <main class="flex-grow-1">
+    <div class="container-fluid py-3 py-lg-4">
+     <!-- Breadcrumb -->
+     <nav aria-label="breadcrumb" class="breadcrumb">
+      <ol class="breadcrumb mb-2">
+       <li class="breadcrumb-item">
+        <a href="./user_dashboard.html">
+         Dashboard
+        </a>
+       </li>
+       <li class="breadcrumb-item">
+        <a href="./search_page.html?type=people">
+         People
+        </a>
+       </li>
+       <li aria-current="page" class="breadcrumb-item active">
+        Profile
+       </li>
+      </ol>
+     </nav>
+     <!-- System Feedback area -->
+     <div class="alert alert-info d-flex align-items-center" id="systemFeedback" role="alert">
+      <i class="fa-solid fa-circle-check me-2">
+      </i>
+      You're viewing a verified alumnus profile. Some actions depend on your connection status.
+     </div>
+     <!-- Profile Header -->
+     <section class="app-card mb-4 overflow-hidden">
+      <div class="profile-cover position-relative">
+       <img alt="Cover" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null;this.src='https://picsum.photos/seed/cover-fallback/1200/280';" src="https://picsum.photos/1200/280?grayscale"/>
+       <div class="position-absolute bottom-0 start-0 p-3 p-md-4 w-100 bg-gradient-overlay">
+       </div>
+      </div>
+      <div class="card-body pt-0">
+       <div class="d-flex align-items-end justify-content-between flex-wrap">
+        <div class="d-flex align-items-end gap-3">
+         <div class="profile-avatar-wrap">
+          <img alt="Ava Thompson" class="profile-avatar" id="profileAvatar" onerror="this.onerror=null;this.src='https://picsum.photos/id/237/200/200';" src="https://randomuser.me/api/portraits/women/68.jpg"/>
+         </div>
+         <div class="pb-2">
+          <div class="d-flex align-items-center gap-2">
+           <h1 class="h4 mb-0">
+            Ava Thompson
+           </h1>
+           <span class="badge rounded-pill bg-success d-inline-flex align-items-center" data-bs-placement="top" data-bs-toggle="tooltip" title="Institution-verified identity">
+            <i class="fa-solid fa-shield-check me-1">
+            </i>
+            Verified
+           </span>
+          </div>
+          <div class="text-muted mt-1">
+           Senior Software Engineer at Nimbus Labs • B.S. Computer Science, 2018
+          </div>
+          <div class="d-flex align-items-center gap-3 mt-2 small text-muted">
+           <span>
+            <i class="fa-solid fa-location-dot me-1">
+            </i>
+            Seattle, WA
+           </span>
+           <span>
+            <i class="fa-solid fa-users me-1">
+            </i>
+            248 connections
+           </span>
+           <span>
+            <i class="fa-solid fa-user-graduate me-1">
+            </i>
+            Class of 2018
+           </span>
+          </div>
+         </div>
+        </div>
+        <div class="action-buttons d-flex flex-wrap gap-2 pb-2">
+         <!-- Edit visible only if owner; viewer is not owner in this demo so keep hidden example -->
+         <a class="btn btn-light d-none" href="./edit_profile.html" id="btnEditProfile">
+          <i class="fa-solid fa-pen-to-square me-2">
+          </i>
+          Edit Profile
+         </a>
+         <!-- Connect / Mentorship request -->
+         <button class="btn btn-primary" id="btnConnect">
+          <i class="fa-solid fa-user-plus me-2">
+          </i>
+          <span class="btn-label">
+           Request Mentorship
+          </span>
+         </button>
+         <!-- Message visible only if connected; disabled for demo until connected -->
+         <a class="btn btn-info disabled" data-bs-placement="top" data-bs-toggle="tooltip" href="#" id="btnMessage" title="Connect first to enable messaging">
+          <i class="fa-solid fa-message me-2">
+          </i>
+          Message
+         </a>
+        </div>
+       </div>
+      </div>
+     </section>
+     <!-- Profile Body Layout -->
+     <div class="row g-3 g-lg-4">
+      <!-- Main column -->
+      <div class="col-lg-8">
+       <!-- About / Summary -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          About
+         </div>
+        </div>
+        <div class="card-body">
+         <p class="mb-0">
+          I am a results-driven senior software engineer with 7+ years of experience building cloud-native, distributed systems at scale. I enjoy mentoring early-career engineers, designing resilient architectures, and turning complex problems into elegant solutions. Areas of interest include microservices, data pipelines, and developer productivity.
+         </p>
+        </div>
+       </section>
+       <!-- Experience -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          Experience
+         </div>
+        </div>
+        <div class="card-body">
+         <div class="d-grid gap-3">
+          <div>
+           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+             <h6 class="mb-1">
+              Senior Software Engineer
+             </h6>
+             <div class="text-muted">
+              Nimbus Labs
+             </div>
+            </div>
+            <span class="badge-soft primary">
+             Jun 2021 – Present • 3 yrs
+            </span>
+           </div>
+           <ul class="mt-2 mb-0 text-muted small">
+            <li>
+             Led migration of monolith to event-driven microservices (Kafka, gRPC).
+            </li>
+            <li>
+             Improved system reliability to 99.98% uptime; reduced infra cost by 18%.
+            </li>
+            <li>
+             Mentored 5 junior engineers through bi-weekly learning sessions.
+            </li>
+           </ul>
+          </div>
+          <div>
+           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+             <h6 class="mb-1">
+              Software Engineer II
+             </h6>
+             <div class="text-muted">
+              BluePeak Technologies
+             </div>
+            </div>
+            <span class="badge-soft primary">
+             Jan 2019 – May 2021 • 2 yrs 5 mos
+            </span>
+           </div>
+           <ul class="mt-2 mb-0 text-muted small">
+            <li>
+             Designed CI/CD pipelines, reducing deployment time by 60%.
+            </li>
+            <li>
+             Built real-time analytics service with Node.js and PostgreSQL.
+            </li>
+           </ul>
+          </div>
+          <div>
+           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+             <h6 class="mb-1">
+              Software Engineer I
+             </h6>
+             <div class="text-muted">
+              BluePeak Technologies
+             </div>
+            </div>
+            <span class="badge-soft primary">
+             Aug 2018 – Dec 2018 • 5 mos
+            </span>
+           </div>
+           <ul class="mt-2 mb-0 text-muted small">
+            <li>
+             Contributed to React-based internal tooling and REST APIs.
+            </li>
+           </ul>
+          </div>
+          <div>
+           <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+             <h6 class="mb-1">
+              Software Engineering Intern
+             </h6>
+             <div class="text-muted">
+              Helix Data
+             </div>
+            </div>
+            <span class="badge-soft primary">
+             May 2017 – Aug 2017 • 4 mos
+            </span>
+           </div>
+           <ul class="mt-2 mb-0 text-muted small">
+            <li>
+             Built internal dashboards with React and D3 for data teams.
+            </li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </section>
+       <!-- Education -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          Education
+         </div>
+        </div>
+        <div class="card-body">
+         <div class="d-grid gap-3">
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+           <div>
+            <h6 class="mb-1">
+             B.S., Computer Science
+            </h6>
+            <div class="text-muted">
+             State University
+            </div>
+           </div>
+           <span class="text-muted small">
+            2014 – 2018
+           </span>
+          </div>
+          <div class="d-flex justify-content-between flex-wrap gap-2">
+           <div>
+            <h6 class="mb-1">
+             Certificate, Cloud Architecture
+            </h6>
+            <div class="text-muted">
+             Cloud Academy
+            </div>
+           </div>
+           <span class="text-muted small">
+            2020
+           </span>
+          </div>
+         </div>
+        </div>
+       </section>
+       <!-- Recommendations (Table demo: sorting, filtering, pagination) -->
+       <section class="card mb-3">
+        <div class="card-header d-flex align-items-center justify-content-between">
+         <div class="title">
+          Recommendations
+         </div>
+         <div class="d-flex align-items-center gap-2">
+          <input class="form-control form-control-sm" id="recSearch" placeholder="Filter by name or role" style="max-width:240px;" type="text"/>
+         </div>
+        </div>
+        <div class="card-body p-0">
+         <div class="table-responsive">
+          <table class="table-theme mb-0" id="recTable">
+           <thead>
+            <tr>
+             <th data-sort="name" role="button">
+              Name
+              <i class="fa-solid fa-sort ms-1 text-muted">
+              </i>
+             </th>
+             <th data-sort="role" role="button">
+              Role
+              <i class="fa-solid fa-sort ms-1 text-muted">
+              </i>
+             </th>
+             <th>
+              Company
+             </th>
+             <th data-sort="date" role="button">
+              Date
+              <i class="fa-solid fa-sort ms-1 text-muted">
+              </i>
+             </th>
+             <th>
+              Summary
+             </th>
+            </tr>
+           </thead>
+           <tbody>
+            <tr>
+             <td>
+              Priya Mehta
+             </td>
+             <td>
+              Engineering Manager
+             </td>
+             <td>
+              Nimbus Labs
+             </td>
+             <td data-date="2024-05-14">
+              May 14, 2024
+             </td>
+             <td>
+              Exceptional leader and mentor.
+             </td>
+            </tr>
+            <tr>
+             <td>
+              Martin O'Neil
+             </td>
+             <td>
+              CTO
+             </td>
+             <td>
+              BluePeak Tech
+             </td>
+             <td data-date="2023-11-28">
+              Nov 28, 2023
+             </td>
+             <td>
+              Architected mission-critical services.
+             </td>
+            </tr>
+            <tr>
+             <td>
+              Jin Park
+             </td>
+             <td>
+              Senior Engineer
+             </td>
+             <td>
+              Helix Data
+             </td>
+             <td data-date="2022-08-02">
+              Aug 2, 2022
+             </td>
+             <td>
+              Great collaborator and problem solver.
+             </td>
+            </tr>
+            <tr>
+             <td>
+              Sarah Lee
+             </td>
+             <td>
+              Product Manager
+             </td>
+             <td>
+              Nimbus Labs
+             </td>
+             <td data-date="2024-02-10">
+              Feb 10, 2024
+             </td>
+             <td>
+              Bridges engineering and product seamlessly.
+             </td>
+            </tr>
+            <tr>
+             <td>
+              Diego Ramos
+             </td>
+             <td>
+              DevOps Lead
+             </td>
+             <td>
+              BluePeak Tech
+             </td>
+             <td data-date="2021-12-18">
+              Dec 18, 2021
+             </td>
+             <td>
+              CI/CD champion and reliable teammate.
+             </td>
+            </tr>
+            <tr>
+             <td>
+              Alisha Khan
+             </td>
+             <td>
+              Engineer
+             </td>
+             <td>
+              Nimbus Labs
+             </td>
+             <td data-date="2024-06-06">
+              Jun 6, 2024
+             </td>
+             <td>
+              Mentored me through onboarding.
+             </td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+        </div>
+        <div class="card-footer d-flex align-items-center justify-content-between">
+         <small class="text-muted" id="recPageInfo">
+          Showing 1–6 of 6
+         </small>
+         <div class="d-flex align-items-center gap-1">
+          <button class="btn btn-light btn-sm" disabled="" id="recPrev">
+           <i class="fa-solid fa-chevron-left">
+           </i>
+          </button>
+          <button class="btn btn-light btn-sm" disabled="" id="recNext">
+           <i class="fa-solid fa-chevron-right">
+           </i>
+          </button>
+         </div>
+        </div>
+       </section>
+      </div>
+      <!-- Side column -->
+      <div class="col-lg-4">
+       <!-- Skills -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          Skills
+         </div>
+        </div>
+        <div class="card-body">
+         <div class="d-flex flex-wrap gap-2">
+          <span class="tag">
+           Go
+          </span>
+          <span class="tag">
+           Node.js
+          </span>
+          <span class="tag">
+           TypeScript
+          </span>
+          <span class="tag">
+           React
+          </span>
+          <span class="tag">
+           PostgreSQL
+          </span>
+          <span class="tag">
+           Kafka
+          </span>
+          <span class="tag">
+           AWS
+          </span>
+          <span class="tag">
+           Docker
+          </span>
+          <span class="tag">
+           Kubernetes
+          </span>
+          <span class="tag">
+           gRPC
+          </span>
+         </div>
+        </div>
+       </section>
+       <!-- Mentorship -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          Mentorship
+         </div>
+        </div>
+        <div class="card-body">
+         <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="status-dot success">
+          </span>
+          <strong>
+           Open to Mentoring
+          </strong>
+         </div>
+         <div class="text-muted small mb-2">
+          Topics
+         </div>
+         <ul class="mb-0 text-muted small ps-3">
+          <li>
+           Career navigation and interview prep
+          </li>
+          <li>
+           Microservices &amp; distributed systems
+          </li>
+          <li>
+           Cloud architecture (AWS)
+          </li>
+          <li>
+           Early-career growth strategies
+          </li>
+         </ul>
+        </div>
+       </section>
+       <!-- Profile Activity (Chart) -->
+       <section class="card mb-3">
+        <div class="card-header">
+         <div class="title">
+          Profile Activity
+         </div>
+        </div>
+        <div class="card-body">
+         <canvas aria-label="Profile activity over time" height="140" id="activityChart">
+         </canvas>
+         <small class="text-muted d-block mt-2">
+          Mentions, messages, and profile views (last 6 months)
+         </small>
+        </div>
+       </section>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <!-- Footer (Included: Needed across app pages) -->
+  <footer class="mt-auto py-3 border-top" style="background:#F8FAFC;">
+   <div class="container-fluid d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+     <img alt="Logo" src="https://data-smith.ai/wp-content/uploads/2025/01/logo_transparent_background.png" style="height:18px;"/>
+     <span class="text-muted small">
+      © 2025 Alumni Connect
+     </span>
+    </div>
+    <ul class="nav small align-items-center">
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./job_board.html">
+       <i class="fas fa-briefcase me-1">
+       </i>
+       Jobs
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./search_page.html?type=people">
+       <i class="fas fa-user-friends me-1">
+       </i>
+       Mentors
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="./connections_page.html">
+       <i class="fas fa-network-wired me-1">
+       </i>
+       Network
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Terms
+      </a>
+     </li>
+     <li class="nav-item">
+      <a class="nav-link px-2 text-muted" href="#">
+       Privacy
+      </a>
+     </li>
+    </ul>
+   </div>
+  </footer>
+  <!-- Bootstrap JS Bundle -->
+  <script crossorigin="anonymous" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- Chart.js for simple visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+  <script>
+   // Enable Bootstrap tooltips
+const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+// Simulated state for connection
+const btnConnect = document.getElementById('btnConnect');
+const btnMessage = document.getElementById('btnMessage');
+const isConnected = localStorage.getItem('ava_connected') === 'true';
+
+function updateActionButtons() {
+    if (isConnected) {
+        btnConnect.classList.add('disabled');
+        btnConnect.querySelector('.btn-label').textContent = 'Connected';
+        btnMessage.classList.remove('disabled');
+        btnMessage.removeAttribute('title');
+        btnMessage.setAttribute('href', './chat_page.html?user=ava-thompson');
+    }
+}
+updateActionButtons();
+
+btnConnect?.addEventListener('click', function() {
+    if (btnConnect.classList.contains('disabled')) return;
+    Swal.fire({
+        icon: 'success',
+        title: 'Request Sent',
+        text: 'Your mentorship request to Ava has been sent.',
+        confirmButtonText: 'Great',
+        confirmButtonColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary') || '#1E3A8A'
+    }).then(() => {
+        // Simulate a pending state first, then connected
+        btnConnect.classList.add('disabled');
+        btnConnect.querySelector('.btn-label').textContent = 'Pending';
+        setTimeout(() => {
+            localStorage.setItem('ava_connected', 'true');
+            btnConnect.querySelector('.btn-label').textContent = 'Connected';
+            btnMessage.classList.remove('disabled');
+            btnMessage.setAttribute('href', './chat_page.html?user=ava-thompson');
+            const t = bootstrap.Tooltip.getInstance(btnMessage);
+            if (t) t.dispose();
+        }, 1200);
+    });
+});
+
+// Recommendations table: simple filter + sort + pagination placeholders
+(function() {
+    const table = document.getElementById('recTable');
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    let currentSort = {
+        key: null,
+        dir: 1
+    };
+
+    function render(filteredRows) {
+        tbody.innerHTML = '';
+        filteredRows.forEach(r => tbody.appendChild(r));
+        document.getElementById('recPageInfo').textContent = `Showing 1–${filteredRows.length} of ${filteredRows.length}`;
+    }
+
+    function sortBy(key) {
+        const idxMap = {
+            name: 0,
+            role: 1,
+            date: 3
+        };
+        const idx = idxMap[key];
+        if (currentSort.key === key) currentSort.dir *= -1;
+        else {
+            currentSort.key = key;
+            currentSort.dir = 1;
+        }
+        const sorted = rows.slice().sort((a, b) => {
+            const aCell = a.children[idx];
+            const bCell = b.children[idx];
+            let aVal = aCell.textContent.trim();
+            let bVal = bCell.textContent.trim();
+            if (key === 'date') {
+                aVal = new Date(aCell.getAttribute('data-date'));
+                bVal = new Date(bCell.getAttribute('data-date'));
+                return (aVal - bVal) * currentSort.dir;
+            }
+            return aVal.localeCompare(bVal) * currentSort.dir;
+        });
+        render(sorted);
+    }
+
+    function filterTable(term) {
+        const t = term.toLowerCase();
+        const filtered = rows.filter(r => {
+            const name = r.children[0].textContent.toLowerCase();
+            const role = r.children[1].textContent.toLowerCase();
+            return name.includes(t) || role.includes(t);
+        });
+        render(filtered);
+    }
+
+    // Bind sort
+    table.querySelectorAll('thead th[role="button"]').forEach(th => {
+        th.addEventListener('click', () => sortBy(th.getAttribute('data-sort')));
+    });
+    // Bind search
+    document.getElementById('recSearch').addEventListener('input', (e) => filterTable(e.target.value));
+    // Initial render
+    render(rows);
+})();
+
+// Chart.js: simple responsive line chart
+(function() {
+    const ctx = document.getElementById('activityChart');
+    if (!ctx) return;
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Profile Views',
+                data: [48, 62, 51, 80, 96, 110],
+                borderColor: 'rgba(30,58,138,1)',
+                backgroundColor: 'rgba(30,58,138,0.15)',
+                fill: true,
+                tension: 0.35,
+                pointRadius: 3
+            }, {
+                label: 'Messages',
+                data: [10, 8, 14, 18, 22, 28],
+                borderColor: 'rgba(16,185,129,1)',
+                backgroundColor: 'rgba(16,185,129,0.15)',
+                fill: true,
+                tension: 0.35,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    enabled: true,
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        }
+    });
+})();
+  </script>
+ </body>
+</html>

@@ -1,0 +1,54 @@
+/* Post Job Page (post_job.css) - page-specific styles. Keep minimal and reuse global theme. */
+:root {
+    /* Ensure Poppins is used as the brand font on this page */
+    --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"
+    }
+body {
+    font-family: var(--font-sans)
+    }
+/* Quill editor sizing and validation states */
+.quill-wrapper .ql-container {
+    min-height: 180px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-1)
+    }
+.quill-wrapper .ql-toolbar {
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: var(--radius-1) var(--radius-1) 0 0;
+    background: var(--surface-muted)
+    }
+.ql-container.is-invalid {
+    border-color: var(--color-error) !important
+    }
+.ql-container.is-valid {
+    border-color: var(--color-success) !important
+    }
+/* Tagify alignment with theme */
+.tagify {
+    --tags-border-color: var(--border-color);
+    --tags-hover-border-color: var(--border-color);
+    --tag-bg: var(--info-soft);
+    --tag-hover: var(--info-soft);
+    --tag-text-color: #005b7a;
+    --tag-remove-bg: transparent;
+    --tag-remove-btn-color: #005b7a;
+    border-radius: var(--radius-1)
+    }
+.tagify--invalid {
+    border-color: var(--color-error) !important
+    }
+/* Buttons responsiveness */
+@media (max-width: 575.98px) {
+    .submit-button, .back-button {
+        width: 100%
+        }
+    }
+/* Preview badges */
+#previewCard .badge {
+    font-weight: 600
+    }
+/* Toast elevation override to appear over sticky header */
+#sysToast {
+    box-shadow: var(--shadow-2)
+    }

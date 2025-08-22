@@ -1,0 +1,67 @@
+/* Connections Page - Page-specific CSS (connections_page.css) */
+/* Use Poppins on this page while preserving the site's base stack as fallback */
+.connections-page-root, .connections-page-root * {
+    font-family: "Poppins", var(--font-sans) !important
+    }
+/* Ensure main content doesn't clash with sticky header */
+.main-panel {
+    padding-top: var(--space-4)
+    }
+/* Connection cards */
+.connection-card {
+    transition: transform 0.15s ease, box-shadow 0.2s ease
+    }
+.connection-card:hover {
+    transform: translatey(-2px);
+    box-shadow: var(--shadow-2)
+    }
+.connection-card .avatar.lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover
+    }
+/* Legend dots for the donut labels */
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%
+    }
+.legend-mentor {
+    background: var(--color-success)
+    }
+.legend-mentee {
+    background: var(--color-warning)
+    }
+.legend-peer {
+    background: var(--color-info)
+    }
+/* View switcher button resets */
+.view-switcher .option {
+    border: 0;
+    background: transparent
+    }
+.view-switcher .option:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring)
+    }
+/* Table adjustments for compact view */
+#connectionsTable td, #connectionsTable th {
+    vertical-align: middle
+    }
+#connectionsTable tbody tr:hover {
+    background: rgba(0, 0, 0, 0.02)
+    }
+/* Empty state image rounding */
+#emptyState img {
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-1)
+    }
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+    /* Allow the grid to breathe on mobile */
+    .card-grid {
+        grid-template-columns: 1fr
+        }
+    }

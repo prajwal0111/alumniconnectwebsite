@@ -1,0 +1,63 @@
+/* verification_queue.css - Page specific styles for Verification Queue */
+/* Brand typography override for this page */
+body {
+    font-family: "Poppins", var(--font-sans)
+    }
+/* Layout tuning for left list panel */
+.queue-left-panel {
+    max-height: calc(100vh - 320px);
+    overflow-y: auto
+    }
+@media (min-width: 992px) {
+    .queue-left-panel {
+        max-height: calc(100vh - 280px)
+        }
+    }
+/* Queue list items */
+.queue-item {
+    border: none;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left
+    }
+.queue-item:hover {
+    background: var(--neutral-soft)
+    }
+.queue-item.active {
+    background: var(--primary-soft);
+    border-left: 3px solid var(--color-primary)
+    }
+/* Info label/value pairs in detail */
+.info-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 2px
+    }
+.info-pair .label {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted)
+    }
+.info-pair .value {
+    font-weight: 600;
+    color: var(--text-strong)
+    }
+/* Document cards */
+.doc-card {
+    background: var(--surface-0)
+    }
+.doc-card .btn {
+    white-space: nowrap
+    }
+/* Make the right panel body scroll if content grows large on smaller screens */
+@media (max-width: 991.98px) {
+    .card.h-100 .card-body {
+        max-height: none
+        }
+    }
+/* Buttons feedback (minor lift) */
+#approveBtn:hover, #rejectBtn:hover {
+    transform: translatey(-1px)
+    }
+/* Chart card canvas height fix */
+#submissionsChart {
+    min-height: 140px
+    }
